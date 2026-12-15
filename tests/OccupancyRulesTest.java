@@ -18,6 +18,7 @@ public class OccupancyRulesTest {
   if(table==null||!table.startsWith("<table")||table.contains("<input"))throw new AssertionError("table fragment");count++;
   if(OccupancyRules.tableHtml("<table id='other'></table>")!=null)throw new AssertionError("unknown table");count++;
   if(OccupancyRules.tableHtml(fixture+fixture)!=null)throw new AssertionError("duplicate table");count++;
+  for(String[] c:new String[][]{{"9","9","true"},{"19","9","false"},{"90","9","false"},{"9","","true"},{"2 Forlì","2","false"}}){if(OccupancyRules.matchesLine(c[0],c[1])!=Boolean.parseBoolean(c[2]))throw new AssertionError(Arrays.toString(c));count++;}
   System.out.println(count+" verifiche capienza Java riuscite");
  }
 }

@@ -9,4 +9,5 @@ for(const [level,age,tone] of [['normal',0,'good'],['full',0,'danger'],['full',9
  assert.equal(D.describe({level,observedAt:1000},1000+age).tone,tone);count++;
 }
 assert.equal(D.age(null,1000),'future');count++;
+for(const [line,selected,expected] of [['9','9',true],['19','9',false],['90','9',false],['9','all',true],['2 Forlì','2',false]]){assert.equal(D.matchesLine(line,selected),expected);count++;}
 console.log(`${count} verifiche capienza JS riuscite`);

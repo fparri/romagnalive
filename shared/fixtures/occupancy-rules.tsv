@@ -14,3 +14,7 @@ age	90	recent
 age	91	old
 age	300	old
 age	301	stale
+level	/CapienzaAutobusTempoReale/Img/checkedNormale.png	normal
+level	https://infobus.startromagna.it/CapienzaAutobusTempoReale/Img/stopCompleto.png?v=2	full
+level	Img/CERCHIONONDISP.PNG#icon	unavailable
+level	Img/checkedNormale.png.fake	unknown

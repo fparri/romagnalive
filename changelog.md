@@ -1,3 +1,11 @@
+## 0.1.0-alpha.4 — 15/12/2026
+- User First: rimosso elenco Località senza azioni (API conservate), Altro organizzato per attività, avvisi in vista dedicata.
+- Planner: suggerimenti reali da catalogo, scelta palina esplicita, gestione input invalidati, risultati e zone separate.
+- Capienza: filtro linea esatta, età locale, primo caricamento all'apertura, snapshot in memoria riutilizzato, tabella desktop, M Metromare, ritorno con filtri dopo Arrivi alla fermata.
+- Arrivi: heading e back contestuale, larghezze e spazi ribilanciati, preferito vicino al titolo. Android: ritorno nativo e filtri conservati.
+- VersionCode 4, namespace cache e artefatti allineati; backend PHP e parser occfix.1 invariati. Nessuna dipendenza runtime.
+- Test locali superati; SDK/Gradle non disponibili, DOM assente, Chromium bloccato; collaudo alpha.4 aperto.
+
 # Changelog
 
 ## 0.1.0-alpha.3 — 15/12/2026
@@ -50,3 +58,7 @@ Specifiche e reverse engineering dei test utente, senza app. Baseline storica co
 - Shell responsive desktop/tablet/mobile, griglia fermate, badge linee e conteggio, ricerca e dettaglio affiancati su desktop.
 - Filtro conservato al ritorno; cache shell aggiornata; backend KISS.1 e Android invariati.
 - QA browser bloccata dalla policy Chromium locale; test PHP/JS/API stateless positivi.
+
+
+### Hotfix alpha.3-occfix.1 — Capienza, 15/12/2026
+Diagnostica utente su hosting: `Rilevazioni capienza non riconosciute (116 righe scartate; immagine: 116)`. Tabella, intestazioni, bacini e timestamp superano la validazione; il vecchio XPath `./img` richiedeva esattamente un figlio diretto. Il markup grezzo ricevuto dall’hosting non è disponibile: non è dimostrato se le immagini siano annidate, mancanti o multiple. Nuovo parser PHP ricerca discendenti `img` per local-name; Android cerca ricorsivamente. Nomi file noti riconosciuti anche con percorso assoluto/query; nessuna immagine scaricata. Se la cella non contiene esattamente una immagine riconosciuta, conservare l’osservazione valida con `unknown`, non equipararla a `unavailable` ufficiale. Risposta parziale con conteggi PHP, visibili nel frontend aggiornato. Nessuna nuova dipendenza o richiesta. Test DOM aggiunti per wrapper, assenza e ambiguità; esecuzione DOM non possibile localmente (estensione mancante), collaudo hosting ancora necessario. Versione app invariata, hotfix sorgente. Restano aperti filtro esatto per linea, rimozione Località autonoma e ricerca utile nel planner (User First, Zero Dead Ends).

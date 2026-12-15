@@ -12,6 +12,12 @@ final class Occupancy {
         for (Transit.Node child : node.children) if (tag.equals(child.tag)) out.add(child);
         return out;
     }
+    private static void images(Transit.Node node, List<Transit.Node> out) {
+        for (Transit.Node child : node.children) {
+            if (child.tag.equals("img") || child.tag.endsWith(":img")) out.add(child);
+            images(child, out);
+        }
+    }
     static JSONObject parse(String html) throws Exception {
         String fragment=OccupancyRules.tableHtml(html);
         Transit.require(fragment!=null,"Tabella capienza non riconosciuta");
@@ -30,11 +36,12 @@ final class Occupancy {
             if (cells.size() != 7) { bad++; continue; }
             String[] v = new String[7]; for (int i=0;i<7;i++) v[i]=cells.get(i).text();
             int b = Arrays.asList(Transit.NAMES).indexOf(v[0]);
-            Long at = OccupancyRules.observedAt(v[6]); List<Transit.Node> images = children(cells.get(5), "img");
-            if (b<0 || v[1].isEmpty() || v[2].isEmpty() || at==null || images.size()!=1) { bad++; continue; }
+            Long at = OccupancyRules.observedAt(v[6]); List<Transit.Node> images = new ArrayList<>();
+            images(cells.get(5), images);
+            if (b<0 || v[1].isEmpty() || v[2].isEmpty() || at==null) { bad++; continue; }
             String stop, vehicle;
             try { stop=Transit.id(v[3]); vehicle=Transit.id(v[4]); } catch (IOException e) { bad++; continue; }
-            String level = OccupancyRules.level(images.get(0).attr("src")); if (level.equals("unknown")) bad++;
+            String level = images.size()==1 ? OccupancyRules.level(images.get(0).attr("src")) : "unknown"; if (level.equals("unknown")) bad++;
             result.add(Transit.obj("basin",Transit.BASINS[b],"line",v[1],"stopName",v[2],"stopId",stop,"vehicleId",vehicle,"level",level,"observedAt",at,"sourceTime",v[6]));
         }
         Transit.require(!result.isEmpty() || bad==0,"Rilevazioni capienza non riconosciute");

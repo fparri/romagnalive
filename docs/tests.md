@@ -134,3 +134,18 @@ Ambiente PHP CLI 8.4.24 (DOM/cURL assenti), Node 22.16.0, JDK 21.0.12.1 con `jav
 Fixture HTML interamente sintetica, schema osservato dall'utente; nessuna riproduzione dei dati dei mezzi. Parser Android completo non eseguito; regole JDK e isolamento tabella eseguiti. Verificare su CI PHP con DOM; sul dispositivo e hosting privato (dopo autorizzazione): attivazione P2, GET successive distanziate, record nei tre bacini e Metromare, campo ID veicolo tra fonti e palina esatta, stati sconosciuti/obsoleti, filtri, 403/429, assenza chiamate automatiche, responsive e accessibilità. Nessun join automatico né mappa finché semantica non verificata.
 
 Budget CSS+JS non compressi 48.747 byte circa (sotto 100 KiB).
+
+
+### Hotfix alpha.3-occfix.1 — Capienza, 15/12/2026
+Diagnostica utente su hosting: `Rilevazioni capienza non riconosciute (116 righe scartate; immagine: 116)`. Tabella, intestazioni, bacini e timestamp superano la validazione; il vecchio XPath `./img` richiedeva esattamente un figlio diretto. Il markup grezzo ricevuto dall’hosting non è disponibile: non è dimostrato se le immagini siano annidate, mancanti o multiple. Nuovo parser PHP ricerca discendenti `img` per local-name; Android cerca ricorsivamente. Nomi file noti riconosciuti anche con percorso assoluto/query; nessuna immagine scaricata. Se la cella non contiene esattamente una immagine riconosciuta, conservare l’osservazione valida con `unknown`, non equipararla a `unavailable` ufficiale. Risposta parziale con conteggi PHP, visibili nel frontend aggiornato. Nessuna nuova dipendenza o richiesta. Test DOM aggiunti per wrapper, assenza e ambiguità; esecuzione DOM non possibile localmente (estensione mancante), collaudo hosting ancora necessario. Versione app invariata, hotfix sorgente. Restano aperti filtro esatto per linea, rimozione Località autonoma e ricerca utile nel planner (User First, Zero Dead Ends).
+
+Esiti locali hotfix: PHP capienza 13, JS capienza 14, Java regole capienza 22, PHP base 30, JS base 12, API stateless 16; tutti superati. Test DOM saltati.
+
+## Alpha.4 — consolidamento UX (15/12/2026)
+Baseline effettiva occfix.1 full. Evidenza utente Web precedente: 34 righe Rimini, Normale e join E00015 verificati; non prova tutti gli stati o associazione veicolo/corsa.
+
+Eseguiti localmente: PHP 30 controlli core + 13 capienza (DOM saltato), Node 12 core + 15 casi arrivi + 19 capienza (5 nuovi casi filtro esatto), Python 16 stateless, Java 17 15 casi arrivi + 27 capienza (5 nuovi casi), parsing 8 sorgenti Java, lint PHP/JS. Nessuna richiesta live. Parsing non equivale a compilazione Android.
+
+`tests/occupancy-browser.py` aggiornato: primo caricamento, filtro linea, ritorno filtri, una sola GET occupancy, età obsoleta e viewport. Tentativo reale di esecuzione: `net::ERR_BLOCKED_BY_ADMINISTRATOR` alla navigazione verso fixture; test non completato. Nuovo `tests/planner-browser.py` verifica selezione esplicita e omonimi, no ricerca con testo libero, risultato e zone, invalidazione e viewport; predisposto, non eseguito. Eseguire in ambiente autorizzato; non aggirare policy.
+
+Checklist manuale alpha.4: (1) FTP completo e aggiornamento SW, (2) Altro senza Località, (3) capienza apertura/refresh, 9 esclusa 19/90, M, tutti i livelli e obsolescenza anche a schermo aperto, (4) Arrivi alla fermata e ritorno con filtri identici, (5) planner paline omonime, giorni reali, zone non prezzo, (6) avvisi e no risultato, (7) tutte viste a 320/390/768/1024/1440/1920 px, tema chiaro/scuro, focus tastiera, (8) nuova build GitHub e APK su dispositivo. SDK/Gradle e PHP DOM non disponibili localmente.

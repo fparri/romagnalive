@@ -65,7 +65,7 @@ jobs:
       - name: Verify debug APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/romagna-live-0.1.0-alpha.3-android-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/romagna-live-0.1.0-alpha.4-android-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/*-debug.apk
       - name: Optional release signing (trusted branch or tag only)
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
@@ -83,14 +83,14 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keyfile"
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/zipalign" -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" sign --ks "$keyfile" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/romagna-live-0.1.0-alpha.3-android-release.apk "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" sign --ks "$keyfile" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/romagna-live-0.1.0-alpha.4-android-release.apk "$RUNNER_TEMP/aligned.apk"
           "$tools/apksigner" verify --verbose --print-certs dist/*-release.apk
       - name: Package web and checksums
         run: |
-          (cd web && zip -qr ../dist/romagna-live-0.1.0-alpha.3-web-deploy.zip . -x 'config.php')
+          (cd web && zip -qr ../dist/romagna-live-0.1.0-alpha.4-web-deploy.zip . -x 'config.php')
           (cd dist && sha256sum *.apk *.zip > sha256sums.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: romagna-live-0.1.0-alpha.3
+          name: romagna-live-0.1.0-alpha.4
           path: dist/
           if-no-files-found: error

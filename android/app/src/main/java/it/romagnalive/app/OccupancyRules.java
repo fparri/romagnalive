@@ -25,12 +25,19 @@ final class OccupancyRules {
         } catch (DateTimeException e) { return null; }
     }
     static String level(String src) {
-        return switch (src) {
-            case "Img/stopCompleto.png" -> "full";
-            case "Img/checkedNormale.png" -> "normal";
-            case "Img/cerchioNonDisp.png" -> "unavailable";
+        String path;
+        try { path = java.net.URI.create(src.trim()).getRawPath(); }
+        catch (IllegalArgumentException e) { return "unknown"; }
+        if (path == null) return "unknown";
+        return switch (path.substring(path.lastIndexOf('/')+1).toLowerCase(Locale.ROOT)) {
+            case "stopcompleto.png" -> "full";
+            case "checkednormale.png" -> "normal";
+            case "cerchionondisp.png" -> "unavailable";
             default -> "unknown";
         };
+    }
+    static boolean matchesLine(String line, String selected) {
+        return selected.isEmpty() || line.equalsIgnoreCase(selected);
     }
     static String age(long observed, long now) {
         long seconds = now-observed;
