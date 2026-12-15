@@ -4,7 +4,7 @@ import base64, hashlib, json, re, sys
 root=Path(__file__).resolve().parents[1]
 web=root/'web'
 version=re.search(r"versionName '([^']+)'",(root/'android/app/build.gradle').read_text()).group(1)
-paths=['assets/style.css','assets/planner.js','assets/arrivals.js','assets/occupancy.js','assets/app.js']
+paths=['assets/style.css','assets/planner.js','assets/arrivals.js','assets/occupancy.js','assets/maps.js','assets/app.js']
 assets={f'{p}?v={version}':'sha256-'+base64.b64encode(hashlib.sha256((web/p).read_bytes()).digest()).decode() for p in paths}
 html=web/'app.html';old_html=html.read_text();new_html=old_html
 for path in paths:

@@ -118,3 +118,9 @@ Specifiche e reverse engineering dei test utente, senza app. Baseline storica co
 
 ### Hotfix alpha.3-occfix.1 — Capienza, 15/12/2026
 Diagnostica utente su hosting: `Rilevazioni capienza non riconosciute (116 righe scartate; immagine: 116)`. Tabella, intestazioni, bacini e timestamp superano la validazione; il vecchio XPath `./img` richiedeva esattamente un figlio diretto. Il markup grezzo ricevuto dall’hosting non è disponibile: non è dimostrato se le immagini siano annidate, mancanti o multiple. Nuovo parser PHP ricerca discendenti `img` per local-name; Android cerca ricorsivamente. Nomi file noti riconosciuti anche con percorso assoluto/query; nessuna immagine scaricata. Se la cella non contiene esattamente una immagine riconosciuta, conservare l’osservazione valida con `unknown`, non equipararla a `unavailable` ufficiale. Risposta parziale con conteggi PHP, visibili nel frontend aggiornato. Nessuna nuova dipendenza o richiesta. Test DOM aggiunti per wrapper, assenza e ambiguità; esecuzione DOM non possibile localmente (estensione mancante), collaudo hosting ancora necessario. Versione app invariata, hotfix sorgente. Restano aperti filtro esatto per linea, rimozione Località autonoma e ricerca utile nel planner (User First, Zero Dead Ends).
+
+## 0.1.0-beta.1-rc.4 — 15/12/2026
+- Mappe OSM su richiesta nei tracciati delle varianti e negli orari con shape valida, Web e Android, senza chiave o librerie; fallback schema, attribuzione, cache browser/Android.
+- Rivendite: link alla ricerca ufficiale anche se Open Data risponde HTTP 500; nessun record fittizio.
+- Browser QA: etichette esplicite, asserzione combobox Bacino e diagnostica al fallimento, mantenuti test e runner.
+- Sesta risorsa SRI, test geometria JS/JDK e fixture browser mappe. Candidata non collaudata integralmente.

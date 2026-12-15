@@ -109,3 +109,6 @@ Nessun endpoint aggiunto o rimosso. Riscontro utente alpha.4 `7113` / `37113`: n
 | {route}.json | famiglia | Tutte le varianti consultabili, shape schematiche, fermate ordinate |
 
 Le 16 operazioni XML equivalenti, GetLinee2 e HelloWorld non vengono chiamate; 34 operazioni note totali. Le fonti empiriche autocomplete/localities/catalogBase, corse non garantite (solo link), integrazione tariffaria reale e avvisi per linea/bacino più completi rimangono in inventario. BusOne resta registrato e fuori dal runtime della RC.3.
+
+### RC.4 — 15/12/2026
+Open Data RIVENDITE_RN_JSON: HTTP 500 osservato dall’utente in RC.3, contratto GET/POST pubblico, payload non verificato RN/RA/FC. Link a ricerca ufficiale Punti Vendita (non nuova API). Cartografia esterna separata dai dati di trasporto: https://tile.openstreetmap.org/{z}/{x}/{y}.png, OSMF policy, raster visibile su richiesta; nessuna API key, no proxy/prefetch. Nessuna nuova API Start o BusOne attiva; mantenere tutte le risorse residue e gate RC.3.

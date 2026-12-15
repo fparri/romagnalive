@@ -22,3 +22,6 @@ Questa è una candidata sorgente, non una beta approvata. Il nome non attesta in
 2. Installare APK verificato e aggiornare Web con ZIP deploy, conservando configurazione e dati locali. Confrontare ricerca esatta, preferiti, arrivi, Metromare, orari, planner e capienza.
 3. Verificare i tre bacini, gli stati e gli errori documentati; confrontare il planner con itinerari ufficiali nei limiti del suo algoritmo. Nessun polling di massa.
 4. Test offline e ripristino, accessibilità, sicurezza e autorizzazioni. Registrare esiti e blocchi in docs/tests.md. Solo a gate chiusi, nuova release beta approvata con versionCode incrementato.
+
+### Aggiornamento RC.4
+Browser QA RC.3: installazione riuscita, test dashboard fallisce su label Bacino. Correzione candidata e diagnostica; attendere nuovo run. Rivendite RN 500 upstream: fallback ufficiale non prova successo API. Gate cartografia: rendering e allineamento su shape reale, viewport, attribuzione, referrer, caching, disconnessione/errore, lifecycle Android e condizioni OSM. BusOne differito.

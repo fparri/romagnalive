@@ -1,12 +1,13 @@
 'use strict';
 // ASSETS BEGIN
-const version="0.1.0-beta.1-rc.3";
+const version="0.1.0-beta.1-rc.4";
 const integrity={
-  "assets/style.css?v=0.1.0-beta.1-rc.3": "sha256-DYsEhp+omsjgO58NkSwVhy7CCtxK/icQhj8MOVVqqSs=",
-  "assets/planner.js?v=0.1.0-beta.1-rc.3": "sha256-E3ajVBURZtrh+Ssb2KDvzTKWHX+YFnrRe1qO8ejk7sE=",
-  "assets/arrivals.js?v=0.1.0-beta.1-rc.3": "sha256-v2jqa/HVucc9CucFniS9Pd5+Tu5wGctlXQDE3+eTOTs=",
-  "assets/occupancy.js?v=0.1.0-beta.1-rc.3": "sha256-GZbI91Mp0oYDSBSC6ISakJhiJxeBB7dvv3WJSI9nfrM=",
-  "assets/app.js?v=0.1.0-beta.1-rc.3": "sha256-Jwr3RNaHbR3tex7rAEBSkZ4wVynN9FhAlntVnIc5Khc="
+  "assets/style.css?v=0.1.0-beta.1-rc.4": "sha256-PgVVRdq+be+Tp+UmDUzkYdo9lKy31Kt7HFqg17imyFo=",
+  "assets/planner.js?v=0.1.0-beta.1-rc.4": "sha256-E3ajVBURZtrh+Ssb2KDvzTKWHX+YFnrRe1qO8ejk7sE=",
+  "assets/arrivals.js?v=0.1.0-beta.1-rc.4": "sha256-v2jqa/HVucc9CucFniS9Pd5+Tu5wGctlXQDE3+eTOTs=",
+  "assets/occupancy.js?v=0.1.0-beta.1-rc.4": "sha256-GZbI91Mp0oYDSBSC6ISakJhiJxeBB7dvv3WJSI9nfrM=",
+  "assets/maps.js?v=0.1.0-beta.1-rc.4": "sha256-UZSMo9liIsAZxwrnGRb071D3i3pEuP9KPvSRHWDMCa8=",
+  "assets/app.js?v=0.1.0-beta.1-rc.4": "sha256-UunAK/4RB+DJW5wFRtflxus3k/hT3GTT3LvUhJdM33c="
 };
 // ASSETS END
 const prefix='romagnalive-'+self.registration.scope+'-';

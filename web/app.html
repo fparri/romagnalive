@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#142437">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; worker-src 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' https://tile.openstreetmap.org; object-src 'none'; base-uri 'self'; worker-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Romagna Live</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="assets/style.css?v=0.1.0-beta.1-rc.3" integrity="sha256-DYsEhp+omsjgO58NkSwVhy7CCtxK/icQhj8MOVVqqSs=">
+  <link rel="stylesheet" href="assets/style.css?v=0.1.0-beta.1-rc.4" integrity="sha256-PgVVRdq+be+Tp+UmDUzkYdo9lKy31Kt7HFqg17imyFo=">
 </head>
 <body>
   <header>
@@ -28,10 +29,11 @@
     <aside id="search-preview" aria-label="Risultati della ricerca" hidden></aside>
     <main id="main"><p>Caricamento…</p><noscript>Attiva JavaScript oppure consulta <a href="https://infobus.startromagna.it/">Infobus ufficiale</a>.</noscript></main>
   </div>
-  <footer>Romagna Live · non ufficiale · 0.1.0-beta.1-rc.3 · Dati Start Romagna</footer>
-  <script src="assets/planner.js?v=0.1.0-beta.1-rc.3" integrity="sha256-E3ajVBURZtrh+Ssb2KDvzTKWHX+YFnrRe1qO8ejk7sE=" defer></script>
-  <script src="assets/arrivals.js?v=0.1.0-beta.1-rc.3" integrity="sha256-v2jqa/HVucc9CucFniS9Pd5+Tu5wGctlXQDE3+eTOTs=" defer></script>
-  <script src="assets/occupancy.js?v=0.1.0-beta.1-rc.3" integrity="sha256-GZbI91Mp0oYDSBSC6ISakJhiJxeBB7dvv3WJSI9nfrM=" defer></script>
-  <script src="assets/app.js?v=0.1.0-beta.1-rc.3" integrity="sha256-Jwr3RNaHbR3tex7rAEBSkZ4wVynN9FhAlntVnIc5Khc=" defer></script>
+  <footer>Romagna Live · non ufficiale · 0.1.0-beta.1-rc.4 · Dati Start Romagna</footer>
+  <script src="assets/planner.js?v=0.1.0-beta.1-rc.4" integrity="sha256-E3ajVBURZtrh+Ssb2KDvzTKWHX+YFnrRe1qO8ejk7sE=" defer></script>
+  <script src="assets/arrivals.js?v=0.1.0-beta.1-rc.4" integrity="sha256-v2jqa/HVucc9CucFniS9Pd5+Tu5wGctlXQDE3+eTOTs=" defer></script>
+  <script src="assets/occupancy.js?v=0.1.0-beta.1-rc.4" integrity="sha256-GZbI91Mp0oYDSBSC6ISakJhiJxeBB7dvv3WJSI9nfrM=" defer></script>
+  <script src="assets/maps.js?v=0.1.0-beta.1-rc.4" integrity="sha256-UZSMo9liIsAZxwrnGRb071D3i3pEuP9KPvSRHWDMCa8=" defer></script>
+  <script src="assets/app.js?v=0.1.0-beta.1-rc.4" integrity="sha256-UunAK/4RB+DJW5wFRtflxus3k/hT3GTT3LvUhJdM33c=" defer></script>
 </body>
 </html>

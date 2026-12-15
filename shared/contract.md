@@ -27,3 +27,6 @@ Proprietà locali facoltative `favoriteLine`/`favoriteDestination` (stringhe); c
 - `action=archive&basin=<bacino>`: `data=[{title,url}]`, massimo 100 link a singoli avvisi InfoBus con URL HTTPS ufficiale; elenco generale non filtrato. Non rappresenta elenco di avvisi attivi certificati. In caso di struttura non riconosciuta 502 e link ufficiale sempre accessibile.
 - `action=stop-zone&basin=<bacino>&stopId=<id>`: `data={zone:string|null,name:string|null}` dal dataset fare-zones; nessun prezzo e nessuna deduzione su paline mancanti.
 - PHP e Android: nessun nuovo segreto/config obbligatoria; stesso opt-in sperimentale; chiamate solo su richiesta, nessun accesso BusOne, niente cache PHP persistente.
+
+### RC.4
+Nessun nuovo contratto API trasporto. Shape programmata [lat,lon] validata per Web Mercator, massimo 20.000 punti, overlay OSM senza associazioni a veicoli. Errori Open Data HTTP distinti da lista vuota; link ufficiale Rivendite.
