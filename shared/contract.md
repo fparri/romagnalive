@@ -1,4 +1,4 @@
-# Contratto alpha.3 (schemaVersion 1 invariato)
+# Contratto alpha.7 (schemaVersion 1 invariato)
 
 Contratti upstream completi nel master §4 e inventario API in docs. Il modello qui descrive i campi effettivamente esposti dall'alpha; non il modello futuro proposto nel master §5. UTF-8, ID stringa e scope bacino. `null` indica non noto. Android usa oggetti JSON nativi; alcuni campi opzionali assenti o stringhe vuote (tripId/vehicleId) nell'adapter Android: parità esatta da completare.
 
@@ -11,3 +11,13 @@ PHP API GET same-origin: catalog/arrivals/metro/trip/schedule/lines, P2 alerts/f
 HTTP 429 propaga `Retry-After` valido se presente; nessuna scrittura server. HTTP 403 upstream propagato. Calendario: data valida obbligatoria; ID di servizio senza calendario corrispondente non verificabile e non incluso nel risultato. ID vuoti mantengono compatibilità con fixture senza calendario.
 
 Occupancy (P2): `{basin,line,stopName,stopId,vehicleId,level,observedAt,sourceTime}`. ID stringhe, `observedAt` epoch secondi ricavato da data civile Europe/Rome senza offset (date impossibili/ambigue scartate). `level` full/normal/unavailable/unknown. Envelope state ok/partial/empty; schema sconosciuto errore. `sourceTime` è la data del singolo record; `fetchedAt` non ne sostituisce la data. Età ricalcolata localmente durante la consultazione (<=90 s recente, <=300 s ultimo noto, oltre obsoleto, futuro non utilizzabile). Tutti i livelli sono riferiti alla rilevazione, non all'attuale capienza. Niente GPS/tripId/direzione; join palina solo esatto bacino+ID; ricerca veicolo non prova corrispondenza di corsa.
+
+Planner alpha.6: eventi trip in minuti del giorno di servizio 0–2879, monotoni; diretti valutati prima dei cambi, deduplica per sequenza di tratta visibile (linea, palina in/out, partenza, arrivo). Limiti 180 minuti, 100 partenze, attesa 3–90 minuti, stesso stop per il cambio, 150000 candidati e 3000 risultati distinti, sei risultati ordinati. Gli orari >24:00 restano nel giorno di servizio; nessuna ricerca automatica sul giorno precedente.
+
+Presentazione alpha.7: anteprime preferiti in memoria, no polling dashboard; grafico viaggio da differenze tra minuti di servizio, non posizione o previsione live. Destinazioni Metromare riportate senza deduzione della direzione.
+
+### Alpha.8 — planner e presentazione
+Filtro Pareto stretto su partenza, arrivo, cambi, prima di 6 risultati; parità mantenuta, finestra 180 min, 100 partenze solo per trasferimenti. Paline vicine: alternative selezionate esplicitamente dal catalogo, distanza approssimata in linea d’aria entro 300 m, fino a 8, nessun cambio pedonale. Nessuna modifica JSON/backend.
+
+### Beta candidata — preferiti ed esplorazione
+Proprietà locali facoltative `favoriteLine`/`favoriteDestination` (stringhe); confronto NFC, trim, case insensitive esatto, nessuna normalizzazione di accenti o substring; vuoto significa tutte. Non fanno parte del contratto upstream. Una coppia per fermata preferita; anteprima e tabellone esplicitamente filtrato, sempre possibile consultare tutti gli arrivi. Esplora linee usa `routes[]` del catalogo; non implica ordine, orari o direzione.

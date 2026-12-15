@@ -26,12 +26,27 @@ const ArrivalDisplay = {
     }
     return {label,tone,eta,note};
   },
-  sortKey(a, fresh) {
-    if (!fresh) return 0;
-    if(a.status==='arriving') return -1;
+  minutes(value) {
+    const m=/^(\d{1,2}):([0-5]\d)$/.exec(value||'');
+    return m && +m[1]<=47 ? +m[1]*60 + +m[2] : null;
+  },
+  sortKey(a, fresh, clock) {
     if(a.status==='cancelled') return 20000;
-    if(Number.isInteger(a.waitMinutes)) return a.waitMinutes;
-    return 10000;
-  }
+    if(fresh && a.status==='arriving') return -10000;
+    const usable=fresh && !['no_info','unknown'].includes(a.status);
+    if(usable && Number.isInteger(a.waitMinutes) && a.waitMinutes>=0) return a.waitMinutes;
+    const t=this.minutes(usable && a.predictedTime ? a.predictedTime : a.scheduledTime);
+    const now=this.minutes(clock);
+    if(t===null) return 10000;
+    if(now===null) return t;
+    if(t>=1440) return t-now;
+    // Near-midnight rollover; HH:mm lacks a service-day date. Keep the nearest day.
+    return ((t-now+2160)%1440)-720;
+  },
+  matchesFavorite(a,line='',destination='') {
+    const norm=s=>String(s??'').trim().normalize('NFC').toLowerCase();
+    return (!norm(line)||norm(a.line)===norm(line))&&(!norm(destination)||norm(a.destination)===norm(destination));
+  },
+  lineLabel(line) { return /^metromare$/i.test(line||'')?'M':String(line||''); }
 };
 if(typeof module!=='undefined') module.exports=ArrivalDisplay;

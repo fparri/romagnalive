@@ -1,3 +1,46 @@
+## 0.1.0-beta.1-rc.1 — 2026-12-15
+
+- Candidata alla beta: non promossa, gate reali aperti.
+- Preferiti con filtro persistente per linea/destinazione, anteprime e arrivi filtrati; dati precedenti compatibili.
+- Esplora linee nei tre bacini da catalogo, paline associate e accesso alle rilevazioni della linea.
+- Android: calendario nativo negli orari e protezione da risultati obsoleti.
+- Nuovi casi di parità Java/JS per filtri; job CI browser QA con fixture.
+- PHP, inventario API, evidenze, P2 opt-in e toolchain invariati. Nessun APK compilato.
+
+## 0.1.0-alpha.8 — 2026-12-15
+
+- Planner: filtro di dominanza stretta prima del cap UI; tutte le partenze dirette nella finestra; indice delle coincidenze che raggiungono la destinazione. Test San Vito, >100 partenze e confronti esaustivi.
+- Suggerimenti paline vicine entro 300 m su entrambe le piattaforme (max 8, scelta esplicita, nessun walking routing); trasferimenti tra paline distinte non introdotti.
+- Metromare: attese numeriche recenti sintetiche per destinazione, dettagli paline espandibili, nessun filtro superfluo; timeline Web più densa.
+- Planner: risultati espandibili, durate leggibili, barra con etichette quando lo spazio lo consente; form allineato e codice non ripetuto.
+- Android: CTA primarie, campi e schede coerenti, spinner con colori tema, nav con icone Canvas, stella nel titolo, comandi arrivi e data/ora affiancati, gestione preferiti espandibile; nessuna lib UI.
+- Avvisi e corse non garantite: link ufficiali, non inferire assenza di disservizi. Backend identico. VersionCode 8.
+
+## 0.1.0-alpha.7 — 2026-12-15
+
+- Dashboard preferiti: anteprima manuale per palina, istantanee indipendenti e scadenza locale.
+- Pianifica nella navigazione principale con selezione bacino e P2 invariato.
+- Metromare Web: lista stazioni affiancata e raggruppamento per destinazione della fonte.
+- Planner: barra proporzionale di tratte e cambio in Web e Android.
+- Nessuna modifica backend, fonte o algoritmo di routing.
+
+## 0.1.0-alpha.6 — 15/12/2026
+
+- Planner: diretti prima delle coincidenze, indice temporale, deduplica itinerari e validazione intervallo servizio; motore Java puro con test stress e notte.
+- Ricerca: ranking ID/nome/linea esatti e prefissi, niente sottostringa nei numeri delle linee; stessa policy Android/Web.
+- UI: inversione paline, suggerimenti Web da tastiera e selettori nativi Android di data/ora.
+- PWA: ripresa foreground su pageshow, fallback solo entry point, versione packaging da Gradle.
+- VersionCode 6; toolchain, backend, capienza, fonti e vincoli invariati. Nessun APK locale o collaudo browser dichiarato.
+
+## 0.1.0-alpha.5 — 15/12/2026
+
+- Arrivi cronologici anche senza realtime; badge M comune, fallback programmato.
+- Layout desktop allineato, percorso schematico e Metromare, orari per destinazione/ora, planner con durata/attesa cambio.
+- Preferiti riordinabili/rinominabili, ultimo rilevamento fresco in memoria, navigazione contestuale.
+- Consultazione rilevazioni della linea anziché ricerca veicolo non dimostrata; avvisi vuoti con riferimento ufficiale.
+- URL CSS/JS versionati, SRI SHA-256 e controllo CI/package; toolchain Android invariata.
+- Nessuna nuova fonte/dipendenza; join veicolo e interscambi tra paline distinte non dimostrati. Test e limiti in docs/tests.md.
+
 ## 0.1.0-alpha.4 — 15/12/2026
 - User First: rimosso elenco Località senza azioni (API conservate), Altro organizzato per attività, avvisi in vista dedicata.
 - Planner: suggerimenti reali da catalogo, scelta palina esplicita, gestione input invalidati, risultati e zone separate.

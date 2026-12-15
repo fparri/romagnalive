@@ -75,3 +75,36 @@ Decisione Pareto: nessuna nuova interrogazione upstream nell’implementazione, 
 - Android navigation patterns: https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns — navigazione contestuale, ritorno alla vista precedente e layout in funzione dello spazio. Nessuna dipendenza AndroidX introdotta.
 - GTFS Schedule Reference: https://gtfs.org/documentation/schedule/reference/ — distinzione nome leggibile e ID fermata, scelta di ID espliciti da catalogo; non implica che i dataset empirici Start siano GTFS conformi.
 - Evidenza utente occfix.1: 34 rilevazioni Rimini con Normale, Metromare, apertura E00015 Ravenna-Parenzo. Screenshot di arrivi con linea 4 Bellaria Cagnona, ritardo +5. Non dimostra l'identità della corsa del mezzo della rilevazione. Stato Completo/Non disponibile e collaudo su altri bacini aperti. Il sorgente e gli endpoint restano invariati lato backend.
+
+## Alpha.5 — 15/12/2026: coerenza release, calendario e fonti
+
+- https://web.dev/articles/service-worker-lifecycle — ciclo di vita, cache per release e attivazione dopo chiusura delle schede. Decisione: versione negli URL degli asset, SHA-256 SRI e verifica in install, nessun skipWaiting; non confondere aggiornamento worker con invalidazione automatica della cache HTTP.
+- https://gtfs.org/documentation/schedule/reference/ — mantenere l'orario di servizio >24:00 e separare raggruppamento grafico da semantica temporale. Non dimostra che la fonte Start sia GTFS.
+- https://www.startromagna.it/infobus/?b=rimini — pagina pubblica consultata nella ricerca: sono presenti comunicazioni di servizio anche riferite a dicembre 2026. Non usare il riepilogo o il label della pagina come prova di validità live di ogni avviso; risposta AJAX vuota osservata dall'utente non equivale a zero avvisi. Link ufficiale, non nuovo scraper.
+- https://infobus.startromagna.it/CapienzaAutobusTempoReale/ — snapshot web mostra `37113` linea 1 Arco d'Augusto, ma non è simultaneo ai dati Infobus dell'utente. Nessun contratto ufficiale di conversione ID trovato: non usare suffissi/prefissi o associare automaticamente occupazione/corsa. Vedi evidenza alpha.4.
+
+## Alpha.6 — ricerca tecnica 15/12/2026
+
+- GTFS Schedule Reference, https://gtfs.org/documentation/schedule/reference/ — ore oltre 24:00 appartengono al giorno di servizio. Applicato ai limiti del planner; non dimostra i calendari Start Romagna né risolve automaticamente il giorno civile precedente.
+- W3C WAI APG, https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ — accessibilità dei suggerimenti e navigazione tastiera. Soluzione KISS: input e pulsanti HTML nativi, frecce/Escape/Tab/Enter, selezione esplicita; non si rivendica implementazione completa del pattern combobox ARIA o certificazione.
+- MDN, https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers e https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching — cache versionata, ciclo di installazione/attivazione e risposte offline circoscritte; preservati SRI e attivazione non forzata.
+
+Nessun nuovo endpoint né verifica live della corrispondenza 7113/37113. Ricerca documentale separata dai test sintetici.
+
+### Alpha.7 — 15/12/2026
+- https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns — navigazione primaria da 3 a 5 destinazioni e adattamento alla dimensione. Implementazione nativa senza dipendenze suggerite dalle guide.
+- https://www.w3.org/WAI/WCAG22/Understanding/reflow — obiettivo 320 CSS px, verifica ancora necessaria.
+- https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/title — semantica SVG. Barra viaggio decorativa con legenda testuale equivalente, nessun asset remoto.
+
+## Alpha.8 — fonti e decisioni (15/12/2026)
+- https://www.microsoft.com/en-us/research/publication/round-based-public-transit-routing/ — criterio Pareto arrivo/cambi; estensione locale con partenza flessibile, non implementazione RAPTOR.
+- https://gtfs.org/documentation/schedule/schedule-best-practices/ — trasferimenti condizionati da barriere e rete pedonale; nessuna equivalenza fra prossimità e percorso.
+- https://developer.android.com/guide/topics/ui/accessibility/views/apps-views — target interattivi 48dp e accessibilità Views; QA sul dispositivo ancora necessaria.
+- https://www.startromagna.it/infobus/?b=rimini e https://www.startromagna.it/corse-non-garantite/ — pagine ufficiali disponibili, consultazione esplicita tramite link, nessuna nuova interrogazione automatica; avviso non garantito non equivale a soppressione confermata.
+
+### Candidata beta — 15/12/2026
+- https://gtfs.org/documentation/schedule/reference/ — `parent_station`, `transfers`, `pathways` distinguono relazioni fra stazioni e percorribilità; non ricavare interscambi pedonali da distanza sola.
+- https://www.startromagna.it/servizi/open-data/ e https://servizi.startromagna.it/opendata/NOTE_LEGALI — licenza CC BY 3.0 Italia con condizioni per Open Data, non autorizzazione generale degli endpoint Infobus.
+- https://developer.android.com/guide/topics/ui/accessibility/views/apps-views — target interattivi 48 dp, descrizioni significative; verifica TalkBack su dispositivo ancora aperta.
+- https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/updateViaCache — mantenere cache versionate e controllo update, QA reale ancora aperta.
+Nessuna nuova interrogazione automatica delle fonti empiriche; nessuna prova di join veicolo/corsa o trasferimento fra paline aggiunta.

@@ -1,0 +1,11 @@
+line	destination	wantedLine	wantedDestination	match
+9	RIMINI FS	9	Rimini FS	true
+19	RIMINI FS	9	Rimini FS	false
+90	RIMINI FS	9		false
+9	RIMINI FS	9	Rimini	false
+9	RIMINI FS			true
+9	RIMINI FS	 9 	 rimini fs 	true
+MetroMare	Riccione FS	metromare	Riccione FS	true
+9	Forlì	9	Forli	false
+9	Forlì	9	Forlì	true
+9	Riccione FS		Rimini FS	false

@@ -90,3 +90,7 @@ Inventario e URL upstream invariati. Nuova evidenza pubblica FAQ Infobus e legen
 | `https://infobus.startromagna.it/CapienzaAutobusTempoReale/` | GET HTML, `GridView1` 7 colonne, tre icone note | sorgente utente 15/12/2026 + pagina pubblica | PHP/Android sperimentali, GET successive e join veicolo non collaudati |
 
 Il codice legge solo HTML, non i postback; dettagli nel master e contratto condiviso. Nessun dato GPS o tripId; apertura palina per ID esatto, nessun join automatico arrivi.
+
+## Consolidamento alpha.5
+
+Nessun endpoint aggiunto o rimosso. Riscontro utente alpha.4 `7113` / `37113`: non è provata la conversione di identificativi. La vista dal dettaglio consulta rilevazioni per linea, senza attribuzione alla corsa. La fonte avvisi AJAX ha restituito zero su Rimini durante il collaudo; la pagina pubblica contiene avvisi, verificare contratto e filtri senza scraping aggiuntivo non autorizzato.

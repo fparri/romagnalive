@@ -1,8 +1,9 @@
 """Build reproducible source/deploy archives; not an APK compiler."""
 from pathlib import Path
-import zipfile,hashlib,sys
+import zipfile,hashlib,sys,subprocess,re
 root=Path(__file__).resolve().parents[1]; dest=Path(sys.argv[1] if len(sys.argv)>1 else root.parent).resolve();dest.mkdir(parents=True,exist_ok=True)
-version='0.1.0-alpha.4';stem=f'romagna-live-{version}'
+subprocess.run([sys.executable,str(root/'scripts/stamp_assets.py')],check=True)
+version=re.search(r"versionName '([^']+)'",(root/'android/app/build.gradle').read_text()).group(1);stem=f'romagna-live-{version}'
 blocked={'config.php','local.properties','.git','.gradle','build','__pycache__','dist'}
 def allowed(p):return not any(x in blocked for x in p.parts) and p.suffix.lower() not in {'.apk','.jks','.keystore','.log','.pyc'}
 def pack(name,base,paths):

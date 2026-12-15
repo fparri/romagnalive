@@ -18,7 +18,7 @@ def fake(route):
  if path.is_file():return route.fulfill(path=path)
  route.abort()
 with sync_playwright() as p:
- browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+ browser=p.chromium.launch(executable_path=__import__('os').environ.get('RL_CHROMIUM') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').exists() else None),headless=True,args=['--no-sandbox'])
  context=browser.new_context(viewport={'width':1440,'height':900},service_workers='block');context.route('**/*',fake)
  page=context.new_page();page.set_default_timeout(4000);errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
  page.goto(base,timeout=5000);page.get_by_role('button',name='Altro',exact=True).click();page.get_by_role('button',name='Capienza e mezzi').click()

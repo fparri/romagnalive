@@ -1,1 +1,41 @@
-'use strict';const prefix='romagnalive-'+self.registration.scope+'-',cache=prefix+'0.1.0-alpha.4',files=['app.html','assets/style.css','assets/planner.js','assets/arrivals.js','assets/occupancy.js','assets/app.js','manifest.webmanifest','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable.png'];self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(cache);for(const path of files){const url=new URL(path,self.registration.scope);const r=await fetch(url,{cache:'reload',redirect:'error'});if(!r.ok||r.redirected||r.url!==url.href||(!path.endsWith('.html')&&(r.headers.get('content-type')||'').includes('text/html')))throw Error('Asset non valido');if(path==='app.html'&&!(await r.clone().text()).includes('id="main"'))throw Error('Shell non valida');await c.put(url,r)}})()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cache)await caches.delete(k)})()));self.addEventListener('fetch',e=>{const u=new URL(e.request.url),scope=new URL(self.registration.scope);if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.open(cache).then(c=>c.match(new URL('app.html',scope)))));return}if(files.some(f=>new URL(f,scope).href===u.href))e.respondWith(caches.open(cache).then(async c=>await c.match(e.request)||fetch(e.request)))});
+'use strict';
+// ASSETS BEGIN
+const version="0.1.0-beta.1-rc.1";
+const integrity={
+  "assets/style.css?v=0.1.0-beta.1-rc.1": "sha256-5cfxQisNQJwwRk8pktTa7D9ViFv3Rre8kyXMfTDwpow=",
+  "assets/planner.js?v=0.1.0-beta.1-rc.1": "sha256-E3ajVBURZtrh+Ssb2KDvzTKWHX+YFnrRe1qO8ejk7sE=",
+  "assets/arrivals.js?v=0.1.0-beta.1-rc.1": "sha256-v2jqa/HVucc9CucFniS9Pd5+Tu5wGctlXQDE3+eTOTs=",
+  "assets/occupancy.js?v=0.1.0-beta.1-rc.1": "sha256-3dyLGyZgOPvaH6053wxcsy4qclHW2UbpquS9EXk1tlc=",
+  "assets/app.js?v=0.1.0-beta.1-rc.1": "sha256-6zTKpQAwkN9LoiBZtg4q4i7+PV53BrIFaDG8czy4INs="
+};
+// ASSETS END
+const prefix='romagnalive-'+self.registration.scope+'-';
+const cache=prefix+version;
+const files=['app.html',...Object.keys(integrity),'manifest.webmanifest','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable.png'];
+const scoped=path=>new URL(path,self.registration.scope);
+async function loadAsset(path){
+  const url=scoped(path);
+  const response=await fetch(url,{cache:'reload',redirect:'error',...(integrity[path]?{integrity:integrity[path]}:{})});
+  if(!response.ok||response.redirected||response.url!==url.href||(!path.endsWith('.html')&&(response.headers.get('content-type')||'').includes('text/html')))throw Error('Asset non valido: '+path);
+  if(path==='app.html'&&!(await response.clone().text()).includes('assets/app.js?v='+version))throw Error('Shell non valida');
+  return response;
+}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const storage=await caches.open(cache);
+  try{for(const path of files)await storage.put(scoped(path),await loadAsset(path));}
+  catch(error){await caches.delete(cache);throw error;}
+  // No skipWaiting: let already-open pages keep their version.
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cache)await caches.delete(key);
+})()));
+self.addEventListener('fetch',event=>{
+  const url=new URL(event.request.url),scope=new URL(self.registration.scope);
+  if(event.request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+  if(event.request.mode==='navigate'&&['','index.php','app.html'].some(p=>scoped(p).pathname===url.pathname)){
+    event.respondWith(fetch(event.request).catch(()=>caches.open(cache).then(c=>c.match(scoped('app.html')))));return;
+  }
+  const path=files.find(f=>scoped(f).href===url.href);
+  if(path)event.respondWith(caches.open(cache).then(async c=>await c.match(event.request)||loadAsset(path)));
+  // API and other requests are deliberately not cached.
+});
