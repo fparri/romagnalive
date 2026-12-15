@@ -1,0 +1,133 @@
+{
+  "test": "P2 mirato (sperimentale)",
+  "basin": "forli-cesena",
+  "date": "2026-12-15T10:28:39+00:00",
+  "checks": {
+    "journey": {
+      "ok": true,
+      "result": {
+        "keys": [
+          "stops",
+          "trips",
+          "calendar"
+        ],
+        "counts": {
+          "stops": 2931,
+          "trips": 3476,
+          "calendar": 175
+        },
+        "firstFields": {
+          "stops": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "trips": [
+            0,
+            1,
+            2
+          ],
+          "calendar": [
+            "days",
+            "start",
+            "end",
+            "add",
+            "remove"
+          ]
+        }
+      }
+    },
+    "autocomplete": {
+      "ok": true,
+      "result": {
+        "keys": [
+          "basin",
+          "places"
+        ],
+        "counts": {
+          "places": 1947
+        },
+        "firstFields": {
+          "places": [
+            "name",
+            "zone",
+            "kind"
+          ]
+        }
+      }
+    },
+    "localities": {
+      "ok": true,
+      "result": {
+        "keys": [
+          "source",
+          "updated",
+          "basin",
+          "localities"
+        ],
+        "counts": {
+          "localities": 288
+        },
+        "firstFields": {
+          "localities": [
+            "name",
+            "zone"
+          ]
+        }
+      }
+    },
+    "fare-zones": {
+      "ok": true,
+      "result": {
+        "keys": [
+          "source",
+          "updated",
+          "basin",
+          "stops"
+        ],
+        "counts": {
+          "stops": 3529
+        },
+        "firstFields": {
+          "stops": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "avvisi_bacino": {
+      "ok": true,
+      "result": {
+        "count": 0,
+        "fields": []
+      }
+    },
+    "avvisi_linea": {
+      "ok": true,
+      "result": {
+        "label": "1",
+        "infoBusId": 860,
+        "cards": 2,
+        "emptyResponse": false
+      }
+    },
+    "zone": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "keys": [
+          "status",
+          "zones",
+          "partenza",
+          "arrivo",
+          "source"
+        ],
+        "zones": 1,
+        "status": "ok"
+      }
+    }
+  },
+  "version": "20261214-fc-1797246894-1.14.17"
+}

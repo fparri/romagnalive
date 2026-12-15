@@ -1,0 +1,14 @@
+<?php
+// QA only: run from private hosting/CLI, not part of web deploy. No automatic polling.
+require __DIR__.'/../web/src/core.php';
+if(PHP_SAPI!=='cli')header('Content-Type: application/json; charset=utf-8');
+$b=PHP_SAPI==='cli'?($argv[1]??'rimini'):($_GET['basin']??'rimini');
+if(!is_string($b)||!isset(BASINS[$b])){http_response_code(400);exit('{"error":"Bacino non valido"}');}
+$out=['test'=>'P2 mirato (sperimentale)','basin'=>$b,'date'=>gmdate('c'),'checks'=>[]];
+function probe(string $name,callable $fn):void{global $out;try{$out['checks'][$name]=['ok'=>true,'result'=>$fn()];}catch(Throwable $e){$out['checks'][$name]=['ok'=>false,'error'=>$e instanceof Failure?$e->getMessage():'Schema non riconosciuto'];}}
+try{$c=configData();$out['version']=$c['dataVersion'];}catch(Throwable $e){$out['error']='Configurazione non disponibile';echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE);exit;}
+foreach(['journey','autocomplete','localities','fare-zones'] as $name){probe($name,function()use($b,$c,$name){$d=dataset($b,$name,$c);$result=['keys'=>array_keys($d),'counts'=>[]];foreach($d as $k=>$v){if(is_array($v)){$result['counts'][$k]=count($v);$first=reset($v);if(is_array($first))$result['firstFields'][$k]=array_keys($first);}}return $result;});}
+probe('avvisi_bacino',function()use($b){$d=jsonData(getHttp(SRO.'/wp-admin/admin-ajax.php',['action'=>'sro_infobus_basin','basin'=>$b],true));guard(($d['success']??false)===true&&is_array($d['data']??null));return ['count'=>count($d['data']),'fields'=>array_keys($d['data'][0]??[])];});
+probe('avvisi_linea',function()use($b,$c){$id=null;$label='';foreach($c['areas'] as $a=>$rows){if(($a==='rimini'||$a==='ravenna'?$a:'forli-cesena')!==$b)continue;foreach($rows as $r)if((int)($r['infoBusId']??0)>0){$id=(int)$r['infoBusId'];$label=text($r['label']);break 2;}}guard($id!==null);$html=getHttp(SRO.'/wp-admin/admin-ajax.php',['action'=>'get_infobus_linea','idPost'=>$id],true);$x=dom($html);return ['label'=>$label,'infoBusId'=>$id,'cards'=>$x->query('//*['.cls('news_list').']')->length,'emptyResponse'=>trim($html)==='0'];});
+probe('zone',function()use($b,$c){$pair=['rimini'=>['A00149','A01175'],'ravenna'=>['702290','702730'],'forli-cesena'=>['5160','5970']][$b];$d=dataset($b,'search',$c);$st=[];foreach($d as $r)if(in_array((string)$r['id'],$pair,true))$st[(string)$r['id']]=$r;guard(isset($st[$pair[0]],$st[$pair[1]]),'Paline storiche non presenti');$r=jsonData(getHttp(SRO.'/wp-admin/admin-ajax.php',['action'=>'sro_fare_zones','basin'=>$b,'from'=>$st[$pair[0]]['name'],'to'=>$st[$pair[1]]['name'],'fromStop'=>$pair[0],'toStop'=>$pair[1]],true));return ['success'=>$r['success']??null,'keys'=>array_keys(is_array($r['data']??null)?$r['data']:[]),'zones'=>$r['data']['zones']??null,'status'=>$r['data']['status']??null];});
+echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE);

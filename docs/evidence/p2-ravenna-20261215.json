@@ -1,0 +1,133 @@
+{
+  "test": "P2 mirato (sperimentale)",
+  "basin": "ravenna",
+  "date": "2026-12-15T10:28:16+00:00",
+  "checks": {
+    "journey": {
+      "ok": true,
+      "result": {
+        "keys": [
+          "stops",
+          "trips",
+          "calendar"
+        ],
+        "counts": {
+          "stops": 2499,
+          "trips": 1732,
+          "calendar": 96
+        },
+        "firstFields": {
+          "stops": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "trips": [
+            0,
+            1,
+            2
+          ],
+          "calendar": [
+            "days",
+            "start",
+            "end",
+            "add",
+            "remove"
+          ]
+        }
+      }
+    },
+    "autocomplete": {
+      "ok": true,
+      "result": {
+        "keys": [
+          "basin",
+          "places"
+        ],
+        "counts": {
+          "places": 1849
+        },
+        "firstFields": {
+          "places": [
+            "name",
+            "zone",
+            "kind"
+          ]
+        }
+      }
+    },
+    "localities": {
+      "ok": true,
+      "result": {
+        "keys": [
+          "source",
+          "updated",
+          "basin",
+          "localities"
+        ],
+        "counts": {
+          "localities": 201
+        },
+        "firstFields": {
+          "localities": [
+            "name",
+            "zone"
+          ]
+        }
+      }
+    },
+    "fare-zones": {
+      "ok": true,
+      "result": {
+        "keys": [
+          "source",
+          "updated",
+          "basin",
+          "stops"
+        ],
+        "counts": {
+          "stops": 2827
+        },
+        "firstFields": {
+          "stops": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "avvisi_bacino": {
+      "ok": true,
+      "result": {
+        "count": 0,
+        "fields": []
+      }
+    },
+    "avvisi_linea": {
+      "ok": true,
+      "result": {
+        "label": "192",
+        "infoBusId": 292158,
+        "cards": 0,
+        "emptyResponse": false
+      }
+    },
+    "zone": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "keys": [
+          "status",
+          "zones",
+          "partenza",
+          "arrivo",
+          "source"
+        ],
+        "zones": 1,
+        "status": "ok"
+      }
+    }
+  },
+  "version": "20261214-fc-1797246894-1.14.17"
+}

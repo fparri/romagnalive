@@ -1,0 +1,11 @@
+# Installazione web/PWA — 0.1.0-alpha.1
+
+Release sperimentale personale, non app ufficiale. Richiede PHP 8.4.x, cURL, DOM/libxml, JSON, HTTPS, DNS/HTTPS in uscita e directory scrivibile privata fuori da tutte le webroot. L'hosting PHP 8.4.28 dell'utente aveva cURL e DOM nei test preliminari, non ancora in questa app.
+
+1. Estrai lo ZIP deploy in una sottocartella via FTP/SFTP (includi `.htaccess`). Proteggi l'intera cartella con autenticazione dell'hosting, HTTPS valido. Non pubblicare un proxy aperto.
+2. Crea una directory dedicata fuori dalla webroot, scrivibile solo dall'utente PHP (idealmente 0700, mai condivisa con altre app). Controlla open_basedir. Copia `config.example.php` in `config.php`, imposta `private_dir` al percorso assoluto. Dopo verifica delle condizioni e autorizzazione all'uso personale, imposta `enabled` a `true`. `persist_catalogs` e `experimental` restano false finché non autorizzati/verificati; cache server rende più efficienti le consultazioni se consentita.
+3. Verifica che config.php e src/ non siano raggiungibili via HTTP. `.htaccess` è per Apache; su Nginx/IIS configura esplicitamente deny equivalenti. Se hosting non permette tale protezione o cartella privata, non attivare API. L'auth hosting protegge anche api.php e asset; la shell è statica, non contiene dati personali. Non mettere segreti nel frontend.
+4. Apri URL della cartella. In Fermate scegli bacino e cerca palina. Metromare può essere consultato direttamente. In Impostazioni puoi abilitare cache offline browser solo se autorizzata. La cache non revoca contenuti già scaricati; su profilo condiviso non conservarli.
+5. Installa dal menu del browser (Android Chromium: aggiungi/installa app se disponibile). PWA richiede HTTPS, browser compatibile; offline funziona solo dopo prima apertura/cache riuscita. Non genera dati live senza connessione.
+
+Per aggiornare: salva config privata e directory cache fuori webroot, carica insieme tutti i file della release (non sovrascrivere config.php), rimuovi i file obsoleti solo dopo prova, chiudi tutte le finestre PWA e riapri per attivare nuovo SW. Non usare su server PHP built-in esposto a Internet. Segnala eventuali 403/429 senza retry ripetuto. Niente servizi in background, database server o Composer.

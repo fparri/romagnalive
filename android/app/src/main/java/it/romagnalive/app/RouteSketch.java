@@ -1,0 +1,7 @@
+package it.romagnalive.app;
+import android.content.Context;import android.graphics.*;import android.view.View;import org.json.*;import java.util.*;
+final class RouteSketch extends View {
+ final List<double[]> points=new ArrayList<>();final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);final int color,background;
+ RouteSketch(Context c,JSONArray a,int color,int background){super(c);this.color=color;this.background=background;setContentDescription("Tracciato geografico schematico di una variante");if(a.length()>20000)return;for(int i=0;i<a.length();i++){JSONArray p=a.optJSONArray(i);if(p==null)continue;double lat=p.optDouble(0),lon=p.optDouble(1);if(!Double.isFinite(lat)||!Double.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){points.clear();return;}points.add(new double[]{lat,lon});}}
+ @Override protected void onDraw(Canvas c){super.onDraw(c);c.drawColor(background);if(points.size()<2)return;double minX=180,maxX=-180,minY=90,maxY=-90;for(double[] p:points){minX=Math.min(minX,p[1]);maxX=Math.max(maxX,p[1]);minY=Math.min(minY,p[0]);maxY=Math.max(maxY,p[0]);}double scale=Math.min((getWidth()-24)/Math.max(1e-8,maxX-minX),(getHeight()-24)/Math.max(1e-8,maxY-minY));Path path=new Path();for(int i=0;i<points.size();i++){double[] p=points.get(i);float x=(float)(12+(p[1]-minX)*scale),y=(float)(12+(maxY-p[0])*scale);if(i==0)path.moveTo(x,y);else path.lineTo(x,y);}paint.setColor(color);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(4);paint.setStrokeJoin(Paint.Join.ROUND);c.drawPath(path,paint);}
+}

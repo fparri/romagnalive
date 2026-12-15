@@ -1,0 +1,72 @@
+name: Build Romagna Live
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: curl, dom
+          coverage: none
+      - name: PHP and JavaScript checks
+        run: |
+          php -v
+          find web -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/run.php
+          node --check web/assets/app.js
+          node --check web/sw.js
+          node tests/run.js
+      - name: Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build Android
+        working-directory: android
+        run: gradle --no-daemon assembleDebug assembleRelease lintDebug
+      - name: Verify debug APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/romagna-live-0.1.0-alpha.1-android-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/*-debug.apk
+      - name: Optional release signing (trusted branch or tag only)
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo 'No release signing configured; debug only.'; exit 0; fi
+          set -eu
+          umask 077
+          keyfile=$(mktemp)
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keyfile"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/zipalign" -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" sign --ks "$keyfile" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/romagna-live-0.1.0-alpha.1-android-release.apk "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" verify --verbose --print-certs dist/*-release.apk
+      - name: Package web and checksums
+        run: |
+          (cd web && zip -qr ../dist/romagna-live-0.1.0-alpha.1-web-deploy.zip . -x 'config.php')
+          (cd dist && sha256sum *.apk *.zip > sha256sums.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: romagna-live-0.1.0-alpha.1
+          path: dist/
+          if-no-files-found: error
