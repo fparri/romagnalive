@@ -1,4 +1,4 @@
-# Installazione web/PWA — 0.1.0-alpha.2
+# Installazione web/PWA — 0.1.0-alpha.3
 
 Release sperimentale personale, non app ufficiale. Richiede PHP 8.4.x, cURL, DOM/libxml, JSON, HTTPS, DNS/HTTPS in uscita. Nessuna directory privata, cache server, lock, sessione PHP, chiave locale o database richiesti.
 
@@ -9,3 +9,5 @@ Release sperimentale personale, non app ufficiale. Richiede PHP 8.4.x, cURL, DOM
 5. Installa dal menu del browser (Android Chromium: aggiungi/installa app se disponibile). PWA richiede HTTPS, browser compatibile; offline funziona solo dopo prima apertura/cache riuscita. Non genera dati live senza connessione.
 
 Per aggiornare: salva config.php, carica insieme tutti i file della release (non sovrascrivere config.php), chiudi tutte le finestre PWA e riapri per attivare il nuovo service worker; se necessario ricarica nuovamente. La precedente directory privata non è più usata: dopo verifica che nessun'altra app la utilizzi, puoi cancellare i soli file Romagna Live (request.lock, signing.key, rl-*.json). Non usare su server PHP built-in esposto a Internet. Segnala 403/429 senza retry ripetuto. Niente servizi in background, database server o Composer.
+
+Capienza (P2): con uso autorizzato, imposta `experimental` a `true` nel config esistente, poi Altro → Capienza e mezzi → Carica rilevazioni. Nessun altro parametro o directory.

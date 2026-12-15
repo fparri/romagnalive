@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.3 — 15/12/2026
+
+- Capienza e mezzi P2 Android/Web: parser HTML, tre stati noti e unknown, timestamp Europe/Rome, filtri locali, apertura palina con ID esatto, ricerca veicolo non attestata dal dettaglio corsa. Caricamento manuale, cooldown, nessuna cache persistente o polling.
+- Vista responsive compatta, stati testuali e data della rilevazione. Nessun GPS o join automatico con corse. Fixture sintetiche, test PHP/JS/JDK, workflow aggiornato, master e inventario preservati. VersionCode 3.
+
 ## 0.1.0-alpha.2 — 15/12/2026
 
 - Web e Android: presentazione arrivi coerente con legenda, esplicita soppressione testuale, separazione ETA al rilevamento/previsto/programmato, stato mancante neutro, delta HH:mm non attribuito come stato ufficiale. Scadenza 90 s o errore immediato, backoff foreground, 429/Retry-After, stop auto 403.

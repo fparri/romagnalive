@@ -1,0 +1,16 @@
+# type	input	expected
+time	15/12/2026 14:42:12	1797342132
+time	31/02/2026 14:42:12	null
+time	29/03/2026 02:30:00	null
+time	25/10/2026 02:30:00	null
+time	15/12/2026 25:00:00	null
+level	Img/stopCompleto.png	full
+level	Img/checkedNormale.png	normal
+level	Img/cerchioNonDisp.png	unavailable
+level	Img/other.png	unknown
+age	-1	future
+age	0	recent
+age	90	recent
+age	91	old
+age	300	old
+age	301	stale

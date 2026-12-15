@@ -61,3 +61,10 @@ Prossime attività: build GitHub e installazione Android, collaudo PWA HTTPS pri
 - La pagina pubblica https://infobus.startromagna.it/CapienzaAutobusTempoReale/ risulta indicizzata con area, linea, fermata, codice, veicolo, livello (immagine), data. Non è un contratto di API, non dimostra copertura o posizione GPS; non salvati record reali né introdotta integrazione. Pista già presente in inventario, aggiornata come osservazione pubblica; priorità bassa/P2 dopo collaudo core.
 
 Decisione Pareto: nessuna nuova interrogazione upstream nell’implementazione, nessun framework, directory server o storage aggiunto; consolidare arrivi e calendario, proteggere la navigazione asincrona, migliorare la resa visiva. I probe P2 precedenti non vengono ripetuti automaticamente.
+
+## Alpha.3 — ricerca mirata 15/12/2026
+
+- Sorgente HTML incollato dall’utente: ASP.NET Web Forms, GridView1, sette colonne, tre icone nella legenda; Timer1 20 s e filtri JS client-side. Record con timestamp da 14:42:57 a 13:53:04, non tutti recenti. Il parametro di ordinamento contiene LastLocalization_DESC; non prova GPS istantaneo, direzione o semantica esatta della fermata. Nessun campo percentuale o tripId. Conservato il contratto, non VIEWSTATE o lista dei mezzi.
+- Pagina ufficiale consultata via ricerca web: https://infobus.startromagna.it/CapienzaAutobusTempoReale/ ; conferma legenda e colonne anche su snapshot indicizzato non contemporaneo. https://www.startromagna.it/capienza-autobus-in-tempo-reale/ ; non prova autorizzazione, frequenza di aggiornamento dei singoli record o GET ripetute. Nessun probe automatico diretto.
+- https://gtfs.org/documentation/realtime/feed-entities/vehicle-positions/ e https://gtfs.org/documentation/realtime/realtime-best-practices/ : distinguere timestamp di misura, posizione e stato occupazione. Riferimento semantico, non prova che Start esponga GTFS-RT.
+- Scelta Pareto: consultazione su richiesta, filtri in memoria, nessuna dipendenza o infrastruttura; non aggiungere mappe o associazioni di corsa non dimostrate. Età al caricamento con timestamp assoluto, soglie proposte non ufficiali.

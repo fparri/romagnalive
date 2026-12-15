@@ -13,6 +13,7 @@ try{
  case 'trip':$out['data']=trip($id('stopId'),$id('tripId'));break;
  case 'schedule':$out['data']=lineData($b,$id('route'));break;
  case 'lines':$c=configuration();$out['data']=['version'=>$c['dataVersion'],'areas'=>$c['areas']];break;
+ case 'occupancy':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/occupancy.php';$out=occupancy();break;
  case 'alerts':case 'fare':case 'journey':case 'places':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/experimental.php';$out['data']=experimental($a,$b,$id);break;
  default:throw new Failure(400,'Operazione non ammessa');}
  $out+=['fetchedAt'=>gmdate('c'),'schemaVersion'=>1];if(($out['data']??null)===[])$out['state']='empty';echo json_encode($out,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);

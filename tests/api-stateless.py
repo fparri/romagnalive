@@ -37,6 +37,9 @@ with tempfile.TemporaryDirectory() as temp:
     check({'action':'arrivals','stopId':'A00149','targetId':'x&url=bad'},400,'Parametro non valido')
     check({'action':'trip','stopId':'A00149','tripId':['bad']},400,'Parametro non valido')
     check({'action':'journey'},503,'Funzione sperimentale disattivata')
+    check({'action':'occupancy'},503,'Funzione sperimentale disattivata')
+    (web/'config.php').write_text("<?php return ['enabled'=>true,'experimental'=>true];")
+    check({'action':'occupancy'},503,'Estensione cURL necessaria')
     for params in ({'action':'catalog'},{'action':'arrivals','stopId':'A00149','targetId':'148'},{'action':'arrivals','stopId':'A00149'},{'action':'trip','stopId':'A00149','tripId':'TEST1'}):
         check(params,503,'Estensione cURL necessaria')
     (web/'config.php').write_text("<?php return ['enabled'=>true,'private_dir'=>'/does-not-exist','persist_catalogs'=>true,'experimental'=>false];")

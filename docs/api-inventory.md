@@ -30,7 +30,7 @@ Da conservare in ogni release e in ogni handoff. Non confondere «individuata»,
 
 **BusOne (terzo indipendente, non fonte Start diretta)** — `https://proxy.busone.app/start/?lang=it`, documentazione consultata 15/12/2026. GET `https://proxy.busone.app/start/gtfs.zip`, `/start/gtfs-rt/vehicle-positions.json`, `/start/gtfs-rt/trip-updates.json`, equivalenti `.pb`, `/start/status`, WebSocket `wss://proxy.busone.app/start/ws`. Header richiesti per client automatici: `X-BusOne-Client` con organizzazione/app e contatto effettivo, `X-BusOne-Use: personal|nonprofit|commercial`; commerciale richiede accordo preventivo scritto secondo docs. Non inventare contatto, non inviare richieste senza dichiarazione, nessun bypass. Dati statici e realtime rielaborati, ID propri con scope bacino (Metromare `rn:9311`), shape OSM con attribuzione; feed trip updates comprende stime, non tutti i passaggi sono osservati. Copertura variabile, timestamp osservazione distinto da nuova emissione. Licenza realtime da verificare con Start Romagna. Non testato live dal progetto, nessun adapter attivo. Possibile futura fonte autorizzata per posizione mezzi e ritardi, non confondere con coordinate delle paline o `rowClass`. Non mescolare ID o previsioni con Start senza matching comprovato e scelta fonte esplicita. JSON preferibile a Protobuf per No Libs. Non attivare WebSocket/polling frequente senza motivazione.
 
-**Pagine utili, non contratti API:** `https://infobus.startromagna.it/SceltaFermata.aspx` (sorgente anagrafica); `/geo.aspx` (ricerca GPS, API interna non identificata; FAQ raggio 100 m); `/CapienzaAutobusTempoReale` (capienza, endpoint dati non identificato); `/metromare.aspx` (alias e zone); `https://www.startromagna.it/corse-non-garantite/` (cancellazioni, API da studiare); `https://www.startromagna.it/infobus/?b=rimini`, `?b=ravenna`, `?b=forli-cesena` (avvisi); `https://www.startromagna.it/trova-zona-3/` (zone); `https://www.startromagna.it/orari-in-tempo-reale/` (iframe Infobus). Non ricavare stima capienza, disponibilità GPS o corse soppresse da nome pagina.
+**Pagine utili, non contratti API:** `https://infobus.startromagna.it/SceltaFermata.aspx` (sorgente anagrafica); `/geo.aspx` (ricerca GPS, API interna non identificata; FAQ raggio 100 m); `/CapienzaAutobusTempoReale/` (tabella HTML, adapter P2 alpha.3; endpoint JSON non identificato); `/metromare.aspx` (alias e zone); `https://www.startromagna.it/corse-non-garantite/` (cancellazioni, API da studiare); `https://www.startromagna.it/infobus/?b=rimini`, `?b=ravenna`, `?b=forli-cesena` (avvisi); `https://www.startromagna.it/trova-zona-3/` (zone); `https://www.startromagna.it/orari-in-tempo-reale/` (iframe Infobus). Non ricavare stima capienza, disponibilità GPS o corse soppresse da nome pagina.
 
 ## Ricerca residua da non perdere
 
@@ -82,3 +82,11 @@ Prossime attività: build GitHub e installazione Android, collaudo PWA HTTPS pri
 ### Aggiornamento alpha.2 — 15/12/2026
 
 Inventario e URL upstream invariati. Nuova evidenza pubblica FAQ Infobus e legenda fornita dall’utente; nuova conferma dell’indicizzazione della pagina capienza con campi descritti in `docs/research.md`, non API convalidata. Nessun dato di capienza/GPS/veicoli acquisito o integrato. Stato alpha.2: parser esplicito Soppressa, validazione calendario e presentazione migliorate; P2 resta sperimentale.
+
+## Alpha.3 — capienza e rilevazioni
+
+| Risorsa | Metodo | Evidenza | Stato |
+|---|---|---|---|
+| `https://infobus.startromagna.it/CapienzaAutobusTempoReale/` | GET HTML, `GridView1` 7 colonne, tre icone note | sorgente utente 15/12/2026 + pagina pubblica | PHP/Android sperimentali, GET successive e join veicolo non collaudati |
+
+Il codice legge solo HTML, non i postback; dettagli nel master e contratto condiviso. Nessun dato GPS o tripId; apertura palina per ID esatto, nessun join automatico arrivi.

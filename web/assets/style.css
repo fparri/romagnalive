@@ -135,3 +135,13 @@ main[data-view=settings] input[type=checkbox] { width:22px; min-height:22px; hei
 #search-preview .field { margin:8px 0 10px; }
 #search-preview .secondary { width:100%; min-height:40px; font-size:.8rem; }
 main[data-view=settings] .field input[type=checkbox] { margin:4px 0 8px; }
+/* Capacity observations: one filter bar and a compact, responsive board. */
+.occupancy-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:end; padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:10px; }
+.occupancy-controls .field { margin:0; min-width:0; }
+.occupancy-board { margin-top:12px; background:var(--panel); border-radius:10px; overflow:hidden; }
+.occupancy-row { display:grid; grid-template-columns:minmax(44px,76px) minmax(0,1fr); align-items:center; gap:8px 12px; padding:14px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.occupancy-status { display:grid; gap:2px; grid-column:2; }
+.occupancy-link { grid-column:2; justify-self:start; color:var(--accent); font-size:.8rem; }
+button:disabled { opacity:.6; cursor:default; }
+@media (min-width:1000px) { .occupancy-controls { grid-template-columns:minmax(120px,1fr) minmax(160px,2fr) minmax(140px,1fr) auto; } .occupancy-row { grid-template-columns:76px minmax(0,1fr) minmax(165px,auto) auto; } .occupancy-status,.occupancy-link { grid-column:auto; } }
+@media (max-width:480px) { .occupancy-controls { grid-template-columns:minmax(0,1fr); } }

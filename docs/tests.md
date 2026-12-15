@@ -111,3 +111,26 @@ Prossime attività: build GitHub e installazione Android, collaudo PWA HTTPS pri
 6. Gate: review condizioni d’uso, sicurezza hosting, accessibilità, cache budget, integrità aggiornamenti e regressioni. Nessuna certificazione WCAG o maturità beta dichiarata.
 
 Controllo aggiuntivo: parser CSS (tinycss2, solo QA) 174 regole senza errori sintattici; contrasto dei quattro colori testuali stati rispetto alla superficie bianca 6,11–7,07:1 e superficie dark #1e2c3c 7,89–9,69:1 (calcolo luminanza WCAG), non audit dell'intera UI. Tutti i blocchi Bash del workflow superano `bash -n`. Ambiente PHP 8.4.24, Node 22.16.0, JDK 21 con target `--release 17` per il test puro.
+
+## Alpha.3 — regressione locale 15/12/2026
+
+Ambiente PHP CLI 8.4.24 (DOM/cURL assenti), Node 22.16.0, JDK 21.0.12.1 con `javac --release 17`, Python 3, Chromium/Playwright dev-only. Nessuna chiamata upstream durante test.
+
+| Comando | Esito |
+|---|---|
+| php tests/run.php | 30 verifiche, DOM originale saltato |
+| php tests/occupancy.php | 9 verifiche pure, 9 verifiche DOM predisposte ma non eseguite |
+| node tests/run.js | 12 |
+| node tests/arrival-display.js | 15 casi, 3 asserzioni ciascuno |
+| node tests/occupancy.js | 14 |
+| python tests/api-stateless.py | 16, incl. flag P2 e nessuna scrittura |
+| javac --release 17 + ArrivalDisplayTest | 15 casi, 3 asserzioni ciascuno |
+| javac --release 17 + OccupancyRulesTest | 18, inclusa tabella isolata con 200 KB VIEWSTATE sintetico, date/DST, stati, età |
+| ParseJava | 8 sorgenti, solo parsing, non type check Android |
+| php -l, node --check, YAML workflow | OK |
+| python tests/occupancy-browser.py | Bloccato da net::ERR_BLOCKED_BY_ADMINISTRATOR prima del rendering; non superato |
+| APK/Gradle/lint Android | Non eseguiti: SDK e Gradle assenti |
+
+Fixture HTML interamente sintetica, schema osservato dall'utente; nessuna riproduzione dei dati dei mezzi. Parser Android completo non eseguito; regole JDK e isolamento tabella eseguiti. Verificare su CI PHP con DOM; sul dispositivo e hosting privato (dopo autorizzazione): attivazione P2, GET successive distanziate, record nei tre bacini e Metromare, campo ID veicolo tra fonti e palina esatta, stati sconosciuti/obsoleti, filtri, 403/429, assenza chiamate automatiche, responsive e accessibilità. Nessun join automatico né mappa finché semantica non verificata.
+
+Budget CSS+JS non compressi 48.747 byte circa (sotto 100 KiB).
