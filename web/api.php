@@ -2,21 +2,18 @@
 declare(strict_types=1);
 ini_set('display_errors','0');require __DIR__.'/src/core.php';
 header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');
-$lock=null;
 try{
- guard($_SERVER['REQUEST_METHOD']==='GET','Metodo non ammesso',405);guard(($_SERVER['HTTP_SEC_FETCH_SITE']??'')!=='cross-site','Origine non ammessa',403);
- $cfg=is_file(__DIR__.'/config.php')?require __DIR__.'/config.php':[];guard(is_array($cfg)&&!empty($cfg['enabled']),'Configurare config.php e autorizzazione hosting',503);$cfg+=['persist_catalogs'=>false,'experimental'=>false];$dir=realpath($cfg['private_dir']??'');$root=realpath($_SERVER['DOCUMENT_ROOT']??__DIR__);guard($dir!==false&&$root!==false&&is_dir($dir)&&is_writable($dir)&&$dir!==$root&&!str_starts_with($dir,$root.DIRECTORY_SEPARATOR)&&!is_link($cfg['private_dir']),'Directory privata non valida',503);
- guard(!is_link($dir.'/request.lock'),'Lock non valido',503);$lock=fopen($dir.'/request.lock','c+');guard($lock!==false&&flock($lock,LOCK_EX|LOCK_NB),'Richiesta già in corso',429);$stamp=time();$last=json_decode(stream_get_contents($lock),true);if(!is_array($last))$last=[];$last=array_filter($last,fn($t)=>is_int($t)&&$stamp-$t<60);$requestKey=hash('sha256',$_SERVER['QUERY_STRING']??'');guard($stamp-($last[$requestKey]??0)>=3&&count($last)<30,'Attendere prima di riprovare',429);$last[$requestKey]=$stamp;ftruncate($lock,0);rewind($lock);fwrite($lock,json_encode($last));fflush($lock);
+ guard(($_SERVER['REQUEST_METHOD']??'')==='GET','Metodo non ammesso',405);guard(($_SERVER['HTTP_SEC_FETCH_SITE']??'')!=='cross-site','Origine non ammessa',403);
+ $cfg=is_file(__DIR__.'/config.php')?require __DIR__.'/config.php':[];guard(is_array($cfg)&&!empty($cfg['enabled']),'Configurare config.php e autorizzazione hosting',503);$cfg+=['experimental'=>false];
  $a=$_GET['action']??'';$b=$_GET['basin']??'rimini';guard(is_string($a)&&is_string($b)&&isset(BASINS[$b]),'Parametri non validi',400);$id=function($k){try{return ident($_GET[$k]??'');}catch(Failure){throw new Failure(400,'Parametro non valido');}};$out=['state'=>'ok'];
  switch($a){
- case 'catalog':$out['data']=catalog($b);$key=signingKey();$epoch=intdiv(time(),86400);foreach($out['data']['stops'] as &$row){if($row['targetId']!==null)$row['stopToken']=hash_hmac('sha256','stop|'.$b.'|'.$row['stopId'].'|'.$row['targetId'].'|'.$epoch,$key);}unset($row);break;
- case 'arrivals':$sid=$id('stopId');$target=null;if(isset($_GET['targetId'],$_GET['stopToken'])){$candidate=$id('targetId');$tok=$_GET['stopToken'];guard(is_string($tok)&&strlen($tok)===64,'Token fermata non valido',403);$key=signingKey();foreach([intdiv(time(),86400),intdiv(time(),86400)-1] as $epoch){if(hash_equals(hash_hmac('sha256','stop|'.$b.'|'.$sid.'|'.$candidate.'|'.$epoch,$key),$tok))$target=$candidate;}}$out=arrivals($b,$sid,$target);foreach($out['data'] as &$row){if($row['tripId'])$row['tripToken']=hash_hmac('sha256',$b.'|'.$sid.'|'.$row['tripId'].'|'.intdiv(time(),600),signingKey());}unset($row);break;
+ case 'catalog':$out['data']=catalog($b);break;
+ case 'arrivals':$sid=$id('stopId');$target=isset($_GET['targetId'])?$id('targetId'):null;$out=arrivals($b,$sid,$target);break;
  case 'metro':$station=$_GET['station']??'';guard(is_string($station),'Stazione non valida',400);$out['data']=metro($station);break;
- case 'trip':$sid=$id('stopId');$tid=$id('tripId');$token=$_GET['token']??'';guard(is_string($token)&&strlen($token)===64,'Token non valido',403);$valid=false;foreach([intdiv(time(),600),intdiv(time(),600)-1] as $t)$valid=$valid||hash_equals(hash_hmac('sha256',$b.'|'.$sid.'|'.$tid.'|'.$t,signingKey()),$token);guard($valid,'Aggiornare prima gli arrivi',403);$out['data']=trip($sid,$tid);break;
+ case 'trip':$out['data']=trip($id('stopId'),$id('tripId'));break;
  case 'schedule':$out['data']=lineData($b,$id('route'));break;
  case 'lines':$c=configuration();$out['data']=['version'=>$c['dataVersion'],'areas'=>$c['areas']];break;
  case 'alerts':case 'fare':case 'journey':case 'places':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/experimental.php';$out['data']=experimental($a,$b,$id);break;
  default:throw new Failure(400,'Operazione non ammessa');}
  $out+=['fetchedAt'=>gmdate('c'),'schemaVersion'=>1];if(($out['data']??null)===[])$out['state']='empty';echo json_encode($out,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
-}catch(Throwable $e){http_response_code($e instanceof Failure?$e->status:500);echo json_encode(['state'=>'unavailable','message'=>$e instanceof Failure?$e->getMessage():'Errore interno','schemaVersion'=>1],JSON_UNESCAPED_UNICODE);}finally{if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}}
-function signingKey():string{global $dir;$f=$dir.'/signing.key';if(!is_file($f)){file_put_contents($f,bin2hex(random_bytes(32)),LOCK_EX);chmod($f,0600);}guard(!is_link($f),'Chiave non valida',503);$k=file_get_contents($f);guard(is_string($k)&&strlen($k)===64,'Chiave non valida',503);return $k;}
+}catch(Throwable $e){http_response_code($e instanceof Failure?$e->status:500);echo json_encode(['state'=>'unavailable','message'=>$e instanceof Failure?$e->getMessage():'Errore interno','schemaVersion'=>1],JSON_UNESCAPED_UNICODE);}
