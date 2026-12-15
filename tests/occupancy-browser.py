@@ -23,6 +23,9 @@ with sync_playwright() as p:
  page=context.new_page();page.set_default_timeout(4000);errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
  page.goto(base,timeout=5000);page.get_by_role('button',name='Altro',exact=True).click();page.get_by_role('button',name='Capienza e mezzi').click()
  page.get_by_text('Fermata test A',exact=True).wait_for()
+ assert page.locator('.occupancy-link').first.inner_text().strip()=='Arrivi'
+ assert page.locator('.occupancy-link').first.bounding_box()['height']<=52
+ assert page.locator('.occupancy-row').first.bounding_box()['height']<=112
  page.get_by_label('Bacino',exact=True).select_option('all');assert page.locator('.occupancy-row').count()==3
  page.get_by_label('Linea',exact=True).select_option('4');assert page.locator('.occupancy-row').count()==1
  page.get_by_label('Cerca',exact=True).fill('TESTV1');assert page.locator('.occupancy-row').count()==1
@@ -36,6 +39,7 @@ with sync_playwright() as p:
  page.get_by_label('Capienza al rilevamento').select_option('all')
  for width in [1920,1440,1024,768,390,320]:
   page.set_viewport_size({'width':width,'height':900});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
+  assert page.locator('.occupancy-link').first.bounding_box()['height']<=52,width
  assert requests.count('occupancy')==1,requests
  assert not errors,errors
  browser.close();print('Occupancy browser QA OK')

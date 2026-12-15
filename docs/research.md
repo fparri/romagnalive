@@ -108,3 +108,15 @@ Nessun nuovo endpoint né verifica live della corrispondenza 7113/37113. Ricerca
 - https://developer.android.com/guide/topics/ui/accessibility/views/apps-views — target interattivi 48 dp, descrizioni significative; verifica TalkBack su dispositivo ancora aperta.
 - https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/updateViaCache — mantenere cache versionate e controllo update, QA reale ancora aperta.
 Nessuna nuova interrogazione automatica delle fonti empiriche; nessuna prova di join veicolo/corsa o trasferimento fra paline aggiunta.
+
+
+## RC.2 — iconografia accessibile
+- https://developer.android.com/guide/topics/ui/accessibility/views/apps-views — target 48 dp e descrizioni; il testo dei pulsanti è annunciato nativamente.
+- https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/ — nome accessibile delle azioni.
+- https://www.w3.org/WAI/WCAG21/Understanding/target-size — obiettivo progettuale 44 CSS px.
+
+## RC.3 — verifica documentale (15/12/2026)
+- GitHub runner Ubuntu 24.04: https://docs.github.com/en/actions/reference/runners/github-hosted-runners ; Playwright: https://playwright.dev/python/docs/intro e https://playwright.dev/python/docs/release-notes . Fissato ubuntu-24.04 invece di ubuntu-latest (log utente mostra 26.04 incompatibile con 1.51.0).
+- Open Data: https://www.startromagna.it/servizi/open-data/ ; directory https://servizi.startromagna.it/opendata/Opendata.asmx . Osservate risposte RN/FC FERMATE con BACINO/PALINA_ID/NOME/ZONA_TARIFFARIA. Per LINEE, LOCALITA, RIVENDITE, ZONE_TARIFFARIE e MATRICE_ZONALE i campi usati derivano dalle descrizioni delle rispettive operazioni XML (`?op=LINEE_RN_XML`, ecc.), non da payload JSON validati. Confermare i contratti reali prima di promozione. Licenza secondo portale Open Data e note legali; non presunta per gli endpoint empirici.
+- https://www.startromagna.it/infobus/ e variante `?b=rimini` espongono titoli di avvisi anche di più bacini; il parametro non è prova di filtro. Archivio consultato via web, non via applicazioni. Non dedurre date, validità o soppressioni dal titolo. https://www.startromagna.it/corse-non-garantite/ resta link ufficiale.
+- Nessuna chiamata a BusOne in questa release; perimetro di studio differito su indicazione utente.

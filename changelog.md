@@ -1,3 +1,16 @@
+# 0.1.0-beta.1-rc.3 — Start Romagna, UI e CI
+
+- Fix colonna Azioni capienza: pulsante breve accessibile e larghezza minima; regressione responsive aggiunta.
+- Archivio InfoBus generale con titoli e collegamenti ufficiali; non attribuisce bacino, validità o stato delle corse. Fallback sempre disponibile.
+- Adapter PHP/Android per 16 operazioni Open Data JSON, UI Dati ufficiali/Biglietti e zone; schemi da completare con prove live.
+- Varianti delle linee e zona della singola palina su richiesta.
+- Runner GitHub Ubuntu 24.04 fissato; QA Playwright mantenuta. Nessuna nuova dipendenza runtime, BusOne solo roadmap. Gate beta ancora aperti.
+
+# 0.1.0-beta.1-rc.2 — UI
+
+- Icone vettoriali originali per azioni Web e Android, schede servizi più sintetiche e preferiti Android con gerarchia degli arrivi.
+- Nessuna modifica alle fonti, al backend, alla semantica temporale o ai gate beta.
+
 ## 0.1.0-beta.1-rc.1 — 2026-12-15
 
 - Candidata alla beta: non promossa, gate reali aperti.

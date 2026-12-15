@@ -13,8 +13,10 @@ try{
  case 'trip':$out['data']=trip($id('stopId'),$id('tripId'));break;
  case 'schedule':$out['data']=lineData($b,$id('route'));break;
  case 'lines':$c=configuration();$out['data']=['version'=>$c['dataVersion'],'areas'=>$c['areas']];break;
+ case 'official':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/official.php';$family=$_GET['family']??'';guard(is_string($family),'Dataset non ammesso',400);$out['data']=officialData($family,$b);break;
+ case 'archive':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/official.php';$out['data']=officialArchive();break;
  case 'occupancy':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/occupancy.php';$out=occupancy();break;
- case 'alerts':case 'fare':case 'journey':case 'places':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/experimental.php';$out['data']=experimental($a,$b,$id);break;
+ case 'alerts':case 'fare':case 'journey':case 'places':case 'stop-zone':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/experimental.php';$out['data']=experimental($a,$b,$id);break;
  default:throw new Failure(400,'Operazione non ammessa');}
  $out+=['fetchedAt'=>gmdate('c'),'schemaVersion'=>1];if(($out['data']??null)===[])$out['state']='empty';echo json_encode($out,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
 }catch(Throwable $e){if($e instanceof Failure&&$e->status===429&&$e->retryAfter!==null)header('Retry-After: '.$e->retryAfter);http_response_code($e instanceof Failure?$e->status:500);echo json_encode(['state'=>'unavailable','message'=>$e instanceof Failure?$e->getMessage():'Errore interno','schemaVersion'=>1],JSON_UNESCAPED_UNICODE);}

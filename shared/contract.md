@@ -21,3 +21,9 @@ Filtro Pareto stretto su partenza, arrivo, cambi, prima di 6 risultati; parità 
 
 ### Beta candidata — preferiti ed esplorazione
 Proprietà locali facoltative `favoriteLine`/`favoriteDestination` (stringhe); confronto NFC, trim, case insensitive esatto, nessuna normalizzazione di accenti o substring; vuoto significa tutte. Non fanno parte del contratto upstream. Una coppia per fermata preferita; anteprima e tabellone esplicitamente filtrato, sempre possibile consultare tutti gli arrivi. Esplora linee usa `routes[]` del catalogo; non implica ordine, orari o direzione.
+
+## RC.3 — Open Data e archivio (P2)
+- `action=official&basin=<bacino>&family=<stops|lines|localities|retailers|zones|matrix>`: `data={rows:[...],rejected:n}`. Campi normalizzati per famiglia: `title`, `detail`, eventuali `id`, `zone`, `address` (Web rivendite), `origin`, `destination`, `zones` (matrice, intero positivo). ID conservati come stringhe, incl. zeri iniziali. Rifiuto schema sconosciuto o tutte le righe non valide. Matrice generale, bacino non usato per filtrarla. Schemi JSON eccetto FERMATE ancora ipotesi da validare.
+- `action=archive&basin=<bacino>`: `data=[{title,url}]`, massimo 100 link a singoli avvisi InfoBus con URL HTTPS ufficiale; elenco generale non filtrato. Non rappresenta elenco di avvisi attivi certificati. In caso di struttura non riconosciuta 502 e link ufficiale sempre accessibile.
+- `action=stop-zone&basin=<bacino>&stopId=<id>`: `data={zone:string|null,name:string|null}` dal dataset fare-zones; nessun prezzo e nessuna deduzione su paline mancanti.
+- PHP e Android: nessun nuovo segreto/config obbligatoria; stesso opt-in sperimentale; chiamate solo su richiesta, nessun accesso BusOne, niente cache PHP persistente.

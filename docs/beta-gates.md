@@ -1,6 +1,6 @@
-# Gate di promozione — 0.1.0-beta.1-rc.1
+# Gate di promozione — 0.1.0-beta.1-rc.3
 
-Questa è una candidata sorgente, non una beta approvata. Il nome non attesta installabilità, conformità o autorizzazione all’uso. Baseline alpha.8.
+Questa è una candidata sorgente, non una beta approvata. Il nome non attesta installabilità, conformità o autorizzazione all’uso. Baseline beta.1-rc.2; RC.3 mantiene aperti i gate. Runner Ubuntu 24.04 fissato, esito nuovo run non disponibile.
 
 | Gate | Stato attuale | Verifica di accettazione |
 |---|---|---|
@@ -14,6 +14,7 @@ Questa è una candidata sorgente, non una beta approvata. Il nome non attesta in
 | Accessibilità e lifecycle | Aperto | TalkBack, font ingranditi, tema chiaro/scuro, tastiera, focus, resume/rotazione, GPS negato/revocato, errori 403/429 |
 | Identificativi/cambio fonte | Non dimostrato | Non associare 7113/37113 né capienza a corsa; confronto contemporaneo su più casi e bacini; se non provato mantenere funzione isolata |
 | Interscambi | Non dimostrato | Per ogni trasferimento tra paline distinte servono collegamento verificato e tempo appropriato; non derivare solo da raggio |
+| Open Data | Aperto | Verificare tutte le 16 risposte JSON effettive e gli ID per bacino; schemi non confermati non promossi |
 | Avvisi | Aperto | Fixture e caso positivo live, date e deduplica; link ufficiali sempre disponibili, nessuna equivalenza tra non garantita e soppressa |
 
 ## Sequenza di collaudo

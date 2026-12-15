@@ -94,3 +94,18 @@ Il codice legge solo HTML, non i postback; dettagli nel master e contratto condi
 ## Consolidamento alpha.5
 
 Nessun endpoint aggiunto o rimosso. Riscontro utente alpha.4 `7113` / `37113`: non è provata la conversione di identificativi. La vista dal dettaglio consulta rilevazioni per linea, senza attribuzione alla corsa. La fonte avvisi AJAX ha restituito zero su Rimini durante il collaudo; la pagina pubblica contiene avvisi, verificare contratto e filtri senza scraping aggiuntivo non autorizzato.
+
+## RC.3 — stato di integrazione Open Data e fonti ufficiali
+| Famiglia | Operazioni JSON | Stato |
+|---|---:|---|
+| FERMATE | 3 | Adapter e UI; campi RN/FC osservati, RA da collaudare; join palina esatto |
+| LINEE | 3 | Adapter e UI; nomi campi dal contratto XML, JSON reale da confermare; nessun alias implicito |
+| LOCALITA | 3 | Adapter e UI; campi XML, JSON da confermare; consultazione per zona, non associazione geografica inventata |
+| RIVENDITE | 3 | Adapter e UI; indirizzi, campi XML, JSON da confermare; niente geocodifica presunta |
+| ZONE_TARIFFARIE | 3 | Adapter e UI; campi XML, JSON da confermare |
+| MATRICE_ZONALE | 1 | Adapter e UI; campi XML, JSON da confermare; non prezzo |
+| Archivio InfoBus | 1 pagina HTML | Titoli e link ufficiali, tutti i bacini; parser da verificare DOM/live |
+| fare-zones.json | 3 dataset | Zona palina su richiesta, ID esatto |
+| {route}.json | famiglia | Tutte le varianti consultabili, shape schematiche, fermate ordinate |
+
+Le 16 operazioni XML equivalenti, GetLinee2 e HelloWorld non vengono chiamate; 34 operazioni note totali. Le fonti empiriche autocomplete/localities/catalogBase, corse non garantite (solo link), integrazione tariffaria reale e avvisi per linea/bacino più completi rimangono in inventario. BusOne resta registrato e fuori dal runtime della RC.3.

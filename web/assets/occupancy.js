@@ -50,7 +50,7 @@ function occupancyView(initial={}){
     occupancyBusy=true;occupancyNext=Date.now()+60000;refreshButton.disabled=true;notice.textContent='Caricamento…';
     try{const r=await api('occupancy');if(!Array.isArray(r.data))throw Error('Rilevazioni non valide');occupancySnapshot=r;occupancyLoaded=now();if(g===generation){lines();render();}}
     catch(e){if(e.status===403)occupancyBlocked=true;if(e.status===429)occupancyNext=Math.max(occupancyNext,Date.now()+Math.max(120000,e.retryAfter||0));if(g===generation)notice.textContent=e.message;}
-    finally{occupancyBusy=false;refreshButton.disabled=false;refreshButton.textContent=occupancySnapshot?'Aggiorna':'Carica rilevazioni';}
+    finally{occupancyBusy=false;refreshButton.disabled=false;actionLabel(refreshButton,occupancySnapshot?'Aggiorna':'Carica rilevazioni');}
   }
   const refreshButton=btn(occupancySnapshot?'Aggiorna':'Carica rilevazioni',load,'primary');
   area.onchange=()=>{lines();render();};route.onchange=()=>{routeChoice=route.value;render();};q.oninput=level.onchange=render;

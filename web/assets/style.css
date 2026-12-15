@@ -228,3 +228,16 @@ main[data-view=metroLive] > input {max-width:520px;}
 .line-result h2,.line-result p { margin:0;grid-column:1; }
 .line-result button { grid-column:2;grid-row:1 / span 2; }
 @media(max-width:480px){.line-result{grid-template-columns:1fr}.line-result button{grid-column:1;grid-row:auto}}
+
+/* RC.2 — local icon vocabulary, action hierarchy and concise cards. */
+.ui-glyph{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none}
+.icon-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.25;min-width:44px;min-height:44px;white-space:normal}
+.icon-action>span{min-width:0;overflow-wrap:anywhere}.icon-action.detail .ui-glyph{width:16px;height:16px}.context-back.icon-action{justify-content:flex-start}.favorite-star{color:var(--accent);padding:10px}.favorite-star[aria-pressed=true] .ui-glyph{fill:currentColor}.stop-arrow.ui-glyph{width:17px;height:17px;align-self:center}.task-card{grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;align-content:center;min-height:94px;gap:14px;padding:16px}.task-card .task-glyph{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--badge);color:var(--accent)}.task-copy{min-width:0;display:grid;gap:3px}.task-card .task-copy small{grid-column:auto}.task-card>.ui-glyph:last-child{width:18px;height:18px;color:var(--muted)}.favorite-actions{gap:6px}.favorite-actions .icon-action{flex:1 1 auto}.official-links .icon-action{justify-content:flex-start}.stop-heading button.favorite-star{flex:none}.favorite-manage summary{color:var(--accent)}
+@media(max-width:420px){.icon-action{gap:5px;padding-inline:9px}.icon-action .ui-glyph{width:18px;height:18px}.task-card{gap:10px;padding:13px}.favorite-actions .icon-action{flex-basis:100%}.task-card .task-glyph{width:40px;height:40px}}
+
+/* RC.3: avoid min-content collapse after icon retrofit; short accessible action. */
+.occupancy-table td:last-child,.occupancy-table th:last-child{width:128px;min-width:128px}
+.occupancy-table .occupancy-link{white-space:nowrap;min-width:100px;max-width:none;overflow-wrap:normal}
+.occupancy-table .occupancy-link>span{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:none}
+@media(max-width:1100px){.occupancy-table td:last-child{width:auto;min-width:0}.occupancy-table th:last-child{width:auto;min-width:0}}
+.official-list{display:grid;gap:6px;margin-top:12px}.official-row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.official-row>div{min-width:0;overflow-wrap:anywhere}.official-row small{display:block}.official-row a{flex:none}.official-row button{flex:none}.official-row h3{margin:0;font-size:1rem}.official-empty{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.official-empty h2{margin:0 0 6px}.official-source{margin-top:14px}.official-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.official-tools>*{flex:1 1 180px;min-width:0}@media(max-width:420px){.official-row{align-items:flex-start;flex-wrap:wrap}.official-row>div{flex:1 1 180px}}

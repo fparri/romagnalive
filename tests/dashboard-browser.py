@@ -21,6 +21,8 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=__import__('os').environ.get('RL_CHROMIUM') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').exists() else None),headless=True,args=['--no-sandbox']);ctx=browser.new_context(viewport={'width':1440,'height':900},service_workers='block');ctx.route('**/*',fake);page=ctx.new_page();page.set_default_timeout(10000)
  page.add_init_script("localStorage.setItem('rl-/-favorites',JSON.stringify("+__import__('json').dumps(stops)+"))")
  page.goto(base,timeout=5000);page.get_by_role('heading',name='Fermata uno').wait_for();assert not requests
+ refresh=page.locator('.favorite-card').nth(0).get_by_role('button',name='Aggiorna anteprima');assert refresh.locator('svg[aria-hidden=true]').count()==1;assert refresh.inner_text().strip()=='Aggiorna'
+ page.get_by_role('button',name='Altro',exact=True).click();assert page.locator('.task-card .task-glyph').count()==3;page.get_by_role('button',name='Preferiti',exact=True).click();assert not requests
  page.locator('.favorite-card').nth(0).get_by_role('button',name='Aggiorna anteprima').click();page.get_by_text('Destinazione test',exact=True).wait_for();assert len(requests)==1
  page.wait_for_timeout(5100);page.locator('.favorite-card').nth(1).get_by_role('button',name='Aggiorna anteprima').click();page.get_by_text('Destinazione test',exact=True).nth(1).wait_for();assert len(requests)==2
  card=page.locator('.favorite-card').nth(0);card.get_by_text('Gestisci preferito',exact=True).click();card.get_by_role('button',name='Linea e direzione').click();card.get_by_label('Linea',exact=True).fill('19');card.get_by_role('button',name='Salva').click();page.get_by_text('Nessuna corsa corrispondente al filtro.',exact=True).wait_for();assert len(requests)==2

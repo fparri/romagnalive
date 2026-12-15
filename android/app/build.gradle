@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
  namespace 'it.romagnalive.app'
  compileSdk 35
- defaultConfig { applicationId 'it.romagnalive.app'; minSdk 26; targetSdk 34; versionCode 9; versionName '0.1.0-beta.1-rc.1' }
+ defaultConfig { applicationId 'it.romagnalive.app'; minSdk 26; targetSdk 34; versionCode 11; versionName '0.1.0-beta.1-rc.3' }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
  buildTypes { release { minifyEnabled false } }
 }
