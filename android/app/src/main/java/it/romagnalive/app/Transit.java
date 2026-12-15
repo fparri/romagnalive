@@ -10,10 +10,22 @@ final class Transit {
  static String enc(String s){try{return URLEncoder.encode(s,"UTF-8");}catch(Exception e){throw new IllegalArgumentException(e);}}
  static JSONObject obj(Object... pairs)throws JSONException{JSONObject o=new JSONObject();for(int i=0;i<pairs.length;i+=2)o.put((String)pairs[i],pairs[i+1]==null?JSONObject.NULL:pairs[i+1]);return o;}
  static String get(String url,JSONObject p)throws Exception{return http(url,p==null?null:p.toString(),false);}
+ static final class RateLimited extends IOException {
+    final long delayMs;
+    RateLimited(String header){super("Limite richieste: attendere");delayMs=retryDelay(header);}
+ }
+ static long retryDelay(String value){
+    if(value==null)return 120000;
+    try {
+        long delay=value.matches("[0-9]{1,9}")?Long.parseLong(value)*1000L:
+            java.time.ZonedDateTime.parse(value,java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli()-System.currentTimeMillis();
+        return Math.max(120000,delay);
+    } catch(RuntimeException e){return 120000;}
+ }
  static String http(String url,String body,boolean form)throws Exception{
-  require(url.startsWith(RT+"/")||url.startsWith(SRO+"/"),"Origine non ammessa"); HttpsURLConnection c=(HttpsURLConnection)new URL(url).openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(5000);c.setReadTimeout(15000);c.setRequestProperty("User-Agent","RomagnaLive/0.1.0-alpha.1");c.setRequestProperty("Accept-Encoding","identity");
+  require(url.startsWith(RT+"/")||url.startsWith(SRO+"/"),"Origine non ammessa"); HttpsURLConnection c=(HttpsURLConnection)new URL(url).openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(5000);c.setReadTimeout(15000);c.setRequestProperty("User-Agent","RomagnaLive/0.1.0-alpha.2");c.setRequestProperty("Accept-Encoding","identity");
   try{if(body!=null){c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type",(form?"application/x-www-form-urlencoded":"application/json")+"; charset=utf-8");try(OutputStream s=c.getOutputStream()){s.write(body.getBytes(StandardCharsets.UTF_8));}}
-   int status=c.getResponseCode();if(status>=300&&status<400&&body==null&&url.startsWith(RT+"/InfoFermata.aspx?")){String expected=url.replace("/InfoFermata.aspx?","/InfoFermata?"),loc=c.getHeaderField("Location");require(expected.equals(loc)||expected.substring(RT.length()).equals(loc),"Redirect inatteso");return http(expected,null,false);}require(status==200,status==429?"Limite richieste: attendere":"Fonte non disponibile (HTTP "+status+")");int max=url.contains("/InfoFermata")?1048576:8388608;try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1){require(out.size()+n<=max,"Risposta troppo grande");out.write(buf,0,n);}return out.toString("UTF-8");}
+   int status=c.getResponseCode();if(status>=300&&status<400&&body==null&&url.startsWith(RT+"/InfoFermata.aspx?")){String expected=url.replace("/InfoFermata.aspx?","/InfoFermata?"),loc=c.getHeaderField("Location");require(expected.equals(loc)||expected.substring(RT.length()).equals(loc),"Redirect inatteso");return http(expected,null,false);}if(status==429)throw new RateLimited(c.getHeaderField("Retry-After"));require(status==200,"Fonte non disponibile (HTTP "+status+")");int max=url.contains("/InfoFermata")?1048576:8388608;try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1){require(out.size()+n<=max,"Risposta troppo grande");out.write(buf,0,n);}return out.toString("UTF-8");}
   }finally{c.disconnect();}
  }
  static JSONArray asmx(String m,JSONObject p)throws Exception{Object d=new JSONObject(get(RT+"/"+m,p)).get("d");return d instanceof JSONArray?(JSONArray)d:new JSONArray((String)d);}
@@ -24,7 +36,28 @@ final class Transit {
  static int basin(JSONObject s){int i=Arrays.asList(BASINS).indexOf(s.optString("basin"));return i<0?0:i;}
  static Integer minutes(String t){Matcher m=Pattern.compile("^(\\d{1,2}):([0-5]\\d)$").matcher(t);if(!m.matches()||Integer.parseInt(m.group(1))>47)return null;return Integer.parseInt(m.group(1))*60+Integer.parseInt(m.group(2));}
  static String time(int n){return String.format(Locale.ROOT,"%02d:%02d",n/60,n%60);}
- static JSONObject normal(String sched,String raw,String classes,int now)throws JSONException{Integer s=minutes(sched),p=null,delay=null;String status="unknown";Matcher m=Pattern.compile("^([+\\-−])\\s*(\\d{1,3})\\s*minut[io]$",Pattern.CASE_INSENSITIVE).matcher(raw);if(Arrays.asList(classes.trim().split("\\s+")).contains("sopp"))status="cancelled";else if(raw.equalsIgnoreCase("In Arrivo"))status="arriving";else if(raw.equalsIgnoreCase("No Info"))status="no_info";else if(m.matches()&&s!=null){delay=Integer.parseInt(m.group(2))*(m.group(1).equals("+")?1:-1);p=s+delay;status=delay>0?"delayed":delay<0?"early":"on_time";}else if(minutes(raw)!=null&&s!=null){p=minutes(raw);delay=p-s;if(Math.abs(delay)>720){p=null;delay=null;}else status=delay>0?"delayed":delay<0?"early":"on_time";}if(p!=null&&(p<0||p>=1440||Math.abs(p-now)>720))p=null;return obj("scheduledTime",sched,"rawStatus",raw,"status",status,"delayMinutes",delay,"predictedTime",p==null?null:time(p),"waitMinutes",p!=null&&p>=now?p-now:null);}
+ static JSONObject normal(String scheduled,String raw,String classes,int now)throws JSONException {
+    Integer scheduledMinutes=minutes(scheduled), predicted=null, delay=null;
+    raw=raw.trim();
+    String status="unknown";
+    Matcher signed=Pattern.compile("^([+\\-−])\\s*(\\d{1,3})\\s*minut[io]$",Pattern.CASE_INSENSITIVE).matcher(raw);
+    if(Arrays.asList(classes.trim().split("\\s+")).contains("sopp")||raw.equalsIgnoreCase("Soppressa")) status="cancelled";
+    else if(raw.equalsIgnoreCase("In Arrivo")) status="arriving";
+    else if(raw.equalsIgnoreCase("No Info")) status="no_info";
+    else if(raw.equalsIgnoreCase("In Orario")) status="on_time";
+    else if(signed.matches()&&scheduledMinutes!=null){
+        delay=Integer.parseInt(signed.group(2))*(signed.group(1).equals("+")?1:-1);
+        predicted=scheduledMinutes+delay;
+        status=delay>0?"delayed":delay<0?"early":"on_time";
+    } else if(minutes(raw)!=null&&scheduledMinutes!=null){
+        predicted=minutes(raw);delay=predicted-scheduledMinutes;
+        if(Math.abs(delay)>720){predicted=null;delay=null;}
+        else status=delay>0?"delayed":delay<0?"early":"on_time";
+    }
+    if(predicted!=null&&(predicted<0||predicted>=1440||Math.abs(predicted-now)>720))predicted=null;
+    return obj("scheduledTime",scheduled,"rawStatus",raw,"status",status,"delayMinutes",delay,
+        "predictedTime",predicted==null?null:time(predicted),"waitMinutes",predicted!=null&&predicted>=now?predicted-now:null);
+ }
  // Small, inert HTML tokenizer. No WebView, external resources or JS evaluation.
  static final class Node{String tag,txt="";Map<String,String> attrs=new HashMap<>();List<Node> children=new ArrayList<>();String attr(String k){return attrs.getOrDefault(k,"");}boolean cls(String c){return Arrays.asList(attr("class").split("\\s+")).contains(c);}String text(){StringBuilder b=new StringBuilder(txt);for(Node n:children)b.append(' ').append(n.text());return clean(b.toString());}Node first(String c){if(cls(c))return this;for(Node n:children){Node r=n.first(c);if(r!=null)return r;}return null;}Node byId(String s){if(attr("id").equals(s))return this;for(Node n:children){Node r=n.byId(s);if(r!=null)return r;}return null;}void collect(String c,List<Node> out){if(cls(c))out.add(this);for(Node n:children)n.collect(c,out);}Node span(){for(Node n:children)if(n.tag.equals("span"))return n;return null;}}
  static String clean(String s){return android.text.Html.fromHtml(s.replace("<","&lt;"),android.text.Html.FROM_HTML_MODE_LEGACY).toString().replaceAll("[\\s\\u00a0]+"," ").trim();}
@@ -33,7 +66,20 @@ final class Transit {
  JSONObject arrivals(JSONObject stop)throws Exception{int b=basin(stop);String sid=id(stop.getString("stopId"));require(!stop.isNull("targetId"),"Realtime non disponibile");JSONObject r=parse(get(RT+"/InfoFermata.aspx?param="+enc(id(stop.getString("targetId")))+"&param2="+CODES[b]+"&palina="+enc(sid),null),sid);Matcher m=Pattern.compile("\\b(\\d{1,2}:\\d{2})\\b").matcher(r.optString("sourceTime"));if(m.find()){int observed=minutes(m.group(1)),now=LocalTime.now(ZoneId.of("Europe/Rome")).getHour()*60+LocalTime.now(ZoneId.of("Europe/Rome")).getMinute(),diff=Math.abs(observed-now);if(Math.min(diff,1440-diff)>5){r.put("state","stale");JSONArray a=r.getJSONArray("data");for(int i=0;i<a.length();i++){a.getJSONObject(i).put("waitMinutes",JSONObject.NULL);a.getJSONObject(i).put("predictedTime",JSONObject.NULL);}}}return r;}
  JSONObject metro(int n)throws Exception{JSONArray r=asmx("ArriviService.asmx/GetArrivi",obj("station",ALIAS[n])),a=new JSONArray();for(int i=0;i<r.length();i++){JSONObject s=r.getJSONObject(i);String raw=s.getString("arrivo");Matcher m=Pattern.compile("^\\s*(\\d{1,3})\\s*min\\s*$",Pattern.CASE_INSENSITIVE).matcher(raw);Integer w=m.matches()?Integer.parseInt(m.group(1)):null;a.put(obj("line","Metromare","destination",s.getString("destinazione"),"rawStatus",raw,"status",w==null?"unknown":"estimate","waitMinutes",w));}return obj("data",a,"sourceTime","Fonte Metromare","state",a.length()==0?"empty":"ok");}
  JSONArray trip(String sid,String tid)throws Exception{JSONArray a=asmx("PercorsoService.asmx/GetPercorso",obj("trip_id",id(tid),"palina",id(sid)));List<JSONObject> out=new ArrayList<>();Set<Integer> seen=new HashSet<>();for(int i=0;i<a.length();i++){JSONObject x=a.getJSONObject(i);int seq=x.getInt("stop_sequence");require(seq>0&&seen.add(seq),"Sequenza non valida");out.add(x);}out.sort(Comparator.comparingInt(x->x.optInt("stop_sequence")));return new JSONArray(out);}
- static boolean runs(JSONArray ids,JSONObject cal,String day)throws Exception{if(ids.length()==0||cal.length()==0)return true;int wd=LocalDate.parse(day,java.time.format.DateTimeFormatter.BASIC_ISO_DATE).getDayOfWeek().getValue()-1;for(int i=0;i<ids.length();i++){JSONObject c=cal.optJSONObject(ids.getString(i));if(c==null||contains(c.optJSONArray("remove"),day))continue;if(contains(c.optJSONArray("add"),day))return true;if(day.compareTo(c.optString("start"))>=0&&day.compareTo(c.optString("end"))<=0&&c.optJSONArray("days")!=null&&c.getJSONArray("days").optInt(wd)==1)return true;}return false;}
+ static boolean runs(JSONArray ids,JSONObject cal,String day)throws Exception {
+    if(!day.matches("[0-9]{8}"))return false;
+    int weekday;
+    try{weekday=LocalDate.parse(day,java.time.format.DateTimeFormatter.BASIC_ISO_DATE).getDayOfWeek().getValue()-1;}
+    catch(java.time.DateTimeException e){return false;}
+    if(ids.length()==0)return true;
+    for(int i=0;i<ids.length();i++){
+        JSONObject service=cal.optJSONObject(ids.getString(i));
+        if(service==null||contains(service.optJSONArray("remove"),day))continue;
+        if(contains(service.optJSONArray("add"),day))return true;
+        if(day.compareTo(service.optString("start"))>=0&&day.compareTo(service.optString("end"))<=0&&service.optJSONArray("days")!=null&&service.getJSONArray("days").optInt(weekday)==1)return true;
+    }
+    return false;
+ }
  static boolean contains(JSONArray a,String k){if(a==null)return false;for(int i=0;i<a.length();i++)if(k.equals(a.optString(i)))return true;return false;}
  JSONObject schedule(int b,String route)throws Exception{JSONObject c=config();boolean allowed=false;JSONObject areas=c.getJSONObject("areas");Iterator<String> keys=areas.keys();while(keys.hasNext()){String k=keys.next();if(!BASINS[b].equals(k.equals("rimini")||k.equals("ravenna")?k:"forli-cesena"))continue;JSONArray a=areas.getJSONArray(k);for(int i=0;i<a.length();i++)if(route.equals(a.getJSONObject(i).optString("route")))allowed=true;}require(allowed,"Linea non presente");return new JSONObject(dataset(b,route));}
  static List<String> scheduleRows(JSONObject d,String stop,String date)throws Exception{List<String> out=new ArrayList<>();Map<String,JSONObject> vars=new HashMap<>();JSONArray v=d.getJSONArray("variants"),s=d.getJSONArray("services");for(int i=0;i<v.length();i++)vars.put(v.getJSONObject(i).getString("id"),v.getJSONObject(i));for(int i=0;i<s.length();i++){JSONObject x=s.getJSONObject(i),var=vars.get(x.getString("variant"));if(var==null||!runs(x.getJSONArray("service_ids"),d.getJSONObject("calendar"),date))continue;JSONArray st=var.getJSONArray("stops"),times=x.getJSONArray("times");if(st.length()!=times.length())continue;for(int j=0;j<st.length()-1;j++)if(stop.equals(st.getJSONObject(j).getString("id"))){String t=times.getJSONArray(j).getString(1);if(minutes(t)!=null)out.add(t+" → "+st.getJSONObject(st.length()-1).getString("name"));}}Collections.sort(out,Comparator.comparingInt(x->minutes(x.split(" ")[0])));return out;}

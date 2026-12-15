@@ -2,7 +2,7 @@
 from pathlib import Path
 import zipfile,hashlib,sys
 root=Path(__file__).resolve().parents[1]; dest=Path(sys.argv[1] if len(sys.argv)>1 else root.parent).resolve();dest.mkdir(parents=True,exist_ok=True)
-version='0.1.0-alpha.1';stem=f'romagna-live-{version}'
+version='0.1.0-alpha.2';stem=f'romagna-live-{version}'
 blocked={'config.php','local.properties','.git','.gradle','build','__pycache__','dist'}
 def allowed(p):return not any(x in blocked for x in p.parts) and p.suffix.lower() not in {'.apk','.jks','.keystore','.log','.pyc'}
 def pack(name,base,paths):

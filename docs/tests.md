@@ -14,7 +14,7 @@ Data: 15/12/2026. **Alpha sorgente, non release stabile.** I TEST 1–5 dell'ute
 | `python tests/browser.py` | Playwright / Chromium locale | bloccato da `ERR_BLOCKED_BY_ADMINISTRATOR` su localhost prima del caricamento; nessun esito UI/offline positivo |
 | ZIP/manifest/XML/YAML | script packaging/parse locale | verifiche strutturali; non prova di build o installabilità |
 
-Il server PHP locale non ha cURL e DOM; l'hosting utente PHP 8.4.28 li aveva durante T4–5. Android SDK/Gradle non disponibili nel container, repo GitHub non collegato. Workflow originale eseguito dall’utente: Prima esecuzione GitHub riferita dall’utente il 15/12/2026: step Android SDK fallito con `sdkmanager: command not found` (exit 127), prima di Gradle. Hotfix CI: `android-actions/setup-android@v4`, Command-Line Tools 16.0 (build 12266719), SDK 35/build-tools 35.0.0, licenze gestite dalla action, verifica esplicita di PATH, android.jar, apksigner e zipalign prima della build. JDK 17/Gradle 8.9/AGP 8.7.3 e versione applicativa invariati. Nuova esecuzione GitHub da verificare; nessun APK generato qui. Nessun APK scaricabile generato qui. Niente screenshot o installazione PWA dichiarati.
+Il server PHP locale non ha cURL e DOM; l'hosting utente PHP 8.4.28 li aveva durante T4–5. Android SDK/Gradle non disponibili nel container, repo GitHub non collegato. Workflow originale eseguito dall’utente: Prima esecuzione GitHub riferita dall’utente il 15/12/2026: step Android SDK fallito con `sdkmanager: command not found` (exit 127), prima di Gradle. Hotfix CI: `android-actions/setup-android@v4`, Command-Line Tools 16.0 (build 12266719), SDK 35/build-tools 35.0.0, licenze gestite dalla action, verifica esplicita di PATH, android.jar, apksigner e zipalign prima della build. JDK 17/Gradle 8.9/AGP 8.7.3 e versione applicativa invariati. Il secondo run GitHub riferito dall’utente il 15/12/2026 supera il setup SDK e arriva a `:app:compileDebugJavaWithJavac`, ma fallisce su `MainActivity.java:29` (`int cannot be dereferenced`). Hotfix Android.1: nel metodo `more()` il parametro `int a` del TextWatcher nascondeva `JSONArray a`; rinominati array `places` e parametri `start/before/count`, usato `places.length()` e `places.optJSONObject(i)`. Nessuna modifica funzionale o alla toolchain. Il nuovo run dopo Android.1 resta da verificare; nessun APK generato qui. Niente screenshot o installazione PWA dichiarati.
 
 ## Hotfix CI — 15/12/2026
 
@@ -75,3 +75,39 @@ Prossime attività: build GitHub e installazione Android, collaudo PWA HTTPS pri
 - `python tests/api-stateless.py`: 14/14 verifiche del dispatcher reale in copia temporanea, cURL disabilitato intenzionalmente: config assente, metodo/origine, bacino/azione/ID invalidi, gate P2, catalogo/arrivi/percorso raggiungono il controllo cURL senza directory/token; config legacy con directory inesistente accettato. Verifica assenza scritture nella copia web. Nessuna chiamata a Start Romagna, nessuna attestazione di risposta live positiva.
 - `python tests/browser.py`: fixture aggiornata per targetId/tripId senza token; tentativo bloccato da Chromium `ERR_BLOCKED_BY_ADMINISTRATOR` su localhost. Test UI/offline non completato.
 - Restano aperti: collaudo hosting con cURL/DOM, update SW da precedente versione, effettivi arrivi/dettaglio/P2, autenticazione hosting e possibile rate limit lato hosting. Il precedente test HMAC/lock/cache server è storico e non più applicabile. Sul 429 il refresh automatico corrente viene sospeso; gestione Retry-After completa non implementata. Nessuna build Android necessaria per questa revisione web; sorgenti Android e CI invariati.
+
+
+### UI.1 — 15/12/2026
+- `php tests/run.php`: 17 OK, DOM skip (estensione assente).
+- `node tests/run.js`: 8 OK.
+- `python tests/api-stateless.py`: 14 OK, nessuna chiamata esterna.
+- `node --check web/assets/app.js` e `web/sw.js`: sintassi OK.
+- `tests/browser.py` e nuovo `tests/desktop-ui.py` (fixture sintetiche, 8 viewport): tentati, entrambi bloccati prima del rendering da Chromium (`ERR_BLOCKED_BY_ADMINISTRATOR`). Nessun risultato visivo o funzionale browser dichiarato. Da eseguire in ambiente consentito e verificare sul vero hosting, anche tema scuro, zoom, tastiera e SW.
+
+## Android.1 — 15/12/2026
+
+- Il secondo run GitHub riferito dall’utente il 15/12/2026 supera il setup SDK e arriva a `:app:compileDebugJavaWithJavac`, ma fallisce su `MainActivity.java:29` (`int cannot be dereferenced`). Hotfix Android.1: nel metodo `more()` il parametro `int a` del TextWatcher nascondeva `JSONArray a`; rinominati array `places` e parametri `start/before/count`, usato `places.length()` e `places.optJSONObject(i)`. Nessuna modifica funzionale o alla toolchain. Il nuovo run dopo Android.1 resta da verificare; nessun APK generato qui.
+- Verifica locale con JDK 21, `javac --release 17`: estratto il metodo `more()` originale e compilato in una classe temporanea con stub minimi delle firme Android/JSON e dell’app. Prima: exit 1, stesso errore `int cannot be dereferenced`. Dopo: exit 0. È un controllo isolato dei tipi, non compilazione Android reale.
+- Parsing sintattico dei 5 sorgenti Java: OK. PHP 17 OK (DOM skip), JS 8 OK, API stateless 14 OK, senza richieste esterne.
+- SDK/Gradle non disponibili in locale. Assemble debug/release, lint, firma e installazione restano da verificare sul runner/dispositivo. Il parsing Java non sostituisce il type-check o la build. Web UI.1, inventario, evidenze, workflow e versione applicativa invariati.
+
+
+## Alpha.2 — 15/12/2026 (baseline Android.1)
+
+- PHP: `php tests/run.php` **30 verifiche riuscite**, DOM 2 controlli saltati per estensione assente. Copre anche soppressione testuale, puntualità testuale senza attese inventate, Unicode, date impossibili, calendari mancanti, header Retry-After valido/invalido.
+- Node: `node tests/run.js` **12 riuscite**, planner e calendario; `node tests/arrival-display.js` **15 casi** (45 gruppi di asserzioni) su fixture TSV condivisa, stati/ETA/ordinamento/scadenza.
+- JDK: `javac --release 17` e `ArrivalDisplayTest` **15 casi**, 45 gruppi di asserzioni, stesso file TSV. Compilazione/esecuzione reale del solo helper Java puro, non di Android. Parsing sintattico dei 6 sorgenti Java via ParseJava OK, non type-check generale.
+- `python tests/api-stateless.py`: **14 riuscite**, copia temporanea, cURL volutamente disabilitato, nessuna chiamata upstream e nessuna scrittura applicativa. PHP lint 5 file, JS syntax tutti i file, YAML workflow OK.
+- `python tests/desktop-ui.py` e `python tests/browser.py`: tentati in Chromium, errore `ERR_BLOCKED_BY_ADMINISTRATOR` rispettivamente su `https://romagnalive.test/` e `http://127.0.0.1:18765/` prima del rendering; non aggirato. Nessuna schermata reale o collaudo responsive dichiarato.
+- GitHub Actions: aggiunti test helper Java, fixture JS e stateless prima del setup Android, mantenuti build/lint/firma e toolchain funzionante fino a Javac nel log utente. Non disponibili SDK/Gradle locali, esito del run dopo Android.1 non comunicato; nessun APK generato, nessun test live applicativo o device.
+
+### Checklist release da eseguire sul dispositivo/hosting
+
+1. Run GitHub sul nuovo commit: tutti i test, assembleDebug, assembleRelease, lintDebug, apksigner e artifact; verifica versione e certificato.
+2. Android: installazione/upgrade, preferiti, back, cambio schermata durante fetch, tema chiaro/scuro, rotazione/font grandi, TalkBack e GPS locale. Test foreground/background/resume senza polling nascosto.
+3. Web FTP: config conservato e SW aggiornato; 320/390/768/900/1024/1280/1440/1920 px, zoom 200%, tastiera, focus, sidebar e filtro nello split, no scroll orizzontale, tema chiaro/scuro e PWA offline.
+4. Nei tre bacini e Metromare confrontare una fermata/corsa con Infobus: orari e stato, arrivo, soppressione reale se osservabile, No Info, previsto assoluto, errore rete/scadenza, rate limit senza generare carico artificiale. Verificare che il programmato non appaia realtime.
+5. P2 solo se autorizzato: calendario effettivo, data di servizio/DST/notte, collegamenti diretti e un cambio, zone multizona e negative, avvisi/località, cache. Nessun risultato negativo del planner equivale a prova che un viaggio sia impossibile.
+6. Gate: review condizioni d’uso, sicurezza hosting, accessibilità, cache budget, integrità aggiornamenti e regressioni. Nessuna certificazione WCAG o maturità beta dichiarata.
+
+Controllo aggiuntivo: parser CSS (tinycss2, solo QA) 174 regole senza errori sintattici; contrasto dei quattro colori testuali stati rispetto alla superficie bianca 6,11–7,07:1 e superficie dark #1e2c3c 7,89–9,69:1 (calcolo luminanza WCAG), non audit dell'intera UI. Tutti i blocchi Bash del workflow superano `bash -n`. Ambiente PHP 8.4.24, Node 22.16.0, JDK 21 con target `--release 17` per il test puro.

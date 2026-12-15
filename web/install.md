@@ -1,4 +1,4 @@
-# Installazione web/PWA — 0.1.0-alpha.1 (KISS.1)
+# Installazione web/PWA — 0.1.0-alpha.2
 
 Release sperimentale personale, non app ufficiale. Richiede PHP 8.4.x, cURL, DOM/libxml, JSON, HTTPS, DNS/HTTPS in uscita. Nessuna directory privata, cache server, lock, sessione PHP, chiave locale o database richiesti.
 

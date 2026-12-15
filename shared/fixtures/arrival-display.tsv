@@ -1,0 +1,16 @@
+status	raw	delay	wait	predicted	age_ms	state	failed	fresh	label	tone	eta	note	sort_key
+early	- 1 minuti	-1	36	09:44	0	ok	false	true	In anticipo -1 min	good	36 min	Previsto 09:44 · al rilevamento	36
+arriving	In Arrivo				0	ok	false	true	In arrivo	info	In arrivo		-1
+on_time	09:13	0	5	09:13	0	ok	false	true	In orario	good	5 min	Previsto 09:13 · al rilevamento	5
+early	09:12	-1	4	09:12	0	ok	false	true	Orario previsto	info	4 min	Previsto 09:12 · al rilevamento	4
+cancelled	Soppressa				0	ok	false	true	Soppressa	danger	—		20000
+delayed	+ 2 minuti	2	20	09:28	0	ok	false	true	In ritardo +2 min	danger	20 min	Previsto 09:28 · al rilevamento	20
+no_info	No Info				0	ok	false	true	No info realtime	neutral	—		10000
+estimate	10 min		10		0	ok	false	true	Attesa riportata	info	~10 min	Attesa al rilevamento	10
+unknown	Test sconosciuto				0	partial	false	true	Stato non riconosciuto	neutral	—		10000
+delayed	+ 2 minuti	2	20	09:28	90000	ok	false	false	Dato non aggiornato	neutral	—		0
+arriving	In Arrivo				89999	ok	true	false	Dato non aggiornato	neutral	—		0
+arriving	In Arrivo				1000	stale	false	false	Dato non aggiornato	neutral	—		0
+cancelled	Soppressa				-1	ok	false	false	Dato non aggiornato	neutral	—		0
+on_time	09:13	0	0	09:13	89999	ok	false	true	In orario	good	0 min	Previsto 09:13 · al rilevamento	0
+delayed	09:28	2		09:28	0	ok	false	true	Orario previsto	info	09:28	Previsto	10000

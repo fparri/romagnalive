@@ -16,4 +16,4 @@ try{
  case 'alerts':case 'fare':case 'journey':case 'places':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/experimental.php';$out['data']=experimental($a,$b,$id);break;
  default:throw new Failure(400,'Operazione non ammessa');}
  $out+=['fetchedAt'=>gmdate('c'),'schemaVersion'=>1];if(($out['data']??null)===[])$out['state']='empty';echo json_encode($out,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
-}catch(Throwable $e){http_response_code($e instanceof Failure?$e->status:500);echo json_encode(['state'=>'unavailable','message'=>$e instanceof Failure?$e->getMessage():'Errore interno','schemaVersion'=>1],JSON_UNESCAPED_UNICODE);}
+}catch(Throwable $e){if($e instanceof Failure&&$e->status===429&&$e->retryAfter!==null)header('Retry-After: '.$e->retryAfter);http_response_code($e instanceof Failure?$e->status:500);echo json_encode(['state'=>'unavailable','message'=>$e instanceof Failure?$e->getMessage():'Errore interno','schemaVersion'=>1],JSON_UNESCAPED_UNICODE);}
