@@ -1,12 +1,14 @@
 # Stato corrente — RC.14
 
-Baseline: sorgenti RC.13 consolidate in `0.1.0-beta.1-rc.14`, versionCode 22, 16 dicembre 2026. Candidata sorgente, non beta approvata né stabile. La build Android, GitHub Actions, browser QA reale, hosting e test su dispositivo non sono stati eseguiti in questo ambiente.
+Baseline: sorgenti RC.13 consolidate in `0.1.0-beta.1-rc.14`, versionCode 22, 16 dicembre 2026. Candidata sorgente, non beta approvata né stabile. La CI è stata eseguita dall’utente; gli esiti riportati sotto non equivalgono a collaudi su hosting o dispositivo. SDK/Gradle non disponibili in questo ambiente.
 
 ## Hotfix di consolidamento RC.14 — 17/12/2026
 
 - Primo run GitHub riferito dall’utente: compilazione Java fallita per parametro lambda `x` duplicato in `planner(int)`; dashboard QA fallita sul prefisso «Verso». Hotfix 1: parametro esterno `catalogResult`; aggiornate cinque aspettative nei tre test browser, senza modifiche alla PWA.
 - Secondo run GitHub riferito dall’utente: dashboard fixture superata; Android Javac fallisce in `home()` per `JSONException` non gestita nella lettura `recentStops`; planner-browser fallisce sul nome precedente «Partenza dalle». Hotfix 2: gestione locale dell’eccezione con array vuoto in memoria e avviso, senza modificare lo storage; test planner seleziona esplicitamente `depart` in «Criterio» e usa «Orario» con nome esatto. Nessun test rimosso o timeout aumentato.
 - Rieseguiti localmente: sintassi PHP/JS/Python, 6 suite PHP (DOM saltato), 9 suite JS, 4 controlli Python, 9 suite Java pure, parsing dei 21 sorgenti Android (non type-check), coerenza versione/SRI. Build Android/Gradle e browser QA completa non verificabili qui; i due job CI devono essere rieseguiti. Versione 0.1.0-beta.1-rc.14 e versionCode 22 invariati: hotfix di lavoro, non promozione o nuova release installabile.
+
+- Terzo run GitHub riferito dall’utente: `assembleDebug` e `assembleRelease` completati; `lintDebug` fallisce con 2 errori e 64 warning (dettaglio disponibile solo per il primo, `MissingPermission` in `acquireNearby()`). Browser QA: dashboard, planner, desktop (9 viewport), occupancy e maps superati; nearby fallisce sul nome accessibile del pulsante. Hotfix 3: verifica diretta del permesso fine/coarse prima dell’acquisizione, gestione esplicita di `SecurityException` senza soppressione lint; test nearby usa nome accessibile esatto «Cerca fermate vicine alla mia posizione» e verifica anche testo visibile «Vicino a me». Aggiunto step CI solo diagnostico per stampare il report lint completo in caso di errore. Nessuna modifica runtime Web, permessi manifest, dipendenze o versione. Lint, verifica firma, packaging CI e suite nearby completa ancora da verificare.
 
 ## Interventi RC.14
 

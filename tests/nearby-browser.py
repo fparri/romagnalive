@@ -30,7 +30,9 @@ with sync_playwright() as p:
     main=page.locator('main')
     try:
         page.goto(base);page.get_by_role('button',name='Esplora',exact=True).click();expect(main.locator('.stop')).to_have_count(5)
-        main.get_by_role('button',name='Vicino a me',exact=True).click();page.evaluate('testError({code:1})');expect(main.get_by_role('status')).to_have_text('Posizione non autorizzata. Usa la ricerca manuale.')
+        nearby_button = main.get_by_role('button', name='Cerca fermate vicine alla mia posizione', exact=True)
+        expect(nearby_button).to_have_text('Vicino a me')
+        nearby_button.click();page.evaluate('testError({code:1})');expect(main.get_by_role('status')).to_have_text('Posizione non autorizzata. Usa la ricerca manuale.')
         main.get_by_role('button',name='Rileva di nuovo',exact=True).click();page.evaluate('testError({code:3})');expect(main.get_by_role('status')).to_have_text('Tempo scaduto. Riprova.')
         main.get_by_role('button',name='Rileva di nuovo',exact=True).click();page.evaluate('testPosition({coords:{latitude:44,longitude:12,accuracy:25},timestamp:Date.now()})')
         expect(main.get_by_role('heading',name='Fermate vicine',exact=True)).to_be_visible();expect(main.get_by_text('Cataloghi non disponibili: Ravenna',exact=True)).to_be_visible()

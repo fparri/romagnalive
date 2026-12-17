@@ -94,6 +94,11 @@ jobs:
       - name: Build Android
         working-directory: android
         run: gradle --no-daemon assembleDebug assembleRelease lintDebug
+      - name: Print Android lint report on failure
+        if: failure()
+        run: |
+          report=android/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+          if [ -f "$report" ]; then cat "$report"; fi
       - name: Verify debug APK
         run: |
           mkdir -p dist

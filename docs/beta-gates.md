@@ -6,8 +6,8 @@ Questa è una candidata sorgente, non una beta approvata. Il nome non attesta in
 |---|---|---|
 | Sorgente e pacchetti | Verifiche locali parziali positive | ZIP integri, hash asset e archivi, test puri, no segreti/dipendenze runtime |
 | PHP DOM/cURL | Aperto | CI con PHP 8.4 + DOM/cURL: fixture parser complete; hosting HTTPS autentica e senza scritture |
-| Android build | Aperto | GitHub Actions build verde, lint, firma APK, installazione (min 26 e almeno telefono reale), upgrade con stessa firma |
-| Browser QA | RC.4 V2 verde secondo utente; RC.10 da eseguire | Job browser-qa verde e nessun overflow a 320 px; policy locale impedisce rendering |
+| Android build | RC.14 FIX 2: assembleDebug/Release OK in CI; lint non superato | GitHub Actions build verde, lint, firma APK, installazione (min 26 e almeno telefono reale), upgrade con stessa firma |
+| Browser QA | RC.14 FIX 2: 5/6 suite verdi in CI; nearby non superata | Job browser-qa verde e nessun overflow a 320 px; policy locale impedisce rendering |
 | PWA hosting | Aperto | FTP completo, sottocartella, installazione/aggiornamento SW, rollback, offline senza live simulato |
 | Live tre bacini + Metro | Aperto | Confrontare arrivi, stati, orari, capienza full/unavailable, paline e planner con fonti autorizzate; registrare timestamp e differenze |
 | Privacy e protezioni | Riuso personale confermato; protezioni da collaudare | Attribuzione, limiti richieste, HTTPS/auth, GPS esplicito, nessuna diffusione pubblica non autorizzata |
@@ -80,3 +80,5 @@ Confermare CI/DOM/cURL, APK reale e browser QA. Casi cambio giorno oggi/domani, 
 - Confermare in CI la build e i test `RouteDirection`; browser/device visuale e confronto con fonti Start Romagna restano necessari.
 
 **Aggiornamento CI RC.14 (17/12/2026):** secondo run riferito dall’utente: dashboard fixture verde; Javac e planner-browser rossi per gli errori documentati in `docs/status.md`. Hotfix 2 preparato, riesecuzione dei job necessaria; nessuna promozione.
+
+**Aggiornamento CI RC.14 FIX 3 (17/12/2026):** terzo run riferito dall’utente: compilazione Debug/Release OK, lint 2 errori/64 warning, 5 suite browser OK e nearby fallita. Applicate correzioni mirate; diagnostica lint completa a console se fallisce. Nessun gate di promozione chiuso senza nuovo esito CI e collaudi richiesti.

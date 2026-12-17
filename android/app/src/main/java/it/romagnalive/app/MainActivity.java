@@ -137,11 +137,33 @@ default -> label;};}
  }
  void acquireNearby(){
     if(!resumed){nearbyPermissionPending=true;return;}
+    if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED
+            &&checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){
+        stopLocation();
+        nearbyStatus.setText("Posizione non autorizzata. Usa la ricerca manuale.");
+        return;
+    }
     locationManager=(LocationManager)getSystemService(LOCATION_SERVICE);Location loc=null;
     try{for(String p:locationManager.getProviders(true)){Location v=locationManager.getLastKnownLocation(p);if(v!=null&&validLocation(v)&&(loc==null||v.getElapsedRealtimeNanos()>loc.getElapsedRealtimeNanos()))loc=v;}}catch(SecurityException ignored){}
     if(loc!=null){showNearby(loc);return;}
     int token=gen;locationListener=new LocationListener(){public void onLocationChanged(Location l){if(token==gen&&resumed&&locationListener==this){stopLocation();if(validLocation(l))showNearby(l);else nearbyStatus.setText("Posizione non valida. Riprova.");}}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){}public void onStatusChanged(String p,int status,Bundle extras){}};
-    try{String provider=locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)?LocationManager.NETWORK_PROVIDER:LocationManager.GPS_PROVIDER;final LocationListener requested=locationListener;if(Build.VERSION.SDK_INT>=30){locationCancellation=new CancellationSignal();locationManager.getCurrentLocation(provider,locationCancellation,getMainExecutor(),requested::onLocationChanged);}else locationManager.requestSingleUpdate(provider,requested,Looper.getMainLooper());handler.postDelayed(()->{if(token==gen&&locationListener==requested){stopLocation();nearbyStatus.setText("Tempo scaduto. Riprova.");}},15000);}catch(Exception e){stopLocation();nearbyStatus.setText("Posizione non disponibile. Riprova.");}
+    try{
+        String provider=locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)?LocationManager.NETWORK_PROVIDER:LocationManager.GPS_PROVIDER;
+        final LocationListener requested=locationListener;
+        if(Build.VERSION.SDK_INT>=30){
+            locationCancellation=new CancellationSignal();
+            locationManager.getCurrentLocation(provider,locationCancellation,getMainExecutor(),requested::onLocationChanged);
+        }else{
+            locationManager.requestSingleUpdate(provider,requested,Looper.getMainLooper());
+        }
+        handler.postDelayed(()->{if(token==gen&&locationListener==requested){stopLocation();nearbyStatus.setText("Tempo scaduto. Riprova.");}},15000);
+    }catch(SecurityException e){
+        stopLocation();
+        nearbyStatus.setText("Posizione non autorizzata. Usa la ricerca manuale.");
+    }catch(Exception e){
+        stopLocation();
+        nearbyStatus.setText("Posizione non disponibile. Riprova.");
+    }
  }
  boolean validLocation(Location l){if(l==null)return false;long age=SystemClock.elapsedRealtimeNanos()-l.getElapsedRealtimeNanos();return age>=0&&age<=60000000000L&&StopSearch.validCoordinates(l.getLatitude(),l.getLongitude());}
  static final class NearbySample {final Location here;final List<JSONObject> stops=new ArrayList<>();final List<String> missing=new ArrayList<>(),stale=new ArrayList<>();NearbySample(Location here){this.here=here;}}

@@ -14,6 +14,8 @@
 - Corrette due anomalie di compilazione Android: shadowing del parametro lambda e `JSONException` non gestita nella cronologia fermate. In caso di cronologia illeggibile nessuna sovrascrittura dei dati durante l’apertura.
 - Allineati i test browser alle direzioni RC.14 e ai campi «Criterio»/«Orario» del planner; asserzioni e timeout conservati. PWA runtime invariata. Dashboard fixture superata nel secondo run CI riferito dall’utente; build/lint e browser QA completa ancora da verificare.
 
+- Hotfix 3: dopo il successo di `assembleDebug` e `assembleRelease` e di cinque suite browser nel terzo run CI riferito dall’utente, corretti controllo permessi di localizzazione in `acquireNearby()` e locator accessibile del test nearby. Aggiunta stampa del report lint in caso di errore; nessuna soppressione, nessun cambio dei permessi dichiarati o del runtime PWA. Lint e nearby restano da verificare in CI.
+
 ## 0.1.0-beta.1-rc.11 — 16/12/2026 (versionCode 19)
 
 - **Fase 1 — P0:** aggiunti test strutturali Java puri su fixture HTML capienza e InfoBus; test service-day per weekend DST, eccezioni calendario, orari GTFS 24+ e ricerca «Arriva entro». I test parser arrivi Java/PHP già esistenti restano nel job CI.
