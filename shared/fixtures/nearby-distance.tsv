@@ -1,0 +1,12 @@
+# lat lon stop_lat stop_lon rounded_m (invalid = Infinity)
+44	12	44	12	0
+44	12	44.001	12	111
+44	12	44	12.01	800
+44	12	44.015	12	1668
+44	12	44.025	12	2780
+44	12	0	0	invalid
+44	12	91	12	invalid
+44	12	44	181	invalid
+44	12	NaN	12	invalid
+0	179.99	0	-179.99	2224
+0	0	0	0.001	111

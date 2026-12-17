@@ -32,3 +32,11 @@ let seed=17;const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;retur
 for(let run=0;run<50;run++){const rows=Array.from({length:80},(_,i)=>{const departure=600+random(15),arrival=650+random(15);return random(2)?[{departure,arrival,i}]:[{departure,arrival:620,i},{departure:630,arrival}]});const dominates=(a,b)=>a[0].departure>=b[0].departure&&a.at(-1).arrival<=b.at(-1).arrival&&a.length<=b.length&&(a[0].departure>b[0].departure||a.at(-1).arrival<b.at(-1).arrival||a.length<b.length);assert.deepEqual(new Set(P.frontier(rows)),new Set(rows.filter(a=>!rows.some(b=>dominates(b,a)))));}
 const anchor={stopId:'A',lat:44,lon:12};assert.deepEqual(P.nearbyStops([anchor,{stopId:'B',lat:44.001,lon:12},{stopId:'C',lat:44.01,lon:12},{stopId:'D',lat:null,lon:12},{stopId:'E',lat:0,lon:0}],anchor).map(x=>x.stop.stopId),['B']);assert.deepEqual(P.nearbyStops([], {lat:null,lon:null}),[]);assert.equal(P.duration(104),'1 h 44 min');
 console.log('Alpha.8: 55 verifiche planner, dominanza (50 confronti esaustivi), prossimità e durata OK');
+// Shared nearby distance fixtures; keep planner's separate 300 m suggestions unchanged.
+for(const row of require('fs').readFileSync(require('path').join(__dirname,'../shared/fixtures/nearby-distance.tsv'),'utf8').trim().split('\n').filter(x=>!x.startsWith('#'))){const [a,b,c,d,expected]=row.split('\t');const actual=P.distanceMeters(+a,+b,+c,+d);assert.equal(Number.isFinite(actual)?String(Math.round(actual)):'invalid',expected,row)}
+const nearFixture=[{stopId:'far',lat:44.025,lon:12},{stopId:'middle',lat:44,lon:12.01},{stopId:'close',lat:44.001,lon:12},{stopId:'null',lat:null,lon:12},{stopId:'zero',lat:0,lon:0},{stopId:'wide',lat:44.015,lon:12}];
+assert.deepEqual(P.nearbyResults(nearFixture,44,12,500).map(x=>x.stop.stopId),['close']);
+assert.deepEqual(P.nearbyResults(nearFixture,44,12).map(x=>x.stop.stopId),['close','middle']);
+assert.deepEqual(P.nearbyResults(nearFixture,44,12,2000).map(x=>x.stop.stopId),['close','middle','wide']);
+assert.deepEqual(P.nearbyResults(nearFixture,45,12),[]);
+console.log('Nearby: 11 fixture condivise + 4 filtri riusciti');

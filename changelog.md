@@ -1,3 +1,64 @@
+# Changelog — Romagna Live
+
+## 0.1.0-beta.1-rc.14 — 16/12/2026 (versionCode 22)
+
+- Consolidata la direzione contestuale: arrivi live usano solo `destination` della corsa; varianti programmate usano label/headsign se disponibile e endpoint ordinati come fallback prudente.
+- Gestiti endpoint con stop ID uguali ma descrizioni diverse come circolari/ambigui; planner confronta gli ID reali delle fermate terminali, non gli indici dell'array.
+- Rimossa la dicitura ridondante «Direzione non disponibile» dalle tabelle orarie quando il dato è assente; Android e Web non inventano un capolinea.
+- Aggiornati master, Design System, roadmap, gate e ricerca GTFS.
+- Test locali: JS planner 22 casi, Java RouteDirection 13 casi, parser arrivi 16 casi, version consistency 6 e SRI 8 asset; altre suite locali registrate in `docs/status.md`.
+- Gate esterni aperti: build/lint Android, GitHub CI, browser QA visuale, PHP DOM/cURL, confronto live delle varianti, hosting e dispositivo. RC.14 è candidata sorgente, non stabile.
+
+## 0.1.0-beta.1-rc.11 — 16/12/2026 (versionCode 19)
+
+- **Fase 1 — P0:** aggiunti test strutturali Java puri su fixture HTML capienza e InfoBus; test service-day per weekend DST, eccezioni calendario, orari GTFS 24+ e ricerca «Arriva entro». I test parser arrivi Java/PHP già esistenti restano nel job CI.
+- **Fase 2 — P1:** versionamento operativo centralizzato: Gradle è la sorgente canonica, PHP usa `APP_VERSION`, Android usa `BuildConfig.VERSION_NAME`, PWA/SRI/SW e nomi artefatti vengono stampati e verificati. Formattazione/refactoring massivo rinviati perché non è disponibile una build APK verde.
+- **Fase 3 — UX:** schede recenti e aggiornamento grafico responsive; introdotti controlli «Parti adesso», messaggi più chiari per arrivo entro e feedback accessibili. Audit visuale 320px/TalkBack resta da eseguire su browser e dispositivo.
+- **Fase 4 — Personalizzazione:** preferiti multipli per palina con filtri distinti linea/destinazione; recenti fermate e viaggi persistiti localmente; ripristino ultima sezione; link fermata condivisibile nella PWA; widget Android navigabile tra preferiti; backup JSON mantiene chiavi distinte per filtri.
+- **Fase 5 — Integrazione:** ricerca planner «Arriva entro» su Android e PWA; «Parti adesso»; avvisi già filtrabili per bacino/stato/linea/parole; paline vicine selezionabili manualmente e mappe su richiesta; offline per bacino attraverso cache dataset già separata. Capienza non associata alle corse perché il matching resta non dimostrato.
+- Nessuna nuova fonte, dipendenza runtime, account, cloud, polling o modifica a config.php. Android condivide una descrizione testuale della fermata; il link origin PWA è disponibile solo quando il browser conosce l'host.
+- **Gate aperti:** GitHub CI, build/lint APK, firma stabile e upgrade, DOM/cURL PHP, browser QA visuale, hosting, collaudo live e test device. RC.11 resta candidata sorgente, non stabile.
+
+## 0.1.0-beta.1-rc.10 — 16/12/2026 (versionCode 18)
+
+- Master ristrutturato, UX First professionale/semplice/piacevole e criteri di accettazione; dettaglio storico separato senza perdere inventario e fonti.
+- HtmlTree e ArrivalHtml Java puro, fixture arrivi, test confronto semantico PHP/Java in CI. Tokenizer condiviso dagli adapter capienza/InfoBus; collaudo completo di questi adapter ancora aperto.
+- Backup JSON manuale compatibile Android/Web (merge, validazione, no server), avviso aggiornamento PWA conservativo, correzione footer/versioning, clock incoerente esplicito, API 30+ getCurrentLocation, regole backup esplicite.
+- SHA completi Actions, checkout senza credenziali persistenti, Dependabot, impronta certificato attesa opzionale; keystore personale non creato; job signing separato rinviato.
+- Route pubblica `places` rimossa (adapter e inventario conservati), chiavi cache esistenti intatte, REMOVE-RC6 assorbito in questo registro. Nessuna nuova fonte/dipendenza runtime.
+- Build APK, browser QA, DOM/cURL, firma reale, collaudo su dispositivo/hosting e parità completa da eseguire; nessuna promozione a stabile. Formattazione massiva rinviata a baseline APK verde.
+
+# 0.1.0-beta.1-rc.9 — 2026-12-16
+
+- Consolidamento corse non garantite: giorno di servizio fissato, incoerenze tratto intero/parziale non verificate, destinazione vuota esclusa dal matching.
+- Planner: nessun matching su copia offline; scadenza annotazioni Android e verifica data selezionata.
+- Regressioni pure, aggiornamento versionCode 17, SRI, gate e documentazione; CI, APK, hosting e browser da collaudare. Nessuna nuova dipendenza runtime.
+
+# 0.1.0-beta.1-rc.7 — 2026-12-16
+
+- P0: sostituita la ricerca rivendite statica con richieste live su azione esplicita, GPS o palina, raggio e servizi; nessuna persistenza/catalogo distribuito.
+- P1: correlazione prudente corse non garantite nel pianificatore, negli arrivi e nei preferiti; rischio distinto da cancellazione, controllo delle paline, orari e percorso, limiti richieste e fallback.
+- UI: icone aggiuntive, messaggi di disponibilità e privacy; aggiornati test, master, contratti, documentazione e workflow. VersionCode 15. APK, hosting e browser da collaudare.
+
+# 0.1.0-beta.1-rc.6 — 2026-12-16
+
+- UI orientata ai servizi, menu raggruppati, icone locali coerenti; rimosso esploratore Open Data dalla UI.
+- RSS Info Bus e corse non garantite per giorno/bacino/palina, dettaglio tratto con verifica; accessi contestuali e nessuna associazione a viaggi non dimostrata.
+- Rivendite: campione locale 335, ricerca e servizi, GPS/distanza, mappe marker; no crawler o scritture hosting.
+- Fallback locale dati programmati/avvisi; mappe fermate vicine e itinerari con posizioni note, no navigazione dedotta.
+- Fixture, test PHP/JS/Java/Python, inventario fonti e master aggiornati; build Android/browser/live ancora da convalidare. VersionCode 14.
+
+# 0.1.0-beta.1-rc.5 — 2026-12-16
+
+- Consolida RC.4 browser fix V2; build RC.4 confermata dall’utente.
+- Fermate vicine: raggi, distanza Haversine, stati GPS e cataloghi, ritorno contestuale, parità Android/PWA.
+- Fixture distanza e nuovo test browser; nessuna nuova dipendenza o fonte. VersionCode 13.
+
+# 0.1.0-beta.1-rc.4 — Cartografia su richiesta
+
+- Tracciati programmati su sfondo OSM su richiesta; fallback schema, attribuzione e cache tile Android.
+- Rivendite: link ufficiale e gestione errore upstream. Diagnostica CI e correzione label Bacino. VersionCode 12.
+
 # 0.1.0-beta.1-rc.3 — Start Romagna, UI e CI
 
 - Fix colonna Azioni capienza: pulsante breve accessibile e larghezza minima; regressione responsive aggiunta.
@@ -124,3 +185,20 @@ Diagnostica utente su hosting: `Rilevazioni capienza non riconosciute (116 righe
 - Rivendite: link alla ricerca ufficiale anche se Open Data risponde HTTP 500; nessun record fittizio.
 - Browser QA: etichette esplicite, asserzione combobox Bacino e diagnostica al fallimento, mantenuti test e runner.
 - Sesta risorsa SRI, test geometria JS/JDK e fixture browser mappe. Candidata non collaudata integralmente.
+
+## 0.1.0-beta.1-rc.8 — 16/12/2026
+
+- P0: Progressive Disclosure nei preferiti/arrivi/viaggio, spaziatura e aggiornamento separato; ricerca paline flessibile condivisa con Java.
+- P1: matching sequenziale di run univoci per alias tecnici; fixture 218/F018 e RN 9 parziale; nessun warning generico quando il dettaglio esclude il tratto. InfoBus indice attivo/programmato, dettaglio nativo testo/allegati e fallback RSS; accessi contestuali e rivendite compatte online.
+- P2: marker selezionabili, centro ricerca, controlli mappa compatti e gesture; nuova icona documento, nessuna libreria runtime. VersionCode 16. Collaudi SDK/browser/live aperti.
+
+
+# Rimozioni durante aggiornamento RC.6 → RC.7
+
+Se aggiorni copiando file sopra i precedenti, elimina dal repository questi tre file obsoleti (nessun altro file o dato utente):
+
+- web/assets/data/rivendite.json
+- android/app/src/main/assets/rivendite.json
+- scripts/retailers.py
+
+Sul tuo hosting elimina solo `assets/data/rivendite.json` dentro la cartella Romagna Live, se presente. Mantieni `config.php`, preferiti e impostazioni. Il nuovo service worker rimuove la vecchia cache al passaggio di versione. Il catalogo è sostituito dalle ricerche live, non da file generati sull'hosting.

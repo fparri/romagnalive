@@ -1,0 +1,718 @@
+{
+  "stops": {
+    "Fermate": [
+      {
+        "Id": "f8cf2b7ea7a7b3396833925a0c11f11bda2dc93b213111b0efab3bdb905a7ef5",
+        "Codice": "5841",
+        "Nome": "Martini",
+        "RiferimentoNodo": ""
+      },
+      {
+        "Id": "6b94723766b3f9364b2137acde1370c91933d21612b287e9254e38378325fdd2",
+        "Codice": "15841",
+        "Nome": "SELBAGNONE MANEGGIO",
+        "RiferimentoNodo": ""
+      },
+      {
+        "Id": "b06286204451ce2b5802a69ade9895ff859a0bf478a081c8fd8a699ec1489541",
+        "Codice": "45841",
+        "Nome": "Via Andicino",
+        "RiferimentoNodo": ""
+      }
+    ]
+  },
+  "list": {
+    "CorseNonVerificabili": 0,
+    "FermataSelezionata": {
+      "Id": "f8cf2b7ea7a7b3396833925a0c11f11bda2dc93b213111b0efab3bdb905a7ef5",
+      "Codice": "5841",
+      "Nome": "Martini",
+      "RiferimentoNodo": ""
+    },
+    "Data": "2026-12-16",
+    "Corse": [
+      {
+        "Id": "72f41b528b4b86b8092a198a5b6f6a7784b59da732e082804e2a1f5ceac3bfd2",
+        "PartenzaTratto": null,
+        "DestinazioneTratto": null,
+        "NomiTrattoVerificati": null,
+        "Parziale": false,
+        "Bacino": "Forli-Cesena",
+        "Linea": "21 Cesena",
+        "Partenza": "S.Martino Cap.",
+        "Destinazione": "Gambettola",
+        "Dalle": "06:46",
+        "Alle": "07:43",
+        "Data": "2026-12-16"
+      },
+      {
+        "Id": "b2cf27eff9e3df71b9b296720bd197a9857015f6627d8b0e7072ae7c4390bd8e",
+        "PartenzaTratto": null,
+        "DestinazioneTratto": null,
+        "NomiTrattoVerificati": null,
+        "Parziale": false,
+        "Bacino": "Forli-Cesena",
+        "Linea": "21 Cesena",
+        "Partenza": "Borgo Ronta",
+        "Destinazione": "Barriera Carducci",
+        "Dalle": "07:22",
+        "Alle": "07:45",
+        "Data": "2026-12-16"
+      },
+      {
+        "Id": "ed0840d8d5240063a780ce2d78889823574efbc270575d1cd3e223ba4dfc9af9",
+        "PartenzaTratto": null,
+        "DestinazioneTratto": null,
+        "NomiTrattoVerificati": null,
+        "Parziale": false,
+        "Bacino": "Forli-Cesena",
+        "Linea": "21 Cesena",
+        "Partenza": "Borgo Ronta",
+        "Destinazione": "Barriera Carducci",
+        "Dalle": "08:14",
+        "Alle": "08:37",
+        "Data": "2026-12-16"
+      },
+      {
+        "Id": "b7abf833024afe688172bf844243815d6f083e5237595d899afd9c2bfdddfd4b",
+        "PartenzaTratto": null,
+        "DestinazioneTratto": null,
+        "NomiTrattoVerificati": null,
+        "Parziale": false,
+        "Bacino": "Forli-Cesena",
+        "Linea": "21 Cesena",
+        "Partenza": "S.Martino Cap.",
+        "Destinazione": "Barriera A",
+        "Dalle": "08:48",
+        "Alle": "09:17",
+        "Data": "2026-12-16"
+      }
+    ],
+    "Bacini": [
+      {
+        "Bacino": "Forli-Cesena",
+        "Disponibile": true,
+        "AggiornatoAlle": "2026-12-16T09:20:01.3504007+01:00"
+      }
+    ]
+  },
+  "route": {
+    "Disponibile": true,
+    "TrattoVerificato": true,
+    "TrattoParziale": false,
+    "DescrizioneInizioTratto": "S.Martino Capolinea (6210)",
+    "DescrizioneFineTratto": "GAMBETTOLA F.BOARIO (12032)",
+    "NomeInizioTratto": "S.Martino Capolinea",
+    "NomeFineTratto": "GAMBETTOLA F.BOARIO",
+    "Messaggio": "Orari programmati. Sono evidenziate solo le fermate del tratto indicato nella riga aperta.",
+    "Fermate": [
+      {
+        "Ordine": 1,
+        "Codice": "6210",
+        "Nome": "S.Martino Capolinea",
+        "Orario": "06:46",
+        "FermataId": "62377edf84e7f265d6ca8f51ed8a684e71eb7cf7f43b6289b86650ca61a7c8ce",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": [
+          "S.Martino Cap."
+        ]
+      },
+      {
+        "Ordine": 2,
+        "Codice": "13511",
+        "Nome": "S.MARTINO IN F. (Circolo)",
+        "Orario": "06:47",
+        "FermataId": "ed4327ac17596a23d5a648dee4cb36cb15ae3c2ece275f7e58dc37c82cd70255",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 3,
+        "Codice": "12611",
+        "Nome": "S.Martino in Fiume II",
+        "Orario": "06:47",
+        "FermataId": "d17413adbc5895b68a491c676505bb2d1414190654a801ff34cc27c7e2123f5e",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 4,
+        "Codice": "12621",
+        "Nome": "S.Martino in Fiume I",
+        "Orario": "06:47",
+        "FermataId": "c4f1d935d9471ccad5b4ffa63ccee1f1751aefdc25741a0d95cf1df03a93323c",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 5,
+        "Codice": "12631",
+        "Nome": "CERCHIA S.MARTINO",
+        "Orario": "06:48",
+        "FermataId": "4c7385aa5316fcdcc9396beaefb8df188ed6b5286031dd4cdf45f5def1507fa5",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 6,
+        "Codice": "12641",
+        "Nome": "SAMA",
+        "Orario": "06:48",
+        "FermataId": "49e60739fcc6c9c41f720fc5db84698ce8754bc3c9f225b5b6010ed9322a1027",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 7,
+        "Codice": "12651",
+        "Nome": "MASIERA",
+        "Orario": "06:49",
+        "FermataId": "365e47a751576f65fffd29020b04e474649fa8125bc2d0f3a115c498445dc2db",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 8,
+        "Codice": "12661",
+        "Nome": "SCUOLE RONTA",
+        "Orario": "06:49",
+        "FermataId": "d3ec93dba3fd1e4516f86a3f12bb360d453b3bc574f97de5c204d439f9d58e86",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 9,
+        "Codice": "12671",
+        "Nome": "RONTA",
+        "Orario": "06:50",
+        "FermataId": "52cbe991dfb75033d22d39e7e5a85ac6f3a7d422e9579e688c263d3fadd4223b",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 10,
+        "Codice": "5310",
+        "Nome": "CAPOLINEA BORGO RONTA",
+        "Orario": "06:52",
+        "FermataId": "d254bbe5672c760031e7f27dfffd875e3072310d494e8022aa1e7ed128f8e67f",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 11,
+        "Codice": "5841",
+        "Nome": "Martini",
+        "Orario": "06:53",
+        "FermataId": "f8cf2b7ea7a7b3396833925a0c11f11bda2dc93b213111b0efab3bdb905a7ef5",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 12,
+        "Codice": "5851",
+        "Nome": "Arienti",
+        "Orario": "06:54",
+        "FermataId": "abb956149f7602195c8874a5c30a83b4f22a9efd67c1220ce8ab63796ef4b6af",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 13,
+        "Codice": "5861",
+        "Nome": "Martorano Centro",
+        "Orario": "06:55",
+        "FermataId": "09ab9511e4113344d3b6be1858f7dd758629064eeaff915870bee390d6968b4e",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 14,
+        "Codice": "5871",
+        "Nome": "Posta Martorano",
+        "Orario": "06:56",
+        "FermataId": "874b6ed996b0d0a1e556203b99c5d1d8a1e9c589453c3cea435e9cab8705701d",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 15,
+        "Codice": "5271",
+        "Nome": "Ravennate via Calcinaro",
+        "Orario": "06:57",
+        "FermataId": "021ee50ca6ac78c9a485b1ce5eb539a65d4e2c281c05327519d0cfc889f78e53",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 16,
+        "Codice": "45741",
+        "Nome": "CALCINARO VECCHIA",
+        "Orario": "06:58",
+        "FermataId": "9a2600908f009d53c5cb8f873458e740f7509e93a9d36de86c61778975073e7b",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 17,
+        "Codice": "5281",
+        "Nome": "Bucci",
+        "Orario": "07:00",
+        "FermataId": "1e697346409e683d5a659d7a08da3a7926d5aed38857c839b3aee83223eb4844",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 18,
+        "Codice": "5901",
+        "Nome": "Bucci Almerici",
+        "Orario": "07:00",
+        "FermataId": "e1edcffc056f30d06753cc222a560282ac7ea17ff3ec6cf31026ab7468613e60",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 19,
+        "Codice": "5291",
+        "Nome": "Almerici",
+        "Orario": "07:00",
+        "FermataId": "8f49e3e930fe13378ba961c8e18d906b092b217a843ab11cc2da79a24461e4c8",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 20,
+        "Codice": "5301",
+        "Nome": "Ex mercato",
+        "Orario": "07:01",
+        "FermataId": "99afa6cecce3cff803424f9d6c9f7345a3ee03e43285877cddef5b601a534d92",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 21,
+        "Codice": "5881",
+        "Nome": "Mulino",
+        "Orario": "07:01",
+        "FermataId": "816a170548a731834e248589bf385dc9f39616d4422dff5f9ae026fc1a73cf91",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 22,
+        "Codice": "5911",
+        "Nome": "Chiesa Vigne",
+        "Orario": "07:02",
+        "FermataId": "4f156c6d30abb01f58ae167838e1cb0159bcc6d069bcab692290f059198a6caf",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 23,
+        "Codice": "5331",
+        "Nome": "Piazza dei Partigiani",
+        "Orario": "07:02",
+        "FermataId": "ce43acf88f35a21717e06bc4c78037a67c5be30bfc08623f10a83e7a9120ac85",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 24,
+        "Codice": "5341",
+        "Nome": "XXV Aprile",
+        "Orario": "07:03",
+        "FermataId": "4bc75107a76d14fc248886dcb68c40a235142f298a954294e8249718f71d3bc7",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 25,
+        "Codice": "5672",
+        "Nome": "Villa Neri",
+        "Orario": "07:04",
+        "FermataId": "86e1e6c6d055b27126ceb9938a02f37b42de80cb7fb8eece12a76d1092bb87ad",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 26,
+        "Codice": "6001",
+        "Nome": "AMGA",
+        "Orario": "07:05",
+        "FermataId": "5c046482fa935710d40fa5a36d6990a93fe354cf3037973fe43232b3b247f20c",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 27,
+        "Codice": "5931",
+        "Nome": "Casali FS",
+        "Orario": "07:07",
+        "FermataId": "7014cae926859661d44381b8ea45b4b94841fdd6ec6cad58d4b31aa50226b93b",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 28,
+        "Codice": "81027",
+        "Nome": "Semaforo-Croce-Cavour",
+        "Orario": "07:07",
+        "FermataId": "d9d8e8ebff2a4969de5b4e5472a73c35eb21ac621ac43ed13e44b74c94ac08a3",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 29,
+        "Codice": "5160",
+        "Nome": "Cesena FS",
+        "Orario": "07:08",
+        "FermataId": "c034a233fd0814dee9dcb775ee7fbf07829ecc473416a8deec3666282e3ecbe1",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 30,
+        "Codice": "999F1",
+        "Nome": "Cesena Punto Bus F",
+        "Orario": "07:09",
+        "FermataId": "951c0c7d930b09fb06e839ed117c076a720dfb06c0f5dbafb46524ebc878a7aa",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 31,
+        "Codice": "5161",
+        "Nome": "Cesena FS",
+        "Orario": "07:10",
+        "FermataId": "17c21f60d011d44246421b2a04b25d25a614026a2c0846052e350b0e4e897139",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 32,
+        "Codice": "5151",
+        "Nome": "USL",
+        "Orario": "07:11",
+        "FermataId": "398382aec6514ea9a26ad0c1d8dcd1a1accd45d2ae24c289ba238f01e795a0ca",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 33,
+        "Codice": "82027",
+        "Nome": "Semaforo fittizio-Cavour",
+        "Orario": "07:12",
+        "FermataId": "3c6f470e2e77e843ed7ddc2ca99909de771492a24844600184d057c5f917cfec",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 34,
+        "Codice": "82014",
+        "Nome": "Semaforo-Cavour-Bovio-Oberdan",
+        "Orario": "07:12",
+        "FermataId": "80432d7d47dabf4a2d08ba9475a536786e0bd38bc3e6e1bf5299020ee8fbb27f",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 35,
+        "Codice": "5441",
+        "Nome": "Monopoli",
+        "Orario": "07:13",
+        "FermataId": "7d8819141f82910ed6f708ff80a4c6eb851850629b834bb1cbc986c98582fc52",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 36,
+        "Codice": "5120A",
+        "Nome": "Barriera Terminal",
+        "Orario": "07:15",
+        "FermataId": "7649f8e3efca1acf8cb8e2c121a19bf80d6decd99075e0e31da89494146a10c5",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 37,
+        "Codice": "5472",
+        "Nome": "Serraglio",
+        "Orario": "07:16",
+        "FermataId": "b751038b69119be990a377e1a6c5634985f98f6e099cc7619bbb796e62ea631f",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 38,
+        "Codice": "5482",
+        "Nome": "Porta Santi",
+        "Orario": "07:17",
+        "FermataId": "c8a020a80f764d79e46be0ab619f357ce2796e5834bb01b3d7800c34702b0f92",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 39,
+        "Codice": "82021",
+        "Nome": "Semaforo-Carducci-P.V.d.Sarsina-Valzania",
+        "Orario": "07:17",
+        "FermataId": "63b18b9a161e558425a4b1882366a1ee7264ce212dd437fa054cc4e52a164378",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 40,
+        "Codice": "83029",
+        "Nome": "Semaforo-Valzania",
+        "Orario": "07:18",
+        "FermataId": "79176b6ada3b90a4f65425727b1b661094eaccb894bc3773f672de59b3b3755d",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 41,
+        "Codice": "5492",
+        "Nome": "Valzania",
+        "Orario": "07:19",
+        "FermataId": "f95d913cec333d0da16a06e47fdf310e1701730a74faca7f32cada1d6f52c360",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 42,
+        "Codice": "5692",
+        "Nome": "Ghirotti Ospedale",
+        "Orario": "07:20",
+        "FermataId": "6186c948ac054760599c7b3e24fda22a5a2d577c20f47d8787567db4f4c88357",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 43,
+        "Codice": "13072",
+        "Nome": "BRUNELLI",
+        "Orario": "07:20",
+        "FermataId": "5fd1cee5d3f3fafc772cd58d26237ed980f9fe7f7434f1a280b74fbd6fd0b6c7",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 44,
+        "Codice": "11422",
+        "Nome": "VIA MONTESSORI",
+        "Orario": "07:21",
+        "FermataId": "11485ff2bef5cb369b01fc941783399c3fa66d2162b537a44d61e4719663d8ec",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 45,
+        "Codice": "11432",
+        "Nome": "BIVIO EMILIA",
+        "Orario": "07:21",
+        "FermataId": "78729c81d1e1b2e658a7b36c364a7168a94a9465466484422a1bcbabd6162a31",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 46,
+        "Codice": "6032",
+        "Nome": "EMILIA LEVANTE",
+        "Orario": "07:22",
+        "FermataId": "569f031a0858bb41c01d8c2a9362977915619c9e5edd9333de0c0c0f5a4a7efb",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 47,
+        "Codice": "11442",
+        "Nome": "MARANO",
+        "Orario": "07:23",
+        "FermataId": "13f1fb6d65fa6407e7e223b8a5835efb452707c5508c69fe46770b1189aff042",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 48,
+        "Codice": "11452",
+        "Nome": "BV. MADONNA DELL'OLIVO",
+        "Orario": "07:23",
+        "FermataId": "0cf9f857926f2b0f49d71d2751cd37669f673a7909558f1cdab835c0b0261906",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 49,
+        "Codice": "11462",
+        "Nome": "PONTE PISCIATELLO",
+        "Orario": "07:24",
+        "FermataId": "09a06eaedaa607de10cbfd6e063984022fc5db8be25e01a9da40f10a7f4018ae",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 50,
+        "Codice": "11472",
+        "Nome": "CASE CASTAGNOLI",
+        "Orario": "07:25",
+        "FermataId": "7c6e0f0e51be738927ec809871a1c07cf55f0c8abdb73cdb4c88654edfa0c304",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 51,
+        "Codice": "11482",
+        "Nome": "Z.ART. C. CASTAGNOLI",
+        "Orario": "07:25",
+        "FermataId": "03341ab19baa79482ce7641873f108b2e04fc25d8dabdf3cc40bca34a44e1beb",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 52,
+        "Codice": "11492",
+        "Nome": "CICALA",
+        "Orario": "07:27",
+        "FermataId": "c526cd06c614d41cb09ecee65bb75de91510853e5684968d6499cc4f2890870a",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 53,
+        "Codice": "11502",
+        "Nome": "S.MICHELE",
+        "Orario": "07:28",
+        "FermataId": "5b4205d045a19dfb81d78b05c368aef5fc7d3569ec1b363544f3c505c368de8f",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 54,
+        "Codice": "11512",
+        "Nome": "CALISESE",
+        "Orario": "07:30",
+        "FermataId": "e13efe14913aae71e862f815089c886b37daef739e26c7fd9172abb02a3414dd",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 55,
+        "Codice": "47012",
+        "Nome": "SUZZI",
+        "Orario": "07:31",
+        "FermataId": "cc512f7972eab39ae6c45f1be8a214028c2bb399b68f3d0e0feafa72ca39b666",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 56,
+        "Codice": "11522",
+        "Nome": "CAVECCHIA 1",
+        "Orario": "07:31",
+        "FermataId": "3f73dea0b8edfe94617deaa735a34a298f81e8844f94058bf88089b12e47ed77",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 57,
+        "Codice": "11532",
+        "Nome": "CAVECCHIA 2",
+        "Orario": "07:32",
+        "FermataId": "4af8d51ca64c6e7add09066b87f8c3f5af11b4f8f80526a7e19c1b1d3d75bc4b",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 58,
+        "Codice": "11542",
+        "Nome": "CAVECCHIA 3",
+        "Orario": "07:32",
+        "FermataId": "dd4068c4da4d7e3000fd9cfbd710a9e740c3558827acb111655886d3d8a460e3",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 59,
+        "Codice": "11902",
+        "Nome": "CASE MISSIROLI 1",
+        "Orario": "07:33",
+        "FermataId": "2eb33ea6b756396ae15cc0336d347c41297804bce73245e997bc8801db72e4af",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 60,
+        "Codice": "11912",
+        "Nome": "CASE MISSIROLI 2",
+        "Orario": "07:33",
+        "FermataId": "4606a25e1cc5e57d5b14250db7fc070d8c9d41c64c9110db3a241f334010cc84",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 61,
+        "Codice": "15992",
+        "Nome": "Budrio-Loreto",
+        "Orario": "07:35",
+        "FermataId": "8b7c2e4aae65d6a4516fa536d54a850097f984a05c63f674d0edc6cd9165a6d3",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 62,
+        "Codice": "11992",
+        "Nome": "BULGARIA",
+        "Orario": "07:37",
+        "FermataId": "f20fbef77740b6594579c002546d44d704567aba59fcece55b83deed0629272a",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 63,
+        "Codice": "47622",
+        "Nome": "LORETO",
+        "Orario": "07:38",
+        "FermataId": "e9b768d3b1f48698a43c5259ba165b1c0bb3963b8d1a3497700eadce1cbd5125",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 64,
+        "Codice": "13822",
+        "Nome": "Lama",
+        "Orario": "07:39",
+        "FermataId": "cdf73080e4636a3772e05fb1bc79668a09925b5c17bb1abdc6947963218cbe17",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 65,
+        "Codice": "12002",
+        "Nome": "GAMBETTOLA MULINO",
+        "Orario": "07:41",
+        "FermataId": "09dc4326472a70007e6ac500f673f69a73d07d45591d45b0255f2bb42f3fd2af",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 66,
+        "Codice": "12012",
+        "Nome": "BUOZZI",
+        "Orario": "07:42",
+        "FermataId": "8292c570d0b05ad0c0b5033e46a6cec79fc8cf947ce08df99b7e6cd2a3502896",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": null
+      },
+      {
+        "Ordine": 67,
+        "Codice": "12032",
+        "Nome": "GAMBETTOLA F.BOARIO",
+        "Orario": "07:43",
+        "FermataId": "9445355feff6bb685f4afe018e513b239d5061a55af30b3a0d737b407f7fc4c4",
+        "NonGarantita": true,
+        "RiferimentiSegnalazione": [
+          "Gambettola"
+        ]
+      }
+    ]
+  }
+}

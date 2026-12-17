@@ -1,3 +1,31 @@
+# RC.13 — UX Mobile First e direzione/capolinea — 16/12/2026
+
+Ricerca primaria mirata per l'introduzione delle direzioni di linea e la revisione UX:
+
+- https://infobus.startromagna.it/ — FAQ ufficiale «Cosa significano le informazioni nella pagina della fermata?»: il campo **Destinazione** indica il capolinea della corsa. È quindi la fonte primaria per la direzione di un arrivo live specifico; non sostituire con una direzione statica della linea.
+- https://www.startromagna.it/linee/rn_metromare/ — pagina ufficiale Metromare: mostra due percorsi opposti con origine e destinazione esplicite. Conferma l'utilità di presentare la direzione per capolinea quando la fonte la rende chiara.
+- https://www.startromagna.it/trova-linea-orari/ — interfaccia ufficiale «Trova linea e tabelle orarie»: la sezione Percorso prevede un selettore Direzione; supporta l'approccio area → linea → variante/direzione.
+- https://www.startromagna.it/wp-content/uploads/2026/11/Libretto_I26-27_RN-mod_16.11.26.pdf — libretto invernale 2026/27: l'indice documenta percorsi con più rami (es. linea 3 con alternative San Salvatore/Ospedaletto, linea 9 Santarcangelo/San Vito) e linee circolari. Non assegnare un capolinea unico alla linea senza selezionare la variante/corsa.
+- https://servizi.startromagna.it/opendata/Opendata.asmx/LINEE_RN_JSON — i campi direzionali presenti in alcuni schemi Open Data sono risultati null nei campioni verificati in questa sessione; non usarli per dedurre direzioni. L'elenco tabellare https://servizi.startromagna.it/opendata/LINEE_RN_TAB fornisce codici e denominazioni, non capolinea.
+- https://developer.mozilla.org/en-US/docs/Web/Accessibility/Mobile_accessibility — riferimento generale per controlli touch e accessibilità mobile; il gate locale resta una verifica empirica dei viewport, focus, font scaling e screen reader, non una certificazione.
+
+Decisioni implementative RC.13: live arrivi = `destination` → «Verso …»; varianti programmate = primo/ultimo stop ordinato, con fallback alla label sorgente e disambiguazione se più varianti condividono terminale; planner = terminale dell'esatto trip nel dettaglio tratta; nessun badge direzionale sulle fermate o nei cataloghi generici. UI Mobile First: recenti collassabili, selettore Metromare su telefono, comandi secondari arrivi in «Altre informazioni», griglia Altro a due colonne, impostazioni raggruppate e backup/import con pulsanti coerenti. CSS design tokens consolidati. La ricerca web conferma la semantica, ma non costituisce un test end-to-end delle varianti effettivamente restituite dal dataset installato; questo resta gate CI/live.
+
+# RC.7 — ricerca mirata, 16/12/2026
+
+- https://www.startromagna.it/corse-non-garantite/ verificata via web: consultazione dal giorno precedente, informazioni variabili durante la giornata; conferma semantica di rischio, non cancellazione. Catalogo `https://www.startromagna.it/wp-content/uploads/start-romagna-orari-data/forli-cesena/search.json` non recuperabile tramite web in questa verifica. Non dimostrata corrispondenza live dei codici tra cataloghi. Fixture HAR reale per Martini; corse planner/arrivi sintetiche nei test.
+- https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition e https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API: contesto sicuro e consenso esplicito; ricerca rivendite richiede azione dell'utente dopo la selezione del centro, niente watchPosition, coordinate nel corpo POST same-origin web e inoltro ufficiale GET; native Android diretto per architettura già in uso.
+- Nuova normalizzazione punti vendita sul campione HAR fornito: 414 marker grezzi in cinque risposte, tutti con primo paragrafo indirizzo; 246 occorrenze con etichetta orari, riconosciute dal parser proposto. Nessun nuovo catalogo, nessun crawler, solo fixture ridotta. Non dedurre disponibilità completa, orari real-time o copertura da un campione. Endpoint/limiti/condizioni server-to-server non verificati.
+
+# Ricerca RC.6 — 16/12/2026
+
+- https://www.startromagna.it/corse-non-garantite/ e https://servizi.startromagna.it/corsesoppresse/Embed — pagina e iframe ufficiali, semantica «potrebbero non essere effettuate», oggi e domani. Fonte dati `CorseData.ashx` osservata nei test e HAR dell’utente. 6 query giorno/bacino: solo FC del 16/12 ha 7 record linea 21; filtro palina Martini (5841) restituisce 4, con codice esatto distinto da 15841/45841. Dettaglio corsa con fermate, ordine, orari, flag `TrattoVerificato` e `NonGarantita`. Anche corse trascorse. Tratti parziali reali non osservati. Fixture estratta dalle sole risposte JSON, non HAR integrale.
+- https://www.startromagna.it/infobus/feed/ — RSS XML fornito dall’utente con 10 item, titolo, pubDate, link, GUID e corpo HTML; RSS è finestra recente, non inventario attivi. REST post type 401 e altra route 404: nessun tentativo di aggiramento. Mostrare titolo/data/link, non HTML remoto. Nessuna associazione automatica dal titolo a tutte le linee o fermate.
+- https://www.startromagna.it/biglietti/punti-vendita/ — 5 richieste pubbliche `get_punti_vendita_map` HAR: Rimini 1000m 36/5000m 211, Cesena 2000m 43/5000m 68, Ravenna 2000m 56. Dedup nome+coordinate = 335 record. Alcuni oltre raggio richiesto; ricalcolo Haversine locale. Accesso diretto incognito verificato dall’utente; limiti e riuso non verificati. Legacy `RIVENDITE_RN_JSON` HTTP500 `Invalid object name 'TMC_Agenzie'` (errore SQL upstream). Nuovo catalogo locale parziale, non estendere automaticamente licenza Open Data a questa fonte. Non acquisire integralmente senza metodo autorizzato.
+- https://operations.osmfoundation.org/policies/tiles/ — policy tile OSMF: attribuzione, richieste visibili a domanda, caching secondo piattaforma, no download massivi/offline tile. I marker rappresentano coordinate note, non itinerari stradali o GPS del mezzo. Provider tile vede richieste mappa; posizione GPS personale non trasmessa alla nostra API.
+
+Decisioni: sorgenti nuove live sperimentali; nessuna cron o cache server; riutilizzo componenti UI, icone locali, nessuna libreria. Test diretto dal backend hosting e condizioni d’uso restano da verificare.
+
 # Ricerca e decisioni — alpha.1
 
 Data 15/12/2026. Registro completo degli endpoint, stato e ricerche residue: [api-inventory.md](api-inventory.md). Contratti empirici e prove dell'utente: master §§3–5. Nessun nuovo campione live prodotto da questa release; DNS verso Infobus non disponibile nel container.
@@ -125,3 +153,37 @@ Nessuna nuova interrogazione automatica delle fonti empiriche; nessuna prova di 
 - OSMF Tile Usage Policy https://operations.osmfoundation.org/policies/tiles/ : HTTPS tile ufficiali, attribuzione, UA nativo, referer Web, cache header/7 giorni fallback, nessun download massivo/offline, best effort. Renderer nativo su richiesta e nessuna proxy server.
 - https://servizi.startromagna.it/opendata/Opendata.asmx?op=RIVENDITE_RN_JSON : contratto GET e POST documentato; endpoint JSON RN/RA/FC non accessibili tramite la ricerca pubblica, stato HTTP di quelle interrogazioni non confermato. HTTP 500 RN osservato dal cliente RC.3. https://www.startromagna.it/biglietti/punti-vendita/ offre motore di ricerca ufficiale; link, non scraping.
 - https://playwright.dev/docs/api/class-locator : `get_by_label` usa etichetta accessibile/aria-label. Campo esplicito, non disabilitare test; root cause da confermare con CI.
+
+## RC.5 — ricerca mirata, 16/12/2026
+- https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition — HTTPS, permesso esplicito, timeout e maximumAge; guardia locale per callback obsoleti.
+- https://developer.android.com/reference/android/location/Location — età posizione con elapsedRealtimeNanos, monotono; https://developer.android.com/reference/android/location/LocationManager — requestSingleUpdate deprecato, getCurrentLocation da API 30. RC.5 conserva temporaneamente acquisizione singola legacy per minSdk 26, timeout e rimozione listener; migrazione nativa da verificare su device.
+- https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html — ruolo status / live region per messaggi dinamici. Non certifica accessibilità.
+- https://www.startromagna.it/servizi/open-data/ e https://servizi.startromagna.it/opendata/NOTE_LEGALI — licenza CC BY 3.0 Italia con condizioni, non estesa a Infobus. Nessun nuovo accesso API, nessuna verifica payload live.
+
+## RC.8 — Collaudo utente e ricerca mirata
+
+16/12/2026: 5 risposte PHP iniziali e 6 successive `state:ok`; il blocco cross-site è intenzionale e la navigazione manuale URL lo risolve. Catalogo FC 3441 fermate, planner 2931, 3476 corse; 2566 attive nella data verificata. Tre corse commerciali 218 corrispondono univocamente a F018 per tutte le 28 fermate/orari. Nel dataset completo F131p 13:36–13:40 domina F018 13:35–13:40 secondo Pareto (non rimozione per rischio). RN 9 parziale: `Dalle` 10:17 non è partenza del run (09:45); A00291 10:16 non interessata, A00751 10:18 interessata, A01039 10:23 interessata; A00019 non equivale ad A00002. Fixture ridotte, non cataloghi runtime. La mappa dei rivenditori usa soltanto dati live; 4 ricerche funzionanti, differenze di copertura fonte annotate in inventario.
+
+Indice e dettaglio InfoBus forniti dall'utente, conferma documentale sul [sito ufficiale](https://www.startromagna.it/infobus/) e sul [dettaglio Cesenatico](https://www.startromagna.it/infobus/cesenatico-istituzione-nuova-fermata-dal-15-settembre/); selettori testati con fixture ridotte in CI. Data di fine esplicita 05/06/2027, inizio e periodo scolastico nel testo: non trasformare in certezza di applicabilità giornaliera. Allegato PDF su dominio ufficiale. [Android ScaleGestureDetector](https://developer.android.com/reference/android/view/ScaleGestureDetector) per zoom nativo; [policy OSM](https://operations.osmfoundation.org/policies/tiles/) tile visibili su richiesta, attribuzione. Utente conferma riuso per il progetto; nessuna attività ulteriore richiesta al riguardo.
+
+## RC.9 — ricerca mirata (16/12/2026)
+
+- https://gtfs.org/documentation/schedule/reference/ — stop_times: ore dopo mezzanotte oltre 24:00:00 appartengono al giorno di servizio; non confondere cambio calendario richieste oggi/domani con orari 24+. Regola GTFS invariata.
+- https://developer.android.com/reference/android/os/SystemClock — elapsedRealtime include il sonno del dispositivo; usato per l’età della verifica, con rimozione annotazioni sul thread UI. Lifecycle fisico ancora da verificare.
+- https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers — ciclo installazione/attivazione e risposte offline; conservati cache shell versionata e API escluse.
+- https://www.php.net/ e https://www.php.net/releases/?view=supported — advisory 21/10/2026: 8.4.27 corregge vulnerabilità critiche; usare ultima patch 8.4. Il PHP CLI qui è 8.4.24 senza DOM/cURL, usato solo per fixture e test isolati, non per hosting pubblico. Baseline utente riporta hosting 8.4.28, non riconfermato in questo ciclo.
+- Nessun nuovo probe live Start Romagna: fonti e riuso già confermati dall’utente; non dedurre dati o autorizzazioni ulteriori.
+
+## RC.10 — 16/12/2026, ricerca mirata
+- GitHub https://docs.github.com/en/actions/reference/security/secure-use e https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions: pin SHA completo e aggiornamenti revisionati. Commit verificati dalle release ufficiali: checkout v4.4.0, setup-java v4.7.1, setup-gradle v4.4.4, setup-php 2.40.0, setup-android v4.0.4, upload-artifact v4.6.2, setup-python v5.6.0; SHA esatti nel workflow. Conservate major attuali per ridurre regressioni. setup-java v4 deprecata: migrazione major da verificare separatamente dopo CI. Nessun accesso al repository utente o segreti.
+- https://developer.android.com/reference/android/location/LocationManager: getCurrentLocation API 30 e cancellazione, fallback min 26; QA fisico aperto. https://developer.android.com/identity/data/autobackup: esplicitare cloud/device-transfer per target ≥31, mantenere backup manuale, verifica reale su device.
+- https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/skipWaiting: forzare attivazione coinvolge client esistenti; mantenuto lifecycle conservativo e avviso, test multi-tab aperto.
+- https://gtfs.org/documentation/schedule/reference/: giorno di servizio, ore 24+, riferimento noon minus 12h e DST; conversione planner e giorno precedente ancora da implementare/validare.
+- Nessuna nuova discovery Start Romagna: fonti già confermate, evidenze e inventario preservati.
+
+
+## RC.14 — verifica semantica dei capolinea
+
+La specifica GTFS definisce `trip_headsign` come testo mostrato a bordo per identificare la destinazione del viaggio e raccomanda di usarlo per distinguere i trip della stessa route. `direction_id` è invece un indicatore binario della direzione e la specifica precisa che non va usato per il routing. Best practices GTFS descrive anche i casi di loop e l'uso di stop headsign quando la destinazione cambia durante il viaggio. Fonti: [GTFS Schedule Reference](https://gtfs.org/documentation/schedule/reference/) e [GTFS Best Practices](https://gtfs.org/documentation/schedule/best-practices/).
+
+Decisione: dare precedenza a una destinazione/headsign fornita dalla fonte e riferita alla singola corsa. La derivazione dagli endpoint ordinati è un fallback prudente per il dataset Start Romagna quando la label non è presente; non è una garanzia per servizi circolari, rami, corse brevi o headsign che cambiano lungo il viaggio. Non mostrare la direzione se gli estremi sono uguali per ID o nome normalizzato. Confronto live su tutte le varianti resta gate aperto.

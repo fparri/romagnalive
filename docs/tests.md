@@ -1,3 +1,26 @@
+# Verifiche RC.6 — 16/12/2026
+
+- PHP lint; core 30, capienza 13, Open Data/archivio 38, servizi 17 (incluse fixture Martini e negativi). DOM/XML non disponibile localmente: relativi test saltati; cURL e live hosting non collaudati.
+- JavaScript sintassi e suite core/planner, arrivi/filtri, capienza, prossimità, mappe: verdi. Python API stateless 31 e catalogo 335 identico tra piattaforme: verdi. Icone 21/55 parità verificata. Java JDK 17: parsing 14 sorgenti (non type-check Android); arrivi, capienza 27, JourneySearch 65, StopSearch 11 + 11 distanza, MapMath 10: verdi.
+- Browser `maps-browser.py` tentato: navigazione bloccata dall’ambiente (`ERR_BLOCKED_BY_ADMINISTRATOR`), prima delle asserzioni. Build Android, lint SDK, test dispositivo e server PHP live non certificati. Nuovi test integrati in CI; non inferire esito browser o APK da lint. Tratti parziali simulati, non osservati live. Catalogo parziale, non test di copertura territoriale. RSS fixture contiene due titoli reali e caso negativo sintetico.
+
+# Verifiche RC.5 — 16/12/2026
+
+Baseline RC.4 + browser fix V2; utente conferma conclusione build. Non disponiamo del log completo o APK della RC.4. RC.5 non ancora verificata su GitHub.
+
+| Verifica locale | Risultato |
+|---|---|
+| PHP CLI 8.4.24 | lint di tutti i file; core 30, capienza 13, Open Data/archivio 38; DOM saltato, cURL assente |
+| JS Node 22 | sintassi, core/planner esistente, arrivi/filtri, capienza 19, map geometry 14, tutti verdi; nuova prossimità 11 fixture condivise + 4 filtri |
+| Java JDK 17 | arrivi/filtri, capienza 27, JourneySearch 65, StopSearch 11 + 11 fixture prossimità, MapMath 10: verdi |
+| Android | parsing 13 sorgenti Java (solo sintassi, non type-check); SDK e Gradle assenti, non compilato APK |
+| Python | compilazione sintattica, 24 test API stateless e parità icone 20/50, SRI 6 asset verificata |
+| Browser | nuovo nearby-browser.py tentato, Page.goto ERR_BLOCKED_BY_ADMINISTRATOR; nessun esito funzionale locale. I 5 test RC.4 restano attivi con patch V2 integrata. |
+
+Nessuna chiamata live a Start Romagna, BusOne o tile OSM. Fixture browser verifica GPS negato/timeout, catalogo parziale, raggi, ritorno contestuale e callback obsoleto; esecuzione CI necessaria. Gate Android fisico, PWA hosting, autorizzazioni e cache/lifecycle reali ancora aperti. Asset CSS+JS 110641 byte (~108.05 KiB), oltre obiettivo 100 KiB già superato dalla RC.4; nessun minificatore aggiunto, debito da ridurre in ciclo mirato. VersionCode 13. Nessuna dichiarazione di beta approvata.
+
+---
+
 # Verifiche — 0.1.0-alpha.1
 
 Data: 15/12/2026. **Alpha sorgente, non release stabile.** I TEST 1–5 dell'utente attestano le fonti storiche, non l'app. Nessuna chiamata live riuscita nel container: `curl -I --max-time 5 https://infobus.startromagna.it/` → DNS failure (6). Nessuna richiesta automatica BusOne. L'endpoint autocomplete non era recuperabile dal browser di ricerca; non equivale a indisponibilità lato hosting utente.
@@ -193,3 +216,38 @@ YAML e 9 blocchi Bash, parsing Python, 292 regole CSS top-level OK. CSS+JS 10050
 
 ### RC.4 — test locali 15/12/2026
 PHP CLI 8.4: lint 8 file, core 30, capienza 13, ufficiali 38, DOM saltato, cURL assente; API stateless 24. JS: core/planner 55 nuove verifiche + regressioni, arrivi/filtri e capienza 19, map geometry 14, icone 20/50. Java puro JDK --release 17: arrivi e filtri, capienza 27, JourneySearch 65, StopSearch 11, MapMath 10. Parsing 13 sorgenti Java (solo sintassi, non build). CSS/JS/YAML/Python e SRI verificati. Asset CSS+JS 107811 byte (105.28 KiB), oltre obiettivo 100 KiB: incremento motivato dal renderer OSM e interfaccia; rifattorizzazione futura senza sacrificare accessibilità. Nessuna richiesta tile o trasporto nei test locali. Tutti e 5 i test browser tentati e bloccati a Page.goto ERR_BLOCKED_BY_ADMINISTRATOR; il nuovo test label e il rendering devono essere eseguiti in CI. Non riprodotto timeout GitHub specifico, non garantita correzione. APK/lint Android e live Open Data/cartografia non eseguiti.
+
+## RC.7 — verifiche locali 16/12/2026
+Baseline full RC.6. PHP lint 9 file; core 30, capienza 13, ufficiali 38, servizi 17, fixture rivendite OK; test DOM saltati (estensione assente). Python stateless 35, assenza catalogo statico, parità 21 icone/57 azioni. Node: core, planner 55, nearby, arrivi/filtri, capienza 19, mappe 14 e Risk 18 (fixture HAR + itinerari/arrivi sintetici). JDK puro: arrivi/filtri, capienza 27, JourneySearch 65, StopSearch 11 + distanze 11, MapMath 10, RiskMatch 16. Parsing sintattico dei 16 sorgenti Java, non type-check Android. SRI 7 asset. Browser planner tentato: ERR_BLOCKED_BY_ADMINISTRATOR prima delle asserzioni; nessun aggiramento. SDK/Gradle, PHP DOM/cURL locali assenti; nessun APK o collaudo live applicativo. Corrispondenza tra fonti provata soltanto su fixture e casi sintetici, non ID condiviso né prova sul servizio reale. Nuovi test browser/CI da eseguire. Verificare su hosting reale l'accesso POST al backend, ricerca GPS e fermata di riferimento, risposte vuote/errore, mappe, avvisi automatici e casi ambigui/parziali, scadenza, compilazione Android e navigazione.
+
+### RC.8 — test locali 16/12/2026
+
+Baseline full RC.7 + collaudo utente. PHP lint completo; core 30, capienza 13, ufficiali 38, servizi 17, rivendite fixture; 4 guardie InfoBus eseguite, 12 asserzioni di parsing HTML in CI (DOM assente localmente). Backend stateless 39/39: inclusi endpoint dettaglio avviso, slug illegale, gate sperimentale, cross-site, cURL assente; zero scritture runtime. JS sintassi + core, planner 55, prossimità, arrivi/filtri, capienza 19, mappe 14 e matching 18; `tests/rc8.js` nuove fixture reali: 3/3 corse F018/218, tutti i 28 nodi/orari, negativi su ambiguità, scostamento orario, tratto non interessato, linea omonima e alias, 62 nodi RN 9 (20 affected), ricerca abbreviata. Confronto opzionale con dataset completo fornito dall'utente (3476 trip): 3/3 identificazioni univoche, 2/3 mostrate nel Pareto del planner perché F018 13:35 è dominata da F131p 13:36 con stesso arrivo. Il dataset completo non è distribuito; fixture ridotte in shared/fixtures. Java puro: arrivi e filtri, capienza 27, planner 65, ricerca e distanze 11+11, mappe 10, matching 23 (incluse tre corse reali). Parsing sintattico dei 17 sorgenti Java, **non** typecheck/compilazione APK. Parità 22 glifi/61 etichette; SRI 7 asset. Asset CSS+JS circa 135 KiB, sopra budget indicativo 100 KiB (motivazione: funzioni e cartografia native, nessuna libreria esterna). Browser `tests/maps-browser.py` tentato: `ERR_BLOCKED_BY_ADMINISTRATOR` alla navigazione, nessuna asserzione visuale eseguita; aggiornati test marker via tastiera e messaggio assente nei preferiti. CI esegue tutte le suite, senza disattivare asserzioni. PHP DOM/cURL e Android SDK/Gradle non disponibili qui. RC8 non collaudata su hosting o dispositivo. InfoBus collegamenti contestuali al bacino e filtri esatti per linea; associazione automatica InfoBus a singola corsa non dimostrata (non confondere con matching corse non garantite). PDF e immagini su richiesta mediante lettore/browser di sistema, non viewer PDF custom. Utente conferma riuso, non gate aperto.
+
+## RC.9 — test locali 16/12/2026
+
+PHP CLI 8.4.24: lint 9 file; core 30, capienza 13, ufficiali 38, servizi 17, InfoBus 4, rivendite fixture; DOM skip e cURL assente. Python stateless 39, parità 22 glifi/61 azioni, assenza catalogo statico. Node 22: core 24, rank 8+3, segmenti 2, planner 55, nearby 11+4, matching 18, RC8 fixture 3/3 e 62 nodi, nuove prove risk-date 8, arrivi 15×3+7+10, capienza 19, mappe 14. Java puro (JDK 21, --release 17): arrivi 15×3+7+10, capienza 27, planner 65, ricerca 11 e distanza 11, mappe 10, matching 27. Parser 17 file Java, non type-check Android. Browser planner tentato: ERR_BLOCKED_BY_ADMINISTRATOR prima delle asserzioni; nessun aggiramento. SDK/Gradle non disponibili, nessun APK, nessuna chiamata live o collaudo hosting. Test DOM e rendering delegati ai job CI non eseguiti. Le nuove prove coprono cambio giorno simulato JS, incoerenza tratto e destinazione vuota Java/JS; non attestano lifecycle o scadenza visiva reale. Il dataset completo non è nello ZIP: Pareto 3/3 sulle sole fixture ridotte, non sostituisce evidenza storica 2/3 sul dataset completo.
+
+
+## RC.10 — test locali 16/12/2026
+
+Baseline RC.9 full. PHP lint 9 file; core 30, capienza 13, ufficiali 38, servizi 17, InfoBus 4, rivendite fixture; DOM/cURL assenti, quindi parsing DOM e confronto TSV PHP/Java non eseguiti localmente. API stateless 40, parità 22 glifi/61 azioni. Node: core 24 (17 sottoinsieme), rank 8+3, segmenti 2, planner 55, nearby 11+4, risk 18, risk-date 8, RC8 fixture 3/3 e 62 nodi, arrivi/filtri, capienza 19, mappe 14, backup preferiti 14. Java puro: planner 65, distanze 11, ricerca 11, mappe 10, risk 27, arrivi/filtri, capienza 27, parser HTML 16. Parsing sintattico 20 sorgenti Java, non type-check Android. SRI 8 asset. Dashboard browser tentato: ERR_BLOCKED_BY_ADMINISTRATOR prima delle asserzioni; nessun aggiramento, nessuna verifica visuale. Nessun SDK/Gradle, APK, firma reale, nuovo run CI o collaudo live. SHA delle sette Actions verificati sui repository ufficiali; non prova dell'esecuzione CI. Backup Android, avviso SW multi-scheda e nuovo lifecycle GPS da provare su dispositivo/browser. Le regressioni sul cambio giorno già presenti non attestano gestione completa del giorno di servizio o DST nel planner.
+
+
+## RC.11 — verifiche locali 16/12/2026
+
+Ambiente: PHP 8.4.24 (DOM/cURL assenti), Node 22.16, Python 3.13, JDK 21 con `--release 17`, Playwright installato.
+
+- PHP: lint 10 file; core 30, capienza 13, Open Data/archivio 38, servizi 17, InfoBus 4, rivendite fixture; i test DOM sono esplicitamente saltati per estensione assente.
+- JavaScript: sintassi di tutti gli asset; suite core 24 complessive, planner 55, nearby 11+4, risk 18, risk-date 8, RC8 fixture 3/3 e 62 nodi, arrivi/filtri, capienza 19, mappe 14, backup preferiti 17, planner arrive-by/service-day 14.
+- Python: API stateless 40, parità 22 glifi/61 azioni, versione centralizzata 6 controlli, SRI 8 asset coerenti.
+- Java puro JDK: parser arrivi 16, struttura HTML capienza/InfoBus 19, presentazione arrivi 15 + regressioni ordine 7 + filtri 10, capienza 27, JourneySearch 65, StopSearch 11 + distanze 11, MapMath 10, RiskMatch 27. Parser struttura HTML fixture non equivale a test completo degli adapter `Occupancy`/`NoticeData`.
+- Parsing sintattico dei 20 sorgenti Java OK; **non è type-check né compilazione Android**. `FavoriteWidget` incluso nel parsing sorgente. Nessun SDK/Gradle, nessun APK.
+- Browser QA tentato con Playwright: i sei script esistenti non caricano `https://romagnalive.test/`, errore `ERR_BLOCKED_BY_ADMINISTRATOR`; nessuna asserzione visuale eseguita e nessun aggiramento.
+- Nessuna esecuzione GitHub Actions, PHP DOM/cURL, hosting, fonti live, dispositivo, firma o backup/upgrade reale. I workflow includono i nuovi test, ma il loro esito CI non è noto.
+- Asset CSS+JS: 151.575 byte (~148 KiB), oltre il target orientativo 100 KiB. Non minificato automaticamente; riduzione rinviata a misure e QA.
+- Nuovi test planner coprono arrivo entro, calendario e date weekend DST e orari GTFS 24+; non dimostrano ancora conversione temporale completa del giorno di servizio precedente o ore locali ambigue/inesistenti nel planner.
+
+## RC.14 — verifiche locali 16/12/2026
+
+Baseline RC.13 con correzioni prudenti alla semantica dei capolinea. PHP lint 10 file OK; core 30, capienza 13, Open Data/archivio 38, servizi 17, InfoBus 4, rivendite fixture. PHP DOM/cURL assenti: parsing DOM e test che richiedono tali estensioni saltati. Node 22: sintassi asset; core 24, rank 8 + 3 ordinamento, segmenti 2, planner 55, nearby 11 + 4 filtri, risk 18, risk-date 8, RC8 fixture 3/3 e 62 nodi, arrivi/filtri, capienza 19, mappe 14, preferiti 17, planner arrive-by/service-day/DST/direzione 22. Python: API stateless 40, parità 27 glifi/63 azioni, version consistency 6. Java puro JDK 21 con `--release 17`: parser arrivi 16, struttura HTML capienza/InfoBus 19, presentazione arrivi 15 + regressioni ordine 7 + filtri 10, capienza 27, JourneySearch 65, StopSearch 11 + distanze 11, MapMath 10, RouteDirection 13, RiskMatch 27. Test `stamp_assets.py --write` eseguito; successivo check in sola lettura: 8 URL versionati/SRI coerenti. Un primo version-consistency eseguito prima dello stamping è fallito come previsto per file non ancora propagati; dopo `--write` il controllo è passato. I due ZIP sono stati generati e `unzip -t` ha confermato l'integrità. Nessuna build Android/Gradle, lint Android, GitHub Actions, browser QA reale, firma, hosting, fonte live o dispositivo fisico eseguiti. La compilazione Java di classi pure non è una build Android. Il capolinea è verificato su fixture/logica pura; la correttezza su tutte le varianti live dei tre bacini resta gate aperto.

@@ -51,7 +51,8 @@ final class JourneySearch {
         }
         return kept;
     }
-    static List<List<Leg>> find(List<Trip> trips, int from, int to, int after) {
+    static List<List<Leg>> find(List<Trip> trips, int from, int to, int after) { return find(trips,from,to,after,6); }
+    static List<List<Leg>> find(List<Trip> trips, int from, int to, int after,int limit) {
         List<List<Leg>> out = new ArrayList<>();
         if (from < 0 || to < 0 || from == to) return out;
         Map<Integer,List<Board>> byStop = new HashMap<>();
@@ -87,6 +88,6 @@ final class JourneySearch {
             }
         }
         List<List<Leg>> kept=frontier(out);
-        return kept.subList(0,Math.min(6,kept.size()));
+        return kept.subList(0,Math.min(Math.max(1,Math.min(3000,limit)),kept.size()));
     }
 }

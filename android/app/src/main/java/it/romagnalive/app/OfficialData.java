@@ -43,11 +43,11 @@ final class OfficialData {
     }
     static JSONObject stopZone(JSONObject data,String id)throws Exception{JSONObject stops=data.getJSONObject("stops");if(stops.isNull(id))return Transit.obj("zone",null,"name",null);JSONArray row=stops.getJSONArray(id);Transit.require(row.length()==2,"Zona fermata non riconosciuta");return Transit.obj("zone",Transit.id(row.getString(0)),"name",row.getString(1));}
     static String noticeUrl(String href){if(href.startsWith("/infobus/"))href=Transit.SRO+href;return href.matches("https://www\\.startromagna\\.it/infobus/[a-zA-Z0-9%_-]+/?")?href:null;}
-    static boolean heading(Transit.Node n){if(n.tag.equals("h2")||n.tag.equals("h3"))return true;for(Transit.Node c:n.children)if(heading(c))return true;return false;}
-    static void collect(Transit.Node n,boolean inside,Set<String> seen,JSONArray out)throws Exception{
+    static boolean heading(HtmlTree.Node n){if(n.tag.equals("h2")||n.tag.equals("h3"))return true;for(HtmlTree.Node c:n.children)if(heading(c))return true;return false;}
+    static void collect(HtmlTree.Node n,boolean inside,Set<String> seen,JSONArray out)throws Exception{
         if(out.length()>=100)return;boolean h=inside||n.tag.equals("h2")||n.tag.equals("h3");
         if(n.tag.equals("a")&&(h||heading(n))){String url=noticeUrl(n.attr("href")),title=n.text();if(url!=null&&!title.isEmpty()&&seen.add(url.replaceFirst("/$","")))out.put(Transit.obj("title",title,"url",url));}
-        for(Transit.Node c:n.children)collect(c,h,seen,out);
+        for(HtmlTree.Node c:n.children)collect(c,h,seen,out);
     }
     static JSONArray archive(String html)throws Exception{JSONArray out=new JSONArray();collect(Transit.tree(html),false,new HashSet<>(),out);Transit.require(out.length()>0,"Archivio ufficiale non riconosciuto");return out;}
     private JSONArray archiveCache;private long archiveAt;

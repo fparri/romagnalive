@@ -1,3 +1,31 @@
+# Aggiornamento RC.10 — 16/12/2026
+
+La route pubblica `api.php?action=places` è stata rimossa dopo controllo statico dei chiamanti: nessun uso operativo Web o Android rilevato. Restano documentati i contratti upstream e l’adapter sperimentale, senza nuova discovery. `retailers` e le altre route operative restano invariate.
+
+# Aggiornamento inventario RC.7 — 16/12/2026
+
+| Fonte | Contratto | Stato |
+|---|---|---|
+| `https://www.startromagna.it/wp-admin/admin-ajax.php` | GET action=get_punti_vendita_map, latlng=(lat, lon), radius=300/500/1000/2000/5000; JSON puntivendita.markers | HAR e accesso diretto utente; RC.7 adapter live, senza catalogo; POST same-origin `api.php?action=retailers` con {lat,lon,radius} lato PWA, Android HTTPS diretto. Hosting/dispositivo da provare |
+| `CorseData.ashx` | Contratti RC.6; dettagli per ride e filtro palina; date Europe/Rome | Match automatico prudente, non equivalenza hash/tripId. Budget max 4 dettagli; non dichiarare cancellazione o garanzia. |
+
+Il campione 335 della RC.6 era incompleto, ora non distribuito. Le fonti amministrative storiche restano documentate. Condizioni di riuso e limiti upstream da verificare.
+
+# Aggiornamento inventario RC.6 — 16/12/2026
+
+| Fonte | Contratto osservato | Stato RC.6 |
+|---|---|---|
+| `https://www.startromagna.it/infobus/feed/` | GET RSS XML, title/link/pubDate/content:encoded | 10 item forniti; adapter PHP/Java sperimentale, mostra titolo/data/link |
+| `https://servizi.startromagna.it/corsesoppresse/CorseData.ashx` | GET day=today/tomorrow, basin=Rimini/Ravenna/Forli-Cesena; Data, Corse, Bacini, CorseNonVerificabili | sei combinazioni utente, fixture; adapter sperimentale |
+| stesso | GET action=stops, day, basin, q=codice; Fermate con Id/Codice | HAR Martini, 3 risultati; join codice esatto e univoco |
+| stesso | GET day, basin, stop=Id | HAR Martini 4 corse; verifica data/bacino/identità selezionata |
+| stesso | GET action=route, day, basin, ride=Id | HAR dettaglio; TrattoVerificato, Fermate con Ordine, Orario, NonGarantita; parziale reale da collaudare |
+| `https://www.startromagna.it/wp-admin/admin-ajax.php` | GET action=get_punti_vendita_map, latlng=(lat, lon), radius=metri; puntivendita.markers | 5 HAR + risposta diretta; import locale offline, 335 parziali; nessun proxy live o crawler |
+| `RIVENDITE_RN_JSON` legacy | GET OpenData.asmx | HTTP500, SQL Invalid object name TMC_Agenzie, adapter storico non esposto in UI |
+| `wp-json` post type Info Bus | REST | 401/404 dai test utente, non utilizzato |
+
+Nessuna garanzia SLA, compatibilità completa con altri cataloghi, licenza di riuso, limiti o accesso server-to-server verificati. Le altre fonti rimangono nel registro seguente; i vecchi dataset amministrativi non sono più voci autonome della UI.
+
 # Registro permanente delle fonti — 15/12/2026
 
 Da conservare in ogni release e in ogni handoff. Non confondere «individuata», «validata dall'utente», «implementata», «testata localmente» e «collaudata live dalla release». I contratti completi e la tabella delle 34 paline/17 alias si trovano in `master_prompt.md`, §§3–5. Le fonti sono distinte e non automaticamente intercambiabili. Nessuna autorizzazione di ridistribuzione delle fonti empiriche è stata verificata.
@@ -112,3 +140,14 @@ Le 16 operazioni XML equivalenti, GetLinee2 e HelloWorld non vengono chiamate; 3
 
 ### RC.4 — 15/12/2026
 Open Data RIVENDITE_RN_JSON: HTTP 500 osservato dall’utente in RC.3, contratto GET/POST pubblico, payload non verificato RN/RA/FC. Link a ricerca ufficiale Punti Vendita (non nuova API). Cartografia esterna separata dai dati di trasporto: https://tile.openstreetmap.org/{z}/{x}/{y}.png, OSMF policy, raster visibile su richiesta; nessuna API key, no proxy/prefetch. Nessuna nuova API Start o BusOne attiva; mantenere tutte le risorse residue e gate RC.3.
+
+## RC.8 — Fonti InfoBus e correlazione (16/12/2026)
+
+| Risorsa | Contratto osservato | Uso RC8 |
+|---|---|---|
+| `https://www.startromagna.it/infobus/` | HTML server-side, `#sr-infobus-indice`, gruppi `data-sr-ib-group`, wrapper `.lista_info_news`, schede `.sr-ib-card`; area, periodo, chip linea, estratto e link | Primaria; parsing PHP DOM e Android; filtro client, stati ignoti espliciti |
+| `/infobus/<slug>/` sul dominio ufficiale | canonical, `#main .content-page .box-white-content.archive_list`, h1, `.news_list`, `.mt-4.pt-2`; `span_linee small` area; JSON-LD, link allegati | GET su richiesta, testo inerme e URL ufficiali; `service-notice-detail&slug=...`, guardia same-origin e experimental |
+| `/infobus/feed/` | RSS ultimi elementi, data pubblicazione non validità | Fallback solo se indice non leggibile; non dichiarare completo |
+| Corse non garantite | 218 ↔ F018: 3 corrispondenze univoche nel dataset giorno, 28 nodi; RN 9 parziale 62 nodi, 20 affected | Matching conservativo, nessun ID condiviso presunto; nessun catalogo persistente |
+
+Codici territoriali nelle pagine dettaglio (RN, RA, FO, CE, CO, FC) conservati distinti. `SRO_CONFIG.areas` è già nell'inventario; non presumere una conversione se la configurazione ha alias/route condivisi. WP REST non disponibile nei test: non usare. Rivendite live RC7 confermate 4 ricerche; fonte può omettere punti entro un raggio più piccolo (1 km 40/20 vs sottoinsiemi dei 5 km 52/27), senza tentativi aggiuntivi. Attribuzione e protezioni immutate; utente conferma riuso per il progetto.

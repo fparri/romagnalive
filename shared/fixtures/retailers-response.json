@@ -1,0 +1,46 @@
+{
+  "puntivendita": {
+    "markers": [
+      {
+        "titolo": "IAT &#8211; Centro Storico Rimini",
+        "lat": "44.0613729",
+        "lng": "12.5661231",
+        "stagionalita": false,
+        "giorni_chiusura": "LUNEDI E MARTEDI",
+        "abbonamenti": "",
+        "traghetto": false,
+        "infowindow": "<div class=\"infow\"><strong>IAT &#8211; Centro Storico Rimini</strong><br><p>Corso d’Augusto 152<br>47921 </p><p><strong>Stagionalità:</strong> Annuale<br><strong>Giorni di chiusura: </strong>LUNEDI E MARTEDI<br><strong>Orari Apertura:</strong> 9:30-15:30</p><a href=https://www.visitrimini.com/contatti/ target=\"_blank\">https://www.visitrimini.com/contatti/</a>"
+      },
+      {
+        "titolo": "TABACCHERIA L&#8217;ANGOLO DELLA FORTUNA",
+        "lat": "44.0585369",
+        "lng": "12.5781533",
+        "stagionalita": false,
+        "giorni_chiusura": "dom",
+        "abbonamenti": "",
+        "traghetto": true,
+        "infowindow": "<div class=\"infow\"><strong>TABACCHERIA L&#8217;ANGOLO DELLA FORTUNA</strong><br><p>VIA TRIPOLI 81<br> </p><p><strong>Stagionalità:</strong> Annuale<br><strong>Giorni di chiusura: </strong>dom<br><strong>Orari Apertura:</strong> 8:00-20:00</p><br><strong>Biglietti Traghetto</strong>"
+      },
+      {
+        "titolo": "EDICOLA LA CHIACCHERA",
+        "lat": "44.05694",
+        "lng": "12.56406",
+        "stagionalita": false,
+        "giorni_chiusura": "",
+        "abbonamenti": "",
+        "traghetto": false,
+        "infowindow": "<div class=\"infow\"><strong>EDICOLA LA CHIACCHERA</strong><br><p>P.ZZA MAZZINI 4<br>47921 RIMINI</p><p><strong>Stagionalità:</strong> Annuale"
+      },
+      {
+        "titolo": "BAR A CASA DA MAMI",
+        "lat": "44.0556058",
+        "lng": "12.5603261",
+        "stagionalita": false,
+        "giorni_chiusura": "",
+        "abbonamenti": "",
+        "traghetto": false,
+        "infowindow": "<div class=\"infow\"><strong>BAR A CASA DA MAMI</strong><br><p>VIA DI MEZZO 1<br>47921 RIMINI</p><p><strong>Stagionalità:</strong> Annuale"
+      }
+    ]
+  }
+}

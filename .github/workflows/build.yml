@@ -12,15 +12,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
         with:
           gradle-version: '8.9'
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           extensions: curl, dom
@@ -32,17 +34,34 @@ jobs:
           php tests/run.php
           php tests/occupancy.php
           php tests/official.php
+          php tests/service.php
+          php tests/notice.php
+          php tests/retailers.php
+          python3 tests/retailers.py
           find web -name '*.js' -print0 | xargs -0 -n1 node --check
           node tests/run.js
+          node tests/risk.js
+          node tests/risk-date.js
+          node tests/rc8.js
           node tests/arrival-display.js
           node tests/occupancy.js
           node tests/maps.js
+          node tests/favorites.js
+          node tests/planner-arrival-by.js
           python3 tests/api-stateless.py
           python3 tests/icons.py
+          python3 tests/version-consistency.py
           python3 scripts/stamp_assets.py
       - name: Shared presentation regression (JDK only)
         run: |
           mkdir -p "$RUNNER_TEMP/rl-test"
+          javac --release 17 -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/HtmlTree.java android/app/src/main/java/it/romagnalive/app/ArrivalHtml.java tests/ArrivalHtmlTest.java
+          java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.ArrivalHtmlTest shared/fixtures/arrivals.html
+          java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.ArrivalHtmlTest shared/fixtures/arrivals.html --canonical > "$RUNNER_TEMP/arrivals-java.tsv"
+          javac --release 17 -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/HtmlTree.java tests/HtmlSourceStructureTest.java
+          java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.HtmlSourceStructureTest
+          php tests/arrival-parity.php > "$RUNNER_TEMP/arrivals-php.tsv"
+          diff -u "$RUNNER_TEMP/arrivals-php.tsv" "$RUNNER_TEMP/arrivals-java.tsv"
           javac --release 17 -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/ArrivalDisplay.java tests/ArrivalDisplayTest.java
           java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.ArrivalDisplayTest shared/fixtures/arrival-display.tsv
           javac --release 17 -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/OccupancyRules.java tests/OccupancyRulesTest.java
@@ -52,8 +71,12 @@ jobs:
           java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.StopSearchTest
           javac --release 17 -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/MapMath.java tests/MapMathTest.java
           java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.MapMathTest
+          javac --release 17 -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/RouteDirection.java tests/RouteDirectionTest.java
+          java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.RouteDirectionTest
+          javac --release 17 -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/RiskMatch.java tests/RiskMatchTest.java
+          java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.RiskMatchTest
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
           cmdline-tools-version: '12266719'
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
@@ -74,7 +97,7 @@ jobs:
       - name: Verify debug APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/romagna-live-0.1.0-beta.1-rc.4-android-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/romagna-live-0.1.0-beta.1-rc.14-android-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/*-debug.apk
       - name: Optional release signing (trusted branch or tag only)
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
@@ -83,6 +106,7 @@ jobs:
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          EXPECTED_CERT: ${{ vars.ANDROID_CERT_SHA256 }}
         run: |
           if [ -z "$KEYSTORE_B64" ]; then echo 'No release signing configured; debug only.'; exit 0; fi
           set -eu
@@ -92,23 +116,31 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keyfile"
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/zipalign" -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" sign --ks "$keyfile" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/romagna-live-0.1.0-beta.1-rc.4-android-release.apk "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" verify --verbose --print-certs dist/*-release.apk
+          "$tools/apksigner" sign --ks "$keyfile" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/romagna-live-0.1.0-beta.1-rc.14-android-release.apk "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" verify --verbose --print-certs dist/*-release.apk > "$RUNNER_TEMP/cert.txt"
+          cat "$RUNNER_TEMP/cert.txt"
+          if [ -n "$EXPECTED_CERT" ]; then
+            expected=$(printf '%s' "$EXPECTED_CERT" | tr -d ':' | tr '[:upper:]' '[:lower:]')
+            actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/cert.txt" | tr '[:upper:]' '[:lower:]')
+            if [ "$expected" != "$actual" ] || ! printf '%s' "$expected" | grep -Eq '^[0-9a-f]{64}$'; then rm -f dist/*-release.apk; echo 'Unexpected release certificate'; exit 1; fi
+          else echo 'Warning: configure ANDROID_CERT_SHA256 before regular release updates.'; fi
       - name: Package web and checksums
         run: |
-          (cd web && zip -qr ../dist/romagna-live-0.1.0-beta.1-rc.4-web-deploy.zip . -x 'config.php')
+          (cd web && zip -qr ../dist/romagna-live-0.1.0-beta.1-rc.14-web-deploy.zip . -x 'config.php')
           (cd dist && sha256sum *.apk *.zip > sha256sums.txt)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: romagna-live-0.1.0-beta.1-rc.4
+          name: romagna-live-0.1.0-beta.1-rc.14
           path: dist/
           if-no-files-found: error
   browser-qa:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - name: Install browser QA tools (development only)
@@ -123,7 +155,8 @@ jobs:
           python tests/desktop-ui.py
           python tests/occupancy-browser.py
           python tests/maps-browser.py
-      - uses: actions/upload-artifact@v4
+          python tests/nearby-browser.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
           name: browser-qa-diagnostics

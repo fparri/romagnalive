@@ -1,4 +1,4 @@
-# Installazione web/PWA — 0.1.0-beta.1-rc.4
+# Installazione web/PWA — 0.1.0-beta.1-rc.11
 
 Release sperimentale personale, non app ufficiale. Richiede PHP 8.4.x, cURL, DOM/libxml, JSON, HTTPS, DNS/HTTPS in uscita. Nessuna directory privata, cache server, lock, sessione PHP, chiave locale o database richiesti.
 
@@ -15,3 +15,14 @@ Capienza (P2): con uso autorizzato, imposta `experimental` a `true` nel config e
 Gli asset JavaScript/CSS alpha.5 hanno URL con versione e hash SRI; non modificare singoli file senza aggiornare gli hash nel sorgente con `python scripts/stamp_assets.py --write` e ripubblicare la shell e SW. Se il caricamento è incompleto, il browser può rifiutare asset incoerenti: completa il deploy prima di ricaricare. Nessuna cancellazione preferiti o impostazioni richiesta.
 
 RC.3: consentire HTTPS in uscita anche verso `servizi.startromagna.it` per le 16 operazioni JSON Open Data (oltre ai due host Start Romagna già previsti). Non modificare la configurazione P2 né le protezioni hosting; attivare solo per collaudo autorizzato. Avvisi: archivio generale, non lista certificata per bacino. Nessun host BusOne richiesto.
+
+
+RC.7: caricare `assets/service.js` e `src/retailers.php`, conservare config.php e cancellare **solo** il vecchio `assets/data/rivendite.json` se presente. Nessun catalogo rivendite viene distribuito o mantenuto. Il nuovo SW rimuove le cache delle release precedenti all'attivazione. Rivendite: POST JSON same-origin `api.php?action=retailers`, centro e raggio nel corpo; PHP inoltra GET alla fonte ufficiale, senza persistenza. I log ordinari dell'hosting/provider non sono controllati dall'app. Per le funzioni sperimentali `experimental => true` soltanto dopo autorizzazione e protezione dell'hosting. Chiudere/riaprire PWA dopo aggiornamento. Verificare fonte live, permessi, rate limit e UI.
+
+RC.8 (versionCode Android 16): conservare config.php e la protezione cross-site; caricare tutto il deploy aggiornato, inclusi `src/service.php`, `assets/service.js`, `api.php`, `app.html` e `sw.js`. DOM e cURL necessari. Nessun nuovo file runtime o DB. Nessun cambio schema della configurazione. Il vecchio catalogo rivendite RC6 non deve essere ripristinato. Aggiornare/ricaricare la PWA per attivare il service worker versionato.
+
+RC.9: versionCode 17, nessuna modifica a config.php; aggiornare integralmente. PHP 8.4 con patch di sicurezza corrente (almeno 8.4.27, preferire l’ultima patch). Il riuso personale delle fonti è stato confermato dall’utente; mantenere HTTPS, protezione hosting, attribuzione e limiti di richiesta.
+
+RC.11: pubblicare anche `assets/favorites.js`; aggiornare tutti gli asset e la shell, SW per ultimo. Avviso visibile nella nuova versione quando il worker attende; chiudere tutte le finestre e riaprire (anche dalla versione RC.9 che non mostrava avviso). Impostazioni → Backup dei preferiti permette export/import locale, merge con conferma, nessun invio al server. Non cancellare i dati browser.
+
+RC.11 aggiunge recenti fermate/viaggi, condivisione link fermata nella PWA, preferiti duplicabili per linea/destinazione e ricerca pianificatore «Arriva entro». La ricerca usa orari programmati e considera una finestra massima di tre ore. Verificare sempre la fonte ufficiale prima di partire.

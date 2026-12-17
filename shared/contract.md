@@ -30,3 +30,28 @@ Proprietà locali facoltative `favoriteLine`/`favoriteDestination` (stringhe); c
 
 ### RC.4
 Nessun nuovo contratto API trasporto. Shape programmata [lat,lon] validata per Web Mercator, massimo 20.000 punti, overlay OSM senza associazioni a veicoli. Errori Open Data HTTP distinti da lista vuota; link ufficiale Rivendite.
+
+
+## RC.6: servizi e rivendite
+
+PHP `service-notices`: array {title,url,publishedAt}; Java adatta direttamente RSS, stesso significato. Data pubblicazione non validità. `service-rides`: {date,updatedAt,unverified,rows:[{id,line,from,to,start,end,partial,segmentFrom,segmentTo}]}; dettaglio {verified,rows:[{order,name,code,time,affected}]}. Android usa JSON sorgente con stessi controlli. Empty solo dopo disponibilità e identità confermate; errore non equivale a nessuna corsa. Hash di servizio non è trip_id realtime. Giorno civile Europe/Rome, solo today/tomorrow; orari intera corsa non orari transito. Segnalare fermata interessata soltanto se tratto verificato. Catalogo rivendite `schemaVersion:1, complete:false, observedAt, source, searches, rows` (nome, indirizzo, lat/lon, seasonal, closed, hours, subscription, ferry); sample limitato e datato, niente deduzione «aperto ora». Coordinate GPS calcolate localmente. Mappe marker non collegano i punti con percorsi inventati.
+
+
+## RC.7 — Rivendite e correlazione rischio
+
+POST `api.php?action=retailers` JSON `{lat,lon,radius}` (raggio 300,500,1000,2000,5000), flag sperimentale; risposta `data={rows:[{name,lat,lon,address,hours,closed,subscription,seasonal,ferry,distance}],outside,receivedAt}`. Distanza in metri; testo semplice, nessun HTML esterno; elenco riferito al centro/raggio richiesto, non esaustivo. Nessuna persistenza, GET su questo action rifiutata. Android adattatore diretto. I vecchi asset rivendite non fanno più parte del contratto. `service-rides` dettaglio espone `partial` opzionale; mismatch con lista impedisce associazione positiva. Correlazione planner con estremi della corsa e sequenza di paline, arrivo con linea, codice, orario programmato e destinazione; nessuna garanzia di identità tra trip ID diversi. Stato parziale o errore non equivale a nessuna segnalazione.
+
+### RC.9 — correlazione temporale
+Il giorno oggi/domani è fissato al momento della lista in Europe/Rome; se cambia durante il lookup, il risultato è non disponibile. Il dettaglio non contiene data upstream; la guardia è un controllo del contesto, non un’identificazione certa. Tratto parziale esplicitamente discordante tra lista e dettaglio: non verificato e nessuna attribuzione puntuale. Destinazione vuota non corrisponde. Nessuna correlazione automatica su orari planner provenienti da cache offline. Annotazioni planner temporanee, 60 s, senza nuove richieste periodiche.
+
+## RC.10 — backup e parser
+
+Backup UTF-8 JSON `{format:"romagna-live-favorites",schemaVersion:1,favorites:[...]}`; max 1 MiB e 500 righe, campi ammessi basin, name, stopId, targetId (null ammesso), routes, lat/lon opzionali validi, alias, favoriteLine, favoriteDestination. Per Metromare `station` è nome canonico (non indice Java), basin rimini; Android converte localmente l'indice. Validare ID e lunghezze, non accettare schema ignoto; coordinate invalide diventano null. Merge per bacino e identità fermata/stazione, conserva preferiti esistenti e ordine, conferma prima del salvataggio, nessuna richiesta upstream. Fixture `favorites-v1.json`. Il file può contenere luoghi abituali, nessun cloud implicito.
+
+Arrivi Java: `ArrivalHtml` + `HtmlTree` pure Java, decoder entità Android nativo in produzione. Identificativi opzionali mancanti null, warning parziale/clock allineati PHP; fixture comune confrontata in CI. Parser capienza e InfoBus usano lo stesso tokenizer ma la parità completa degli adapter resta aperta. Route pubblica `places` rimossa; adattatore e inventario conservati.
+
+## RC.13 — direzione/capolinea e presentazione
+
+Nessuna modifica allo schema API `schemaVersion:1`. `Arrival.destination` è il capolinea della corsa live secondo FAQ Infobus; UI «Verso …» solo se valorizzato. `schedule.dataset.variants[].stops` è ordinato: la prima fermata è l'origine e l'ultima il terminale della variante. Label «Verso {terminal}», con «da {origin}» se più varianti condividono il terminale; fallback alla label sorgente o «Direzione non disponibile» se endpoints assenti, uguali o non distinguibili. Il planner può mostrare il terminale dell'esatto trip programmato nel dettaglio della tratta. Non assegnare una direzione statica a linea/palina e non mostrare capolinea nei badge generici delle fermate. Campi Open Data direzionali nulli non sono usati.
+
+La UI Web/Android condivide terminologia e semantica ma conserva componenti nativi. Mobile First: contenuto/azione essenziali nel primo viewport ove possibile; scroll consentito per liste e risultati estesi, nessun overflow orizzontale o compressione di font/touch target.
