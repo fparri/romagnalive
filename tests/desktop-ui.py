@@ -35,7 +35,7 @@ def fake(route):
 def check_arrival(main):
     card = main.locator('.arrival')
     expect(card).to_have_count(1, timeout=15000)
-    expect(card.get_by_text('Destinazione sintetica', exact=True)).to_be_visible()
+    expect(card.get_by_text('Verso Destinazione sintetica', exact=True)).to_be_visible()
     eta = card.locator('.eta')
     # The ETA contains a text node AND a nested <small> prediction note.
     # Match the complete value, tolerating whitespace between the two nodes.
