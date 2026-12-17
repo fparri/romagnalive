@@ -9,6 +9,11 @@
 - Test locali: JS planner 22 casi, Java RouteDirection 13 casi, parser arrivi 16 casi, version consistency 6 e SRI 8 asset; altre suite locali registrate in `docs/status.md`.
 - Gate esterni aperti: build/lint Android, GitHub CI, browser QA visuale, PHP DOM/cURL, confronto live delle varianti, hosting e dispositivo. RC.14 è candidata sorgente, non stabile.
 
+### Hotfix di lavoro RC.14 — 17/12/2026 (versione invariata)
+
+- Corrette due anomalie di compilazione Android: shadowing del parametro lambda e `JSONException` non gestita nella cronologia fermate. In caso di cronologia illeggibile nessuna sovrascrittura dei dati durante l’apertura.
+- Allineati i test browser alle direzioni RC.14 e ai campi «Criterio»/«Orario» del planner; asserzioni e timeout conservati. PWA runtime invariata. Dashboard fixture superata nel secondo run CI riferito dall’utente; build/lint e browser QA completa ancora da verificare.
+
 ## 0.1.0-beta.1-rc.11 — 16/12/2026 (versionCode 19)
 
 - **Fase 1 — P0:** aggiunti test strutturali Java puri su fixture HTML capienza e InfoBus; test service-day per weekend DST, eccezioni calendario, orari GTFS 24+ e ricerca «Arriva entro». I test parser arrivi Java/PHP già esistenti restano nel job CI.

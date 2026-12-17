@@ -2,6 +2,12 @@
 
 Baseline: sorgenti RC.13 consolidate in `0.1.0-beta.1-rc.14`, versionCode 22, 16 dicembre 2026. Candidata sorgente, non beta approvata né stabile. La build Android, GitHub Actions, browser QA reale, hosting e test su dispositivo non sono stati eseguiti in questo ambiente.
 
+## Hotfix di consolidamento RC.14 — 17/12/2026
+
+- Primo run GitHub riferito dall’utente: compilazione Java fallita per parametro lambda `x` duplicato in `planner(int)`; dashboard QA fallita sul prefisso «Verso». Hotfix 1: parametro esterno `catalogResult`; aggiornate cinque aspettative nei tre test browser, senza modifiche alla PWA.
+- Secondo run GitHub riferito dall’utente: dashboard fixture superata; Android Javac fallisce in `home()` per `JSONException` non gestita nella lettura `recentStops`; planner-browser fallisce sul nome precedente «Partenza dalle». Hotfix 2: gestione locale dell’eccezione con array vuoto in memoria e avviso, senza modificare lo storage; test planner seleziona esplicitamente `depart` in «Criterio» e usa «Orario» con nome esatto. Nessun test rimosso o timeout aumentato.
+- Rieseguiti localmente: sintassi PHP/JS/Python, 6 suite PHP (DOM saltato), 9 suite JS, 4 controlli Python, 9 suite Java pure, parsing dei 21 sorgenti Android (non type-check), coerenza versione/SRI. Build Android/Gradle e browser QA completa non verificabili qui; i due job CI devono essere rieseguiti. Versione 0.1.0-beta.1-rc.14 e versionCode 22 invariati: hotfix di lavoro, non promozione o nuova release installabile.
+
 ## Interventi RC.14
 
 - Design System Mobile First RC.13 mantenuto: palette navy/teal chiara e scura, componenti uniformi, focus visibile, responsive, safe-area, nessuna libreria o font remoto.

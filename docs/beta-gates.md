@@ -78,3 +78,5 @@ Confermare CI/DOM/cURL, APK reale e browser QA. Casi cambio giorno oggi/domani, 
 - Nel planner il capolinea deve appartenere all'esatto trip, non alla sola route; verificare che la destinazione selezionata dall'utente resti distinta dal terminale del mezzo.
 - Il mobile gate deve registrare scroll e motivo: 320×640, 360×800, 390×844, 430×932; primo viewport e CTA, tastiera, safe-area, zoom/font scaling e nessun overflow orizzontale. Liste e risultati estesi possono scorrere.
 - Confermare in CI la build e i test `RouteDirection`; browser/device visuale e confronto con fonti Start Romagna restano necessari.
+
+**Aggiornamento CI RC.14 (17/12/2026):** secondo run riferito dall’utente: dashboard fixture verde; Javac e planner-browser rossi per gli errori documentati in `docs/status.md`. Hotfix 2 preparato, riesecuzione dei job necessaria; nessuna promozione.
