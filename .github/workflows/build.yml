@@ -35,6 +35,8 @@ jobs:
           php tests/occupancy.php
           php tests/official.php
           php tests/service.php
+          php tests/rc15.php
+          php tests/rc16.php
           php tests/notice.php
           php tests/retailers.php
           python3 tests/retailers.py
@@ -48,6 +50,8 @@ jobs:
           node tests/maps.js
           node tests/favorites.js
           node tests/planner-arrival-by.js
+          node tests/rc15.js
+          node tests/rc16.js
           python3 tests/api-stateless.py
           python3 tests/icons.py
           python3 tests/version-consistency.py
@@ -75,6 +79,10 @@ jobs:
           java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.RouteDirectionTest
           javac --release 17 -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/RiskMatch.java tests/RiskMatchTest.java
           java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.RiskMatchTest
+          javac --release 17 -cp "$RUNNER_TEMP/rl-test" -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/{FarePrices,RideHistory,GtfsStops}.java tests/Rc15Test.java
+          java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.Rc15Test
+          javac --release 17 -cp "$RUNNER_TEMP/rl-test" -d "$RUNNER_TEMP/rl-test" android/app/src/main/java/it/romagnalive/app/ResponseType.java tests/Rc16Test.java
+          java -cp "$RUNNER_TEMP/rl-test" it.romagnalive.app.Rc16Test
       - name: Setup Android SDK
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
         with:
@@ -102,7 +110,7 @@ jobs:
       - name: Verify debug APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/romagna-live-0.1.0-beta.1-rc.14-android-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/romagna-live-0.1.0-beta.1-rc.16-android-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/*-debug.apk
       - name: Optional release signing (trusted branch or tag only)
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
@@ -121,21 +129,21 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keyfile"
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/zipalign" -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" sign --ks "$keyfile" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/romagna-live-0.1.0-beta.1-rc.14-android-release.apk "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" sign --ks "$keyfile" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/romagna-live-0.1.0-beta.1-rc.16-android-release.apk "$RUNNER_TEMP/aligned.apk"
           "$tools/apksigner" verify --verbose --print-certs dist/*-release.apk > "$RUNNER_TEMP/cert.txt"
           cat "$RUNNER_TEMP/cert.txt"
           if [ -n "$EXPECTED_CERT" ]; then
             expected=$(printf '%s' "$EXPECTED_CERT" | tr -d ':' | tr '[:upper:]' '[:lower:]')
             actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/cert.txt" | tr '[:upper:]' '[:lower:]')
             if [ "$expected" != "$actual" ] || ! printf '%s' "$expected" | grep -Eq '^[0-9a-f]{64}$'; then rm -f dist/*-release.apk; echo 'Unexpected release certificate'; exit 1; fi
-          else echo 'Warning: configure ANDROID_CERT_SHA256 before regular release updates.'; fi
+          else rm -f dist/*-release.apk; echo 'Configure ANDROID_CERT_SHA256 before release signing.'; exit 1; fi
       - name: Package web and checksums
         run: |
-          (cd web && zip -qr ../dist/romagna-live-0.1.0-beta.1-rc.14-web-deploy.zip . -x 'config.php')
-          (cd dist && sha256sum *.apk *.zip > sha256sums.txt)
+          python3 scripts/package.py dist
+          (cd dist && sha256sum *.apk *.zip *.php > sha256sums.txt)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: romagna-live-0.1.0-beta.1-rc.14
+          name: romagna-live-0.1.0-beta.1-rc.16
           path: dist/
           if-no-files-found: error
   browser-qa:

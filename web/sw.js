@@ -1,15 +1,15 @@
 'use strict';
 // ASSETS BEGIN
-const version="0.1.0-beta.1-rc.14";
+const version="0.1.0-beta.1-rc.16";
 const integrity={
-  "assets/favorites.js?v=0.1.0-beta.1-rc.14": "sha256-HHEPzYVVQ98duVawpawYR3X6RKMwn76UaBJJUV8AjI4=",
-  "assets/style.css?v=0.1.0-beta.1-rc.14": "sha256-G18NmFyEmpijAPaWrn/3ChHCbt4FE+5yA0Wuvr3Czus=",
-  "assets/planner.js?v=0.1.0-beta.1-rc.14": "sha256-tFbliOcG+btV1r1epTpfyL3OXhqMFRJ5qzXZYGS3lTQ=",
-  "assets/arrivals.js?v=0.1.0-beta.1-rc.14": "sha256-v2jqa/HVucc9CucFniS9Pd5+Tu5wGctlXQDE3+eTOTs=",
-  "assets/occupancy.js?v=0.1.0-beta.1-rc.14": "sha256-GZbI91Mp0oYDSBSC6ISakJhiJxeBB7dvv3WJSI9nfrM=",
-  "assets/maps.js?v=0.1.0-beta.1-rc.14": "sha256-mizrCwP7p/EBQPyB8QJTOlQVdNc4h6ik3t98xFj2m1o=",
-  "assets/app.js?v=0.1.0-beta.1-rc.14": "sha256-o9tqu5mgWPc1/JsG6LNwgnkfPhmVFsl+7CYgh/WqvK8=",
-  "assets/service.js?v=0.1.0-beta.1-rc.14": "sha256-hffkxftJ6iOHrubovTfep6dZE9S7iZinCDYg8Shpw04="
+  "assets/favorites.js?v=0.1.0-beta.1-rc.16": "sha256-tKaufN2q5t07iEJWbSZXCrSgCxYtc0xKMKmV9tWL79I=",
+  "assets/style.css?v=0.1.0-beta.1-rc.16": "sha256-G18NmFyEmpijAPaWrn/3ChHCbt4FE+5yA0Wuvr3Czus=",
+  "assets/planner.js?v=0.1.0-beta.1-rc.16": "sha256-aCn4xJoJ5E8Jrlu7FibNBl4iTgc2TyWxRp77MCegWA4=",
+  "assets/arrivals.js?v=0.1.0-beta.1-rc.16": "sha256-v2jqa/HVucc9CucFniS9Pd5+Tu5wGctlXQDE3+eTOTs=",
+  "assets/occupancy.js?v=0.1.0-beta.1-rc.16": "sha256-v73dj5tvuPPWTL1aYlBTFXgQlhieP+kFhiJEIwcqFEI=",
+  "assets/maps.js?v=0.1.0-beta.1-rc.16": "sha256-mizrCwP7p/EBQPyB8QJTOlQVdNc4h6ik3t98xFj2m1o=",
+  "assets/app.js?v=0.1.0-beta.1-rc.16": "sha256-t9gk5lkswA50H4RAVPhG7LHCfa2TbUMXiE1bIdk+Gpk=",
+  "assets/service.js?v=0.1.0-beta.1-rc.16": "sha256-uANNstpcJjy3hBHNxbmziqppnUcssKXaY9PZ9PFQ5fU="
 };
 // ASSETS END
 const prefix='romagnalive-'+self.registration.scope+'-';

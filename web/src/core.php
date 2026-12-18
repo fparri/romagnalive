@@ -21,13 +21,35 @@ function validRetryAfter(?string $value):?string {
     $date=DateTimeImmutable::createFromFormat('!D, d M Y H:i:s T',$value,new DateTimeZone('GMT'));
     return $date&&$date->format('D, d M Y H:i:s').' GMT'===$value?$value:null;
 }
+/** Expected MIME family by source endpoint, not by untrusted response content. */
+function responseFamily(string $url,?array $payload=null):string {
+    $path=parse_url($url,PHP_URL_PATH)??'';
+    if(str_ends_with($path,'/stops.txt'))return 'csv';
+    if(str_ends_with($path,'/feed/'))return 'xml';
+    if(str_contains($path,'.asmx/')||str_ends_with($path,'.json')||str_ends_with($path,'Data.ashx'))return 'json';
+    if(str_ends_with($path,'/admin-ajax.php')){
+        parse_str(parse_url($url,PHP_URL_QUERY)??'', $query);
+        return in_array($payload['action']??$query['action']??'', ['get_infobus_linea','get_zone_prezzi'],true)?'html':'json';
+    }
+    return 'html';
+}
+function validResponseType(string $family,?string $header):bool {
+    $mime=strtolower(trim(explode(';',$header??'',2)[0]));
+    return match($family){
+        'json'=>in_array($mime,['application/json','text/json','text/plain'],true),
+        'html'=>in_array($mime,['text/html','application/xhtml+xml'],true),
+        'xml'=>in_array($mime,['application/rss+xml','application/xml','text/xml'],true),
+        'csv'=>in_array($mime,['text/csv','text/plain','application/octet-stream'],true),
+        default=>false
+    };
+}
 function getHttp(string $url,?array $payload=null,bool $form=false,int $max=8388608):string{
-    guard(str_starts_with($url,RT.'/')||str_starts_with($url,SRO.'/')||preg_match('~^'.preg_quote(OPEN_DATA,'~').'/(?:FERMATE|LINEE|LOCALITA|RIVENDITE|ZONE_TARIFFARIE)_(?:RN|RA|FC)_JSON$~D',$url)===1||$url===OPEN_DATA.'/MATRICE_ZONALE_JSON'||str_starts_with($url,'https://servizi.startromagna.it/corsesoppresse/CorseData.ashx?'),'Origine non ammessa');guard(function_exists('curl_init'),'Estensione cURL necessaria',503);
+    guard(str_starts_with($url,RT.'/')||str_starts_with($url,SRO.'/')||preg_match('~^'.preg_quote(OPEN_DATA,'~').'/(?:FERMATE|LINEE|LOCALITA|RIVENDITE|ZONE_TARIFFARIE)_(?:RN|RA|FC)_JSON$~D',$url)===1||$url===OPEN_DATA.'/MATRICE_ZONALE_JSON'||preg_match('~^https://servizi\.startromagna\.it/corsesoppresse/(?:CorseData\.ashx|CorseHistoryData\.ashx|corsesopp)\?~D',$url)===1,'Origine non ammessa');guard(function_exists('curl_init'),'Estensione cURL necessaria',503);
     $body='';$headers=['Accept: */*'];$ch=curl_init($url);$location='';$retryAfter=null;
     $opts=[CURLOPT_RETURNTRANSFER=>false,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>15,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_ENCODING=>'',CURLOPT_USERAGENT=>'RomagnaLive/'.APP_VERSION,CURLOPT_WRITEFUNCTION=>function($ch,$s)use(&$body,$max){if(strlen($body)+strlen($s)>$max)return 0;$body.=$s;return strlen($s);},CURLOPT_HEADERFUNCTION=>function($ch,$s)use(&$location,&$retryAfter){if(stripos($s,'Location:')===0)$location=trim(substr($s,9));if(stripos($s,'Retry-After:')===0)$retryAfter=trim(substr($s,12));return strlen($s);}];
-    if($payload!==null){$opts[CURLOPT_POST]=true;$opts[CURLOPT_POSTFIELDS]=$form?http_build_query($payload):json_encode($payload,JSON_THROW_ON_ERROR);$headers[]='Content-Type: '.($form?'application/x-www-form-urlencoded':'application/json').'; charset=utf-8';}$opts[CURLOPT_HTTPHEADER]=$headers;curl_setopt_array($ch,$opts);$ok=curl_exec($ch);$status=curl_getinfo($ch,CURLINFO_RESPONSE_CODE);curl_close($ch);
+    if($payload!==null){$opts[CURLOPT_POST]=true;$opts[CURLOPT_POSTFIELDS]=$form?http_build_query($payload):json_encode($payload,JSON_THROW_ON_ERROR);$headers[]='Content-Type: '.($form?'application/x-www-form-urlencoded':'application/json').'; charset=utf-8';}$opts[CURLOPT_HTTPHEADER]=$headers;curl_setopt_array($ch,$opts);$ok=curl_exec($ch);$status=curl_getinfo($ch,CURLINFO_RESPONSE_CODE);$type=curl_getinfo($ch,CURLINFO_CONTENT_TYPE);curl_close($ch);
     if($ok&&in_array($status,[301,302,307,308],true)&&$payload===null&&str_starts_with($url,RT.'/InfoFermata.aspx?')){ $expected=str_replace('/InfoFermata.aspx?','/InfoFermata?',$url);guard($location===$expected||$location===substr($expected,strlen(RT)),'Redirect inatteso');return getHttp($expected,null,false,$max); }
-    if($status===429)throw new Failure(429,'Limite richieste della fonte: riprovare più tardi',validRetryAfter($retryAfter));guard($status!==403,'Accesso alla fonte negato',403);guard($ok!==false&&$status===200,'Fonte non disponibile (HTTP '.$status.')',502);return $body;
+    if($status===429)throw new Failure(429,'Limite richieste della fonte: riprovare più tardi',validRetryAfter($retryAfter));guard($status!==403,'Accesso alla fonte negato',403);guard($ok!==false&&$status===200,'Fonte non disponibile (HTTP '.$status.')',502);guard(validResponseType(responseFamily($url,$payload),is_string($type)?$type:null),'Tipo di risposta della fonte inatteso');return $body;
 }
 function asmx(string $method,array $p):array{return asmxDecode(getHttp(RT.'/'.$method,$p));}
 function query(string $s,array $p):string{return $s.'?'.http_build_query($p,'','&',PHP_QUERY_RFC3986);}
@@ -81,7 +103,7 @@ function cls(string $c):string{return "contains(concat(' ',normalize-space(@clas
 function nodeText(DOMXPath $x,string $q,?DOMNode $n=null):string{return text($x->query($q,$n)->item(0)?->textContent??'');}
 function parseArrivals(string $html,string $id):array{
  $x=dom($html);guard($x->evaluate('string(//*[@id="lbl_palina"]/@value)')===$id,'Fermata risposta non corrispondente');$clock=nodeText($x,'//*['.cls('current-time').']');$now=preg_match('/\b(\d{1,2}:\d{2})\b/',$clock,$m)?minutes($m[1]):null;guard($now!==null&&$now<1440,'Orario pagina assente');$out=[];$bad=0;
- foreach($x->query('//*['.cls('bus-card').']') as $card){$line=nodeText($x,'.//*['.cls('bus-header').']/span[1]',$card);$line=trim(preg_replace('/^(?:directions_bus\s*)?(?:Linea\s+)?/i','',$line));$destination=nodeText($x,'.//*['.cls('bus-destination').']',$card);$scheduled=nodeText($x,'.//*['.cls('bus-times').']/span[1]',$card);$status=$x->query('.//*['.cls('bus-status').']',$card)->item(0);$link=$x->query('.//*['.cls('dettaglio-btn').']',$card)->item(0);if(!$line||!$destination||minutes($scheduled)===null||!$status||($link&&$link->getAttribute('data-palina')!==''&&$link->getAttribute('data-palina')!==$id)){$bad++;continue;}$out[]=array_merge(['line'=>$line,'destination'=>$destination,'tripId'=>$link?->getAttribute('data-trip')?:null,'vehicleId'=>$link?->getAttribute('data-vehicle')?:null],normalize($scheduled,text($status->textContent),$status->getAttribute('class'),$now));}
+ foreach($x->query('//*['.cls('bus-card').']') as $card){$line=nodeText($x,'.//*['.cls('bus-header').']/span[1]',$card);$line=trim(preg_replace('/^(?:directions_bus\s*)?(?:Linea\s+)?/i','',$line));$destination=nodeText($x,'.//*['.cls('bus-destination').']',$card);$scheduled=nodeText($x,'.//*['.cls('bus-times').']/span[1]',$card);$status=$x->query('.//*['.cls('bus-status').']',$card)->item(0);$link=$x->query('.//*['.cls('dettaglio-btn').']',$card)->item(0);if($line===''||minutes($scheduled)===null||!$status||($link&&$link->getAttribute('data-palina')!==''&&$link->getAttribute('data-palina')!==$id)){$bad++;continue;}$out[]=array_merge(['line'=>$line,'destination'=>$destination,'tripId'=>$link?->getAttribute('data-trip')?:null,'vehicleId'=>$link?->getAttribute('data-vehicle')?:null],normalize($scheduled,text($status->textContent),$status->getAttribute('class'),$now));}
  guard(count($out)>0||$bad===0,'Schede non leggibili');guard(count($out)>0||$x->query('//*['.cls('mb-50').']')->length>0,'Lista arrivi assente');return ['data'=>$out,'sourceTime'=>$clock,'state'=>$bad?'partial':($out?'ok':'empty'),'warnings'=>$bad?['Schede non leggibili: '.$bad]:[]];
 }
 function arrivals(string $b,string $id,?string $target=null):array{if($target===null)$target=stop($b,$id)['targetId'];guard($target!==null,'Realtime non disponibile',404);return checkClock(parseArrivals(getHttp(query(RT.'/InfoFermata.aspx',['param'=>$target,'param2'=>BASINS[$b],'palina'=>$id]),null,false,1048576),$id));}

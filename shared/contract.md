@@ -1,3 +1,7 @@
+# RC.15 — aggiornamento vigente
+
+RC.15: fare-prices(fromZone,toZone) -> status, zones, products[type,category,name,validity,priceCents,url], fromZone/toZone/source; ride-history(date,basin[,ride]) -> date/rows oppure dettaglio verified/partial/segmentFrom/segmentTo/rows; sperimentali. Catalogo: coordinateSource opzionale. Planner serviceDay/dayOffset e walk estimate espliciti. Nessuna garanzia tariffaria futura né GPS stimato.
+
 # Contratto alpha.7 (schemaVersion 1 invariato)
 
 Contratti upstream completi nel master §4 e inventario API in docs. Il modello qui descrive i campi effettivamente esposti dall'alpha; non il modello futuro proposto nel master §5. UTF-8, ID stringa e scope bacino. `null` indica non noto. Android usa oggetti JSON nativi; alcuni campi opzionali assenti o stringhe vuote (tripId/vehicleId) nell'adapter Android: parità esatta da completare.
@@ -55,3 +59,7 @@ Arrivi Java: `ArrivalHtml` + `HtmlTree` pure Java, decoder entità Android nativ
 Nessuna modifica allo schema API `schemaVersion:1`. `Arrival.destination` è il capolinea della corsa live secondo FAQ Infobus; UI «Verso …» solo se valorizzato. `schedule.dataset.variants[].stops` è ordinato: la prima fermata è l'origine e l'ultima il terminale della variante. Label «Verso {terminal}», con «da {origin}» se più varianti condividono il terminale; fallback alla label sorgente o «Direzione non disponibile» se endpoints assenti, uguali o non distinguibili. Il planner può mostrare il terminale dell'esatto trip programmato nel dettaglio della tratta. Non assegnare una direzione statica a linea/palina e non mostrare capolinea nei badge generici delle fermate. Campi Open Data direzionali nulli non sono usati.
 
 La UI Web/Android condivide terminologia e semantica ma conserva componenti nativi. Mobile First: contenuto/azione essenziali nel primo viewport ove possibile; scroll consentito per liste e risultati estesi, nessun overflow orizzontale o compressione di font/touch target.
+
+## RC.16 — precisazioni
+
+`Arrival.destination` è stringa vuota quando non disponibile; non esclude un arrivo altrimenti valido. Non inventare direzione; UI segnala indisponibilità nel dettaglio, badge Verso solo con valore. Android/PWA planner usano gli estremi dell’esatto trip e omettono direzione se ID o nome coincidono. In caso di errore di refresh conservare l’ultimo snapshot in memoria come non aggiornato, mai attese live. Scritture preferiti con conferma dell’esito e feedback, nessun cambio formato.

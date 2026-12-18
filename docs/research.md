@@ -1,3 +1,15 @@
+# RC.16 — ricerca mirata, 18/12/2026
+
+- https://gtfs.org/documentation/schedule/reference/ — standard GTFS Schedule: `location_type` vuoto o 0 rappresenta stop/platform; colonna opzionale. Corretto supplemento coordinate solo stesso bacino/ID e coordinate mancanti. Calendari empirici Start Romagna distinti dallo standard; nessun cambiamento alla convenzione di service_ids vuoti senza prove live.
+- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type — media type prima del parsing. Policy esplicita per endpoint e test sintetici PHP/Java; `text/plain` compatibilità JSON con controllo schema e CSV, `application/octet-stream` solo CSV. Header reali non osservati durante il ciclo: gate aperto.
+- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors — la protezione frame-ancestors richiede header HTTP, non meta. Aggiunti header Apache condizionali per app.html; configurazione effettiva da verificare sul server.
+
+Nessuna nuova discovery o interrogazione live Start Romagna: fonti empiriche, campioni, licenze e piste precedenti rimangono sotto, senza promozione o cambio di endpoint.
+
+# RC.15 — evidenze storiche
+
+Acquisizioni 17/12/2026: capienza GET e postback, WSDL con una operazione ciascuno, planner ufficiale locale, storico, 3 stops.txt, NeTEx RAP (prezzi discordanti), get_zone_prezzi 8 casi e curl indipendente 200. MIMOSA/Lepida documentano GTFS-RT storico, endpoint originali non pubblicati nel repository; consultare https://github.com/ITLBologna/MIMOSA-Mobilita-AR e RAP. Nessun GPS runtime, nessun BusOne. Fonte osservata non equivale a licenza di riutilizzo.
+
 # RC.13 — UX Mobile First e direzione/capolinea — 16/12/2026
 
 Ricerca primaria mirata per l'introduzione delle direzioni di linea e la revisione UX:

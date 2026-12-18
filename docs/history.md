@@ -149,3 +149,224 @@ P1: correlazione automatica corse non garantite con planner (oggi/domani), arriv
 **P2**: mappe su richiesta, marker interattivi, centro di ricerca distinto, pan/pinch e controlli essenziali, accesso alternativo elenco; OSM attribuito, nessun download areale. Conservare limiti numero marker e indicare quando vengono mostrati soltanto i primi risultati. Verifica build Android, browser e live resta necessaria; non dichiarare stabile. VersionCode 17. Test e fixture in docs/tests.md e shared/fixtures. Sostituiscono le istruzioni obsolete RC.6 (catalogo rivendite locale, RSS unico, ricerca rigida).
 
 **Consolidamento RC.9 (16/12/2026):** fissare il giorno di servizio Europe/Rome per lista e dettaglio, rifiutare cambi di giorno durante il controllo; il dettaglio ufficiale non include una data propria, quindi non presentare il controllo locale come prova della data upstream. Divergenza esplicita sul tratto intero/parziale = non verificato, nessuna evidenziazione puntuale; destinazioni vuote non sono equivalenza. Planner: niente matching automatico con copia offline degli orari; scadenza annotazioni 60 s senza polling, anche Android. Nessuna nuova fonte, dipendenza o modifica alla configurazione. Prima priorità successiva: CI sui due job, APK fisico e hosting, prova reale dei nuovi casi; non promuovere a stabile. Ricerca e limiti in docs/research.md e docs/tests.md.
+
+
+## Archivio documentale RC.15 e precedenti — consolidato in RC.16
+
+
+### Snapshot storico di docs/status.md
+
+# RC.15 — 17 dicembre 2026
+
+Candidata sorgente `0.1.0-beta.1-rc.15`, versionCode 23. Android nativo e PWA modificati in parallelo; build/lint Android, DOM/cURL PHP, browser QA e hosting/dispositivo aperti. Nessun APK prodotto. RC.14 preservata.
+
+- Corse: overlap preliminare anche se Parziale=false; verifica puntuale conservativa, descrizioni originali, niente etichetta intera corsa dedotta. Archivio storico sperimentale separato.
+- Planner: giorno civile e precedente, ricerca per finestre di 180 minuti fino alla fine del giorno scelto, massimo un cambio nello stesso giorno di servizio. Nessuna combinazione tra giorni di servizio; DST prudenzialmente bloccato nelle date prossime al cambio. Pedonale opt-in: massimo 8 vicine entro 300 m, stima 1,4× distanza aerea / 60 m/min, minimo 1 minuto, margine cambio 3 minuti. Non è navigazione pedonale né prova accessibilità.
+- Tariffe: prezzi dinamici get_zone_prezzi, prodotti variabili, validità testuale, link ufficiali, status not_found/partial; confronto zone prima dell'abbinamento automatico al planner. Sezione autonoma basata sulle località Open Data. Nessun prezzo NeTEx utilizzato.
+- Coordinate: stops.txt InfoBus RN/RA/FC, supplemento sperimentale opt-in soltanto su coordinate mancanti e stesso bacino/ID, nessuna nuova palina; cache catalogo esistente può richiedere refresh. Link avvisi originali conservati.
+- GPS originale e mappa poligoni tariffari non implementati: feed GPS non individuato; geometrie NeTEx e licenza/validità da verificare. Nessun BusOne. Nessun HAR, cookie, dataset grezzo o segreto aggiunto.
+
+## Verifiche effettive locali
+
+PHP 8.4: 6 suite preesistenti + RC15 (5 check puri); DOM/cURL mancanti, rami DOM saltati. Node: 9 suite preesistenti + RC15 (9 check). Python: 4 controlli, incluso API stateless 40 check. Java JDK17: 9 suite pure preesistenti + RC15 (7 check), parsing sintattico dei 24 sorgenti (non compilazione Android). Replay fuori pacchetto: Java prezzi 8/8 risposte, 48 prodotti; storico FC 40 e RN 0; GTFS RA 1985 e RN 2347. PHP dettagli storici 2/2 (120 passaggi, 111 marcati), non replay completo del corpus 29/901 citato nella ricerca. Campioni originali esclusi dai pacchetti; fixture sintetiche RC15 e test CI aggiunti. Verifica PHP DOM/parità e Android completa demandate a CI. Nessun nuovo accesso upstream effettuato localmente; curl indipendente riuscito dall'utente per tariffe. Browser QA RC15 non eseguita qui (policy ambiente). Gate non chiusi: consultare beta-gates.
+
+## Storico baseline RC.14
+
+# Stato corrente — RC.14
+
+Baseline: sorgenti RC.13 consolidate in `0.1.0-beta.1-rc.14`, versionCode 22, 16 dicembre 2026. Candidata sorgente, non beta approvata né stabile. La CI è stata eseguita dall’utente; gli esiti riportati sotto non equivalgono a collaudi su hosting o dispositivo. SDK/Gradle non disponibili in questo ambiente.
+
+## Hotfix di consolidamento RC.14 — 17/12/2026
+
+- Primo run GitHub riferito dall’utente: compilazione Java fallita per parametro lambda `x` duplicato in `planner(int)`; dashboard QA fallita sul prefisso «Verso». Hotfix 1: parametro esterno `catalogResult`; aggiornate cinque aspettative nei tre test browser, senza modifiche alla PWA.
+- Secondo run GitHub riferito dall’utente: dashboard fixture superata; Android Javac fallisce in `home()` per `JSONException` non gestita nella lettura `recentStops`; planner-browser fallisce sul nome precedente «Partenza dalle». Hotfix 2: gestione locale dell’eccezione con array vuoto in memoria e avviso, senza modificare lo storage; test planner seleziona esplicitamente `depart` in «Criterio» e usa «Orario» con nome esatto. Nessun test rimosso o timeout aumentato.
+- Rieseguiti localmente: sintassi PHP/JS/Python, 6 suite PHP (DOM saltato), 9 suite JS, 4 controlli Python, 9 suite Java pure, parsing dei 21 sorgenti Android (non type-check), coerenza versione/SRI. Build Android/Gradle e browser QA completa non verificabili qui; i due job CI devono essere rieseguiti. Versione 0.1.0-beta.1-rc.14 e versionCode 22 invariati: hotfix di lavoro, non promozione o nuova release installabile.
+
+- Terzo run GitHub riferito dall’utente: `assembleDebug` e `assembleRelease` completati; `lintDebug` fallisce con 2 errori e 64 warning (dettaglio disponibile solo per il primo, `MissingPermission` in `acquireNearby()`). Browser QA: dashboard, planner, desktop (9 viewport), occupancy e maps superati; nearby fallisce sul nome accessibile del pulsante. Hotfix 3: verifica diretta del permesso fine/coarse prima dell’acquisizione, gestione esplicita di `SecurityException` senza soppressione lint; test nearby usa nome accessibile esatto «Cerca fermate vicine alla mia posizione» e verifica anche testo visibile «Vicino a me». Aggiunto step CI solo diagnostico per stampare il report lint completo in caso di errore. Nessuna modifica runtime Web, permessi manifest, dipendenze o versione. Lint, verifica firma, packaging CI e suite nearby completa ancora da verificare.
+
+## Interventi RC.14
+
+- Design System Mobile First RC.13 mantenuto: palette navy/teal chiara e scura, componenti uniformi, focus visibile, responsive, safe-area, nessuna libreria o font remoto.
+- Direzione live resa come `Verso [destination]` soltanto quando il campo della singola corsa è valorizzato.
+- Direzione programmata derivata dalla sequenza ordinata della variante, con fallback alla label sorgente e disambiguazione dei terminali condivisi. Endpoint con lo stesso stop ID sono trattati come circolari/ambigui anche se le descrizioni differiscono.
+- Planner: direzione del trip ricavata dagli ID reali delle fermate iniziale/finale del viaggio; non dalla posizione numerica nell'array.
+- Orari: non viene mostrato un titolo «Direzione non disponibile» ridondante quando il capolinea non è noto.
+- Android: stessa regola conservativa per gli endpoint e rimozione dell'intestazione direzionale vuota nelle tabelle orarie.
+- Documentazione e gate aggiornati per distinguere implementazione, test fixture, CI, QA visuale e confronto live.
+
+## Verifiche locali eseguite
+
+- PHP lint: 10 file senza errori.
+- PHP: core 30, capienza 13, Open Data/archivio 38, servizi 17, InfoBus 4, rivendite fixture; DOM e cURL non disponibili, quindi i relativi test completi sono saltati.
+- JavaScript: sintassi asset, suite core 24, rank 8 + 3 ordinamento, segmenti 2, planner 55, nearby 11 + 4 filtri, risk 18, risk-date 8, fixture RC8 3/3 e 62 nodi, arrivi/filtri, capienza 19, mappe 14, backup preferiti 17, planner arrive-by/service-day/DST/capolinea 22.
+- Python: API stateless 40; parità icone 27 glifi/63 azioni; version consistency 6; SRI 8 asset.
+- Java puro JDK 21 con `--release 17`: parser arrivi 16, RouteDirection 13. Gli altri test Java puri del workflow devono essere confermati nella CI.
+- `stamp_assets.py --write` eseguito e poi check in sola lettura superato; 8 URL versionati/SRI coerenti.
+- ZIP da verificare dopo packaging.
+
+## Limiti e gate aperti
+
+- Il primo run di `tests/version-consistency.py` prima di `stamp_assets.py --write` è fallito per versione non propagata; dopo lo stamping, version consistency e check asset sono passati.
+- PHP DOM/cURL assenti; parser DOM e confronto PHP/Java non verificabili localmente.
+- Android SDK/Gradle non disponibili: nessun type-check completo, APK o lint. Il parsing Java non equivale a compilazione Android.
+- Browser QA locale bloccata in precedenti tentativi da `ERR_BLOCKED_BY_ADMINISTRATOR`; nessuno screenshot browser reale prodotto.
+- Nessuna GitHub Actions, firma, keystore, hosting, fonte live o dispositivo fisico verificati.
+- Il capolinea è verificato su fixture e logica pura; non è certificato per tutte le varianti live dei tre bacini. In particolare circolari, rami, corse brevi, short-turn e varianti duplicate richiedono confronto con gli orari ufficiali.
+- Il giorno di servizio precedente e la conversione DST nel planner restano gate aperti; i test calendario non dimostrano la correttezza end-to-end.
+
+Non disinstallare l'APK esistente per cambiare firma. Non distribuire questa candidata come stabile. Nessun keystore, config privata, segreto o dato live incluso negli archivi.
+
+
+### Snapshot storico di docs/roadmap.md
+
+# RC.15 — aggiornamento vigente
+
+RC.15: correzioni, planner civile, cammino opt-in, prezzi, storico, coordinate supplementari e link avvisi nei sorgenti. Restano gate CI/device, test completi matching e capienza, mappa zone tariffarie reale, GPS/accesso autorizzato. Non promuovere stabile prima dei gate.
+
+# Roadmap vigente — RC.14
+
+Le fasi 1–5 sono state affrontate nel codice, ma non tutte superano i gate esterni. «Implementato» descrive sorgente e test fixture; non implica build Android, QA visuale, verifica hosting o confronto con tutte le fonti live. La UI deve rimanere professionale, semplice e piacevole. Mobile First / One-Screen Experience significa ridurre lo scroll causato da cattiva organizzazione, non imporre scroll zero o comprimere i controlli.
+
+| Fase | Stato | Interventi presenti | Gate / limiti residui |
+|---|---|---|---|
+| 1 — Fondamenta | Codice avanzato, gate esterni aperti | Parser HTML puro, fixture, controlli service-day/DST, backup, versionamento canonico, helper capolinea. | CI, PHP DOM/cURL, APK, firma, hosting, device e test live. |
+| 2 — Qualità codice | Parziale | CSS consolidato, token condivisi, helper Java puro RouteDirection, workflow e controlli. | Build/lint Android e browser QA mancanti; refactoring massivo subordinato a build verde. |
+| 3 — UX | Design System e restyling responsive implementati nel codice | Recenti collassabili, arrivi e direzione contestuale, planner, Metromare mobile picker, Altro a griglia, impostazioni raggruppate, backup coerente. | Screenshot reali, 320–430 px, tablet/desktop, font scaling, zoom, TalkBack, tastiera/focus, contrasto e scroll effettivo non ancora verificati. |
+| 4 — Personalizzazione | Funzioni RC.11 mantenute | Preferiti multipli con filtri, alias/ordine/duplicazione, backup JSON Android/Web, recenti fermate/viaggi, widget Android, condivisione PWA. | Export/import cross-platform su device, widget launcher, upgrade firma e link su hosting reale. Nessuna cloud sync. |
+| 5 — Integrazione | Parziale | Planner Parti dopo/Arriva entro, massimo un cambio alla stessa palina; avvisi filtrabili; mappe su richiesta; offline opt-in; direzione live da `destination`; direzione programmata da endpoint ordinati; terminale esatto del trip nel dettaglio planner. | Varianti live reali dei tre bacini; circolari/ramificate/short-turn; confronto con orari ufficiali; parità Android/PWA. Capienza non associata a singole corse; trasferimenti tra paline distinte esclusi. |
+| 6 — Differito | Non avviato | Nessuna funzione aggiuntiva. | Tracking GPS/GTFS-RT, push, hub/pedonale, account/cloud e mappe areali offline restano esclusi finché fonti, licenze, matching e valore non siano dimostrati. |
+
+## Decisioni RC.14 — direzione e capolinea
+
+- Live: usare `destination` della singola corsa. Se vuoto, non mostrare placeholder.
+- Orari programmati: usare headsign/label ufficiale se disponibile; come fallback prudente derivare la direzione dagli endpoint della variante ordinata. La stessa stop ID agli estremi indica percorso circolare/ambiguità anche se i nomi differiscono.
+- Terminali condivisi: aggiungere l'origine per disambiguare soltanto se la variante è altrimenti identificabile.
+- Planner: il terminale deve provenire dall'esatto trip; non sostituisce la destinazione richiesta dal viaggiatore.
+- Mai mostrare un capolinea statico per una route o una fermata che serve più varianti. Nessuna inferenza da `direction_id` per inventare il nome della destinazione.
+- UI: badge «Verso …» compatto, solo nei punti in cui chiarisce quale corsa prendere; niente duplicazioni nei risultati generici di fermata.
+- Mobile: primo viewport contiene contenuto/azione essenziali ove applicabile. Recenti e secondari si comprimono; liste e risultati estesi restano scorrevoli. Nessun overflow orizzontale; leggibilità e target touch prevalgono su scroll zero artificiale.
+
+
+### Snapshot storico di docs/beta-gates.md
+
+# RC.15 — aggiornamento vigente
+
+RC.15: regressioni pure superate e sorgenti candidati. Build/lint/firma Android, PHP DOM/cURL, parità completa, browser e hosting/dispositivo ancora aperti. I risultati RC.14 riportati sotto sono storici e non valgono per RC.15.
+
+# Gate di promozione — 0.1.0-beta.1-rc.14
+
+Questa è una candidata sorgente, non una beta approvata. Il nome non attesta installabilità, conformità o autorizzazione all’uso. Baseline di lavoro RC.12, con codice e documentazione consolidati in RC.14. Build, browser QA e collaudo reale restano aperti. Runner Ubuntu 24.04 invariato.
+
+| Gate | Stato attuale | Verifica di accettazione |
+|---|---|---|
+| Sorgente e pacchetti | Verifiche locali parziali positive | ZIP integri, hash asset e archivi, test puri, no segreti/dipendenze runtime |
+| PHP DOM/cURL | Aperto | CI con PHP 8.4 + DOM/cURL: fixture parser complete; hosting HTTPS autentica e senza scritture |
+| Android build | RC.14 FIX 2: assembleDebug/Release OK in CI; lint non superato | GitHub Actions build verde, lint, firma APK, installazione (min 26 e almeno telefono reale), upgrade con stessa firma |
+| Browser QA | RC.14 FIX 2: 5/6 suite verdi in CI; nearby non superata | Job browser-qa verde e nessun overflow a 320 px; policy locale impedisce rendering |
+| PWA hosting | Aperto | FTP completo, sottocartella, installazione/aggiornamento SW, rollback, offline senza live simulato |
+| Live tre bacini + Metro | Aperto | Confrontare arrivi, stati, orari, capienza full/unavailable, paline e planner con fonti autorizzate; registrare timestamp e differenze |
+| Privacy e protezioni | Riuso personale confermato; protezioni da collaudare | Attribuzione, limiti richieste, HTTPS/auth, GPS esplicito, nessuna diffusione pubblica non autorizzata |
+| Accessibilità e lifecycle | Aperto | TalkBack, font ingranditi, tema chiaro/scuro, tastiera, focus, resume/rotazione, GPS negato/revocato, errori 403/429 |
+| Identificativi/cambio fonte | Non dimostrato | Non associare 7113/37113 né capienza a corsa; confronto contemporaneo su più casi e bacini; se non provato mantenere funzione isolata |
+| Interscambi | Non dimostrato | Per ogni trasferimento tra paline distinte servono collegamento verificato e tempo appropriato; non derivare solo da raggio |
+| Open Data | Aperto | Verificare tutte le 16 risposte JSON effettive e gli ID per bacino; schemi non confermati non promossi |
+| Avvisi | Aperto | Fixture e caso positivo live, date e deduplica; link ufficiali sempre disponibili, nessuna equivalenza tra non garantita e soppressa |
+
+## Sequenza di collaudo
+1. Commit privato dell’intero full, avvia Actions su quel commit, verifica entrambi i job `build` e `browser-qa`. Se fallisce, conservare il log e correggere senza disabilitare i test.
+2. Installare APK verificato e aggiornare Web con ZIP deploy, conservando configurazione e dati locali. Confrontare ricerca esatta, preferiti, arrivi, Metromare, orari, planner e capienza.
+3. Verificare i tre bacini, gli stati e gli errori documentati; confrontare il planner con itinerari ufficiali nei limiti del suo algoritmo. Nessun polling di massa.
+4. Test offline e ripristino, accessibilità, sicurezza e autorizzazioni. Registrare esiti e blocchi in docs/tests.md. Solo a gate chiusi, nuova release beta approvata con versionCode incrementato.
+
+### Aggiornamento RC.4
+Browser QA RC.3: installazione riuscita, test dashboard fallisce su label Bacino. Correzione candidata e diagnostica; attendere nuovo run. Rivendite RN 500 upstream: fallback ufficiale non prova successo API. Gate cartografia: rendering e allineamento su shape reale, viewport, attribuzione, referrer, caching, disconnessione/errore, lifecycle Android e condizioni OSM. BusOne differito.
+
+### RC.5
+Gate prossimità: GPS reale preciso/approssimato, permesso negato/revocato, provider assente, timeout e ritorno da background, tre bacini e cache, nessuna posizione nei log o in rete. Test puri positivi; nuovo browser fixture e APK da eseguire in CI.
+
+### RC.7 — gate aggiuntivi (16/12/2026)
+Rivendite online: rimuovere i vecchi asset RC.6, verificare PHP e Android sul servizio ufficiale, geolocalizzazione con consenso e ricerca per fermata, assenza di scritture runtime. Matching: verificare con corse reali la corrispondenza di codice fermata, linea, bacino, giorno, orari programmati, destinazione e sequenza; non assumere equivalenza tra hash segnalazione e tripId. Casi parziali e ambigui devono restare prudenti. Gate build, UI e collaudo hosting ancora aperti (stato storico; riuso personale confermato in RC.8).
+
+### RC.8 — gate correnti, prevalgono sullo storico
+
+Test RC7 dall'hosting su tre bacini, Martini, InfoBus e rivendite online superati; acquisiti casi reali di matching F018 e tratta parziale RN9. Ripetere i test sulla candidata RC8, in particolare parser HTML InfoBus in CI e sul sito, selezione paline abbreviate/omonime, avvisi visibili solo quando pertinenti, filtro territoriale/numero linea, allegati ufficiali, UI e gesture reali. Confermare i job CI e APK installabile; non attribuire automaticamente gli avvisi InfoBus alle singole corse in assenza di evidenze sufficienti. L'utente ha esplicitamente confermato il riuso delle fonti per il progetto, non riproporre come gate. Attribuzione e protezioni dei servizi restano invariate.
+
+### RC.9 — priorità
+Confermare CI/DOM/cURL, APK reale e browser QA. Casi cambio giorno oggi/domani, dettaglio aperto da lista precedente, tratto incoerente, destinazione assente, cache orari offline e scadenza annotazioni planner Android/Web anche dopo sospensione: logica parzialmente coperta da test puri; prove UI/device restano aperte. PHP hosting aggiornato almeno 8.4.27, preferibilmente ultima patch.
+
+## RC.10 — nuovi gate
+- Firma: impronta attesa configurata, upgrade APK stessa firma e preferiti preservati; backup/import su entrambe le piattaforme, duplicati e file errati. Nessuna disinstallazione automatica.
+- Parser: confronto PHP/Java sulla fixture arrivi (CI con DOM), test estesi adapter capienza/InfoBus e decoder Android su dispositivo.
+- Tempo: fixture cambio giorno di servizio e DST nel planner/orari, non solo presentazione.
+- SW: due finestre, aggiornamento disponibile, chiusura/riapertura, versioni shell/asset coerenti, auth negata, rollback e offline.
+- GPS: callback null, negazione/revoca, API 26/30+, timeout, cancellazione e race.
+- UX: verifica professionale, semplice e piacevole, accessibilità, tempi e passaggi. P2 non dimostrato resta disabilitato.
+
+
+### RC.11 — integrazione fino alla fase 05
+
+- Planner `Arriva entro`: test sintetici JavaScript e helper Java; confrontare output con dataset reali e testare arrivi programmati oltre mezzanotte, ora legale e ora solare. La finestra è limitata a 180 minuti; non promettere copertura maggiore.
+- Preferiti duplicati: testare più filtri sulla stessa palina, merge backup, rinomina, ordinamento, aggiornamento e anteprima senza collisioni; verificare Android widget su launcher e dimensioni differenti.
+- Recenti: test persistenza locale, ripristino ultima sezione, record invalidi/cancellati dal catalogo e cancellazione dati. Nessun invio al server.
+- Condivisione: PWA su origin root e sottocartella, link con stopId sconosciuto/duplicato, parametri malformati; Android invia riferimento testuale.
+- Versione: verificare `stamp_assets.py`, PHP APP_VERSION, BuildConfig, user-agent, SRI, SW, artifact name e versionCode crescente.
+- HTML capienza/InfoBus: fixture strutturali positive; ancora richiesto test adapter end-to-end con PHP DOM/cURL e Android runtime, inclusi HTML mutato e risposta parziale.
+- Widget e planner Android richiedono build/lint SDK: i test di parsing sorgente non equivalgono a type-check.
+- UX: browser-qa su CI e test device 320px, font 200%, TalkBack, contrasto, tastiera, rotazione, stato SW e update multi-finestra.
+- Non associare capienza a corsa, non introdurre interscambi automatici o tracking senza matching/fonte verificati.
+
+
+### RC.13 — UX Mobile First e direzioni
+
+- Verificare su browser e dispositivo i viewport 320×640, 360×800, 390×844, 430×932, tablet e desktop; documentare scroll necessario per ogni schermata, niente overflow orizzontale, CTA primaria raggiungibile, safe-area e barra inferiore non sovrapposta.
+- Confrontare screenshot reali prima/dopo di Preferiti, Esplora, dettaglio fermata, Pianifica, Metromare, Altro e Impostazioni. Controllare font scaling, zoom 200%, tastiera, focus, TalkBack e contrasto. Il CSS implementato non sostituisce la verifica visuale.
+- Direzione live: `destination` deve corrispondere al capolinea indicato da Infobus; testare campi presenti, vuoti e record parziali. Non dedurre se vuoto.
+- Direzione programmata: verificare `variant.stops[0]` e `variant.stops[last]` su linee bidirezionali, circolari, ramificate e varianti brevi; label duplicate, endpoints mancanti e varianti con stesso terminale. Confrontare con percorso ufficiale Start Romagna.
+- Planner: capolinea mostrato nel dettaglio della tratta deve provenire dall'esatto trip selezionato; non confondere con fermata di discesa o destinazione utente. Parità Android/PWA.
+- Verificare che nuove label «Verso …» non alterino filtri preferiti, matching corse non garantite, accessibilità o layout stretto.
+
+
+### RC.14 — design system e direzione contestuale
+
+- Verificare che il capolinea live venga mostrato soltanto quando `destination` è valorizzato e riferito alla singola corsa; controllare record vuoti, parziali e destinazioni non riconosciute.
+- Per varianti programmate confrontare headsign/label ufficiale e sequenza ordinata; testare linee bidirezionali, circolari, ramificate, corte, endpoints con ID uguali ma nomi differenti, nomi uguali con ID differenti e terminali condivisi. Non inferire da `direction_id` quale sia il nome del capolinea.
+- Nel planner il capolinea deve appartenere all'esatto trip, non alla sola route; verificare che la destinazione selezionata dall'utente resti distinta dal terminale del mezzo.
+- Il mobile gate deve registrare scroll e motivo: 320×640, 360×800, 390×844, 430×932; primo viewport e CTA, tastiera, safe-area, zoom/font scaling e nessun overflow orizzontale. Liste e risultati estesi possono scorrere.
+- Confermare in CI la build e i test `RouteDirection`; browser/device visuale e confronto con fonti Start Romagna restano necessari.
+
+**Aggiornamento CI RC.14 (17/12/2026):** secondo run riferito dall’utente: dashboard fixture verde; Javac e planner-browser rossi per gli errori documentati in `docs/status.md`. Hotfix 2 preparato, riesecuzione dei job necessaria; nessuna promozione.
+
+**Aggiornamento CI RC.14 FIX 3 (17/12/2026):** terzo run riferito dall’utente: compilazione Debug/Release OK, lint 2 errori/64 warning, 5 suite browser OK e nearby fallita. Applicate correzioni mirate; diagnostica lint completa a console se fallisce. Nessun gate di promozione chiuso senza nuovo esito CI e collaudi richiesti.
+
+
+### Snapshot storico di web/install.md (RC.15)
+
+# Installazione web/PWA — 0.1.0-beta.1-rc.11
+
+Release sperimentale personale, non app ufficiale. Richiede PHP 8.4.x, cURL, DOM/libxml, JSON, HTTPS, DNS/HTTPS in uscita. Nessuna directory privata, cache server, lock, sessione PHP, chiave locale o database richiesti.
+
+1. Estrai lo ZIP deploy in una sottocartella via FTP/SFTP (includi `.htaccess`). Proteggi l'intera cartella con autenticazione dell'hosting e HTTPS valido. Non pubblicare un proxy aperto.
+2. Copia `config.example.php` in `config.php`, imposta `enabled` a `true` dopo verifica delle condizioni e autorizzazione all'uso personale. `experimental` resta false fino al collaudo autorizzato delle funzioni P2. Se aggiorni da alpha.1, conserva `config.php`: le vecchie opzioni `private_dir` e `persist_catalogs` sono ignorate, puoi rimuoverle. Nessun percorso assoluto da impostare.
+3. Verifica che config.php e src/ non siano raggiungibili via HTTP. `.htaccess` è per Apache; su Nginx/IIS configura esplicitamente deny equivalenti. Se hosting non permette autenticazione/protezione, non attivare API. Il backend non implementa più un limite globale tra utenti/schede: usa solo in ambito personale protetto; se necessario configura rate limiting lato hosting. Nessun segreto nel frontend.
+4. Apri URL della cartella. In Esplora scegli bacino e cerca palina. Metromare è consultabile direttamente. In Impostazioni puoi abilitare cache offline browser solo se autorizzata. La cache non revoca contenuti già scaricati; su profilo condiviso non conservarli.
+5. Installa dal menu del browser (Android Chromium: aggiungi/installa app se disponibile). PWA richiede HTTPS, browser compatibile; offline funziona solo dopo prima apertura/cache riuscita. Non genera dati live senza connessione.
+
+Per aggiornare: salva config.php, carica tutti i file della release (prima assets e src, poi app.html/index.php, infine sw.js; non sovrascrivere config.php), chiudi tutte le finestre PWA e riapri per attivare il nuovo service worker; se necessario ricarica nuovamente. La precedente directory privata non è più usata: dopo verifica che nessun'altra app la utilizzi, puoi cancellare i soli file Romagna Live (request.lock, signing.key, rl-*.json). Non usare su server PHP built-in esposto a Internet. Segnala 403/429 senza retry ripetuto. Niente servizi in background, database server o Composer.
+
+Capienza (P2): con uso autorizzato, imposta `experimental` a `true` nel config esistente, poi Altro → Capienza e mezzi (primo caricamento automatico, aggiornamento manuale). Nessun altro parametro o directory.
+
+Gli asset JavaScript/CSS alpha.5 hanno URL con versione e hash SRI; non modificare singoli file senza aggiornare gli hash nel sorgente con `python scripts/stamp_assets.py --write` e ripubblicare la shell e SW. Se il caricamento è incompleto, il browser può rifiutare asset incoerenti: completa il deploy prima di ricaricare. Nessuna cancellazione preferiti o impostazioni richiesta.
+
+RC.3: consentire HTTPS in uscita anche verso `servizi.startromagna.it` per le 16 operazioni JSON Open Data (oltre ai due host Start Romagna già previsti). Non modificare la configurazione P2 né le protezioni hosting; attivare solo per collaudo autorizzato. Avvisi: archivio generale, non lista certificata per bacino. Nessun host BusOne richiesto.
+
+
+RC.7: caricare `assets/service.js` e `src/retailers.php`, conservare config.php e cancellare **solo** il vecchio `assets/data/rivendite.json` se presente. Nessun catalogo rivendite viene distribuito o mantenuto. Il nuovo SW rimuove le cache delle release precedenti all'attivazione. Rivendite: POST JSON same-origin `api.php?action=retailers`, centro e raggio nel corpo; PHP inoltra GET alla fonte ufficiale, senza persistenza. I log ordinari dell'hosting/provider non sono controllati dall'app. Per le funzioni sperimentali `experimental => true` soltanto dopo autorizzazione e protezione dell'hosting. Chiudere/riaprire PWA dopo aggiornamento. Verificare fonte live, permessi, rate limit e UI.
+
+RC.8 (versionCode Android 16): conservare config.php e la protezione cross-site; caricare tutto il deploy aggiornato, inclusi `src/service.php`, `assets/service.js`, `api.php`, `app.html` e `sw.js`. DOM e cURL necessari. Nessun nuovo file runtime o DB. Nessun cambio schema della configurazione. Il vecchio catalogo rivendite RC6 non deve essere ripristinato. Aggiornare/ricaricare la PWA per attivare il service worker versionato.
+
+RC.9: versionCode 17, nessuna modifica a config.php; aggiornare integralmente. PHP 8.4 con patch di sicurezza corrente (almeno 8.4.27, preferire l’ultima patch). Il riuso personale delle fonti è stato confermato dall’utente; mantenere HTTPS, protezione hosting, attribuzione e limiti di richiesta.
+
+RC.11: pubblicare anche `assets/favorites.js`; aggiornare tutti gli asset e la shell, SW per ultimo. Avviso visibile nella nuova versione quando il worker attende; chiudere tutte le finestre e riaprire (anche dalla versione RC.9 che non mostrava avviso). Impostazioni → Backup dei preferiti permette export/import locale, merge con conferma, nessun invio al server. Non cancellare i dati browser.
+
+RC.11 aggiunge recenti fermate/viaggi, condivisione link fermata nella PWA, preferiti duplicabili per linea/destinazione e ricerca pianificatore «Arriva entro». La ricerca usa orari programmati e considera una finestra massima di tre ore. Verificare sempre la fonte ufficiale prima di partire.
+

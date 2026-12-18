@@ -18,7 +18,7 @@ if(typeof module!=='undefined') module.exports=OccupancyDisplay;
 
 // One in-memory snapshot, reused on return. No polling or persistent storage.
 let occupancyNext=0, occupancyBusy=false, occupancyBlocked=false, occupancySnapshot=null, occupancyLoaded=0;
-function occupancyView(initial={}){
+function renderOccupancyView(initial={}){
   searchContext=null;const g=reset('occupancy');
   main.append(btn('‹ '+(initial.back?'Indietro':'Altro'),initial.back||more,'context-back'));
   title('Capienza e mezzi','Capienza e fermata al momento della rilevazione · non posizione GPS');

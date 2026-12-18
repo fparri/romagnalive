@@ -33,5 +33,41 @@ final class ArrivalHtml {
     return map("scheduledTime",scheduled,"rawStatus",raw,"status",status,"delayMinutes",delay,
         "predictedTime",predicted==null?null:time(predicted),"waitMinutes",predicted!=null&&predicted>=now?predicted-now:null);
  }
- static Map<String,Object> parse(String html,String sid,UnaryOperator<String> decoder)throws IOException{Node root=HtmlTree.tree(html,true,decoder),pal=root.byId("lbl_palina"),clock=root.first("current-time");require(pal!=null&&sid.equals(pal.attr("value"))&&clock!=null,"Pagina fermata non riconosciuta");Matcher m=Pattern.compile("\\b(\\d{1,2}:\\d{2})\\b").matcher(clock.text());require(m.find(),"Orario pagina assente");Integer now=minutes(m.group(1));require(now!=null&&now<1440,"Orario non valido");List<Node> cards=new ArrayList<>();root.collect("bus-card",cards);List<Map<String,Object>> data=new ArrayList<>();int bad=0;for(Node c:cards){Node header=c.first("bus-header"),dest=c.first("bus-destination"),times=c.first("bus-times"),status=c.first("bus-status"),link=c.first("dettaglio-btn");if(header==null||header.span()==null||dest==null||times==null||times.span()==null||status==null||minutes(times.span().text())==null||link!=null&&!link.attr("data-palina").isEmpty()&&!sid.equals(link.attr("data-palina"))){bad++;continue;}String line=header.span().text().replaceFirst("(?i)^(?:directions_bus\\s*)?(?:Linea\\s+)?", "").trim();if(line.isEmpty()||dest.text().isEmpty()){bad++;continue;}Map<String,Object> a=normal(times.span().text(),status.text(),status.attr("class"),now);a.put("line",line);a.put("destination",dest.text());a.put("tripId",nullable(link==null?"":link.attr("data-trip")));a.put("vehicleId",nullable(link==null?"":link.attr("data-vehicle")));data.add(a);}require(data.size()>0||bad==0&&root.first("mb-50")!=null,"Lista arrivi non riconosciuta");return map("data",data,"sourceTime",clock.text(),"state",bad>0?"partial":data.size()==0?"empty":"ok","warnings",bad>0?Collections.singletonList("Schede non leggibili: "+bad):Collections.emptyList());}
+ static Map<String,Object> parse(String html, String sid, UnaryOperator<String> decoder) throws IOException {
+    Node root = HtmlTree.tree(html, true, decoder);
+    Node pal = root.byId("lbl_palina"), clock = root.first("current-time");
+    require(pal != null && sid.equals(pal.attr("value")) && clock != null, "Pagina fermata non riconosciuta");
+    Matcher m = Pattern.compile("\\b(\\d{1,2}:\\d{2})\\b").matcher(clock.text());
+    require(m.find(), "Orario pagina assente");
+    Integer now = minutes(m.group(1));
+    require(now != null && now < 1440, "Orario non valido");
+    List<Node> cards = new ArrayList<>();
+    root.collect("bus-card", cards);
+    List<Map<String,Object>> data = new ArrayList<>();
+    int bad = 0;
+    for (Node card : cards) {
+        Node header = card.first("bus-header"), destination = card.first("bus-destination");
+        Node times = card.first("bus-times"), status = card.first("bus-status"), link = card.first("dettaglio-btn");
+        if (header == null || header.span() == null || times == null || times.span() == null || status == null
+                || minutes(times.span().text()) == null
+                || (link != null && !link.attr("data-palina").isEmpty() && !sid.equals(link.attr("data-palina")))) {
+            bad++;
+            continue;
+        }
+        String line = header.span().text().replaceFirst("(?i)^(?:directions_bus\\s*)?(?:Linea\\s+)?", "").trim();
+        if (line.isEmpty()) {
+            bad++;
+            continue;
+        }
+        Map<String,Object> arrival = normal(times.span().text(), status.text(), status.attr("class"), now);
+        arrival.put("line", line);
+        arrival.put("destination", destination == null ? "" : destination.text());
+        arrival.put("tripId", nullable(link == null ? "" : link.attr("data-trip")));
+        arrival.put("vehicleId", nullable(link == null ? "" : link.attr("data-vehicle")));
+        data.add(arrival);
+    }
+    require(!data.isEmpty() || (bad == 0 && root.first("mb-50") != null), "Lista arrivi non riconosciuta");
+    return map("data", data, "sourceTime", clock.text(), "state", bad > 0 ? "partial" : data.isEmpty() ? "empty" : "ok",
+            "warnings", bad > 0 ? Collections.singletonList("Schede non leggibili: " + bad) : Collections.emptyList());
+ }
 }

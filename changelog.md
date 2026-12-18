@@ -1,3 +1,14 @@
+# RC.16 — Consolidation, Reliability & Streamlining · 18/12/2026
+
+- Correzioni parallele arrivi senza destinazione, direzioni circolari, GTFS location_type opzionale, validazione MIME e conservazione snapshot.
+- Preferiti con esito esplicito di salvataggio, modifiche non distruttive, controllo duplicati; ID mezzo e schema fermate nel dettaglio.
+- Caricamento differito capienza PWA con SRI, header per shell diretta Apache, allowlist packaging, gate firma release, nuove suite condivise.
+- VersionCode 24, versionName 0.1.0-beta.1-rc.16; no nuovi endpoint/dipendenze runtime; candidata sorgente, CI e collaudi reali aperti. Refactoring ampio e budget asset rimangono aperti.
+
+# RC.15 — aggiornamento vigente
+
+RC.15: planner civile e pedonale opt-in, tariffe dinamiche, storico corse, flag/descrizioni tratto, link avvisi, coordinate GTFS supplementari, test e CI aggiornati. Candidata sorgente, nessun APK, gate aperti; poligoni e GPS differiti.
+
 # Changelog — Romagna Live
 
 ## 0.1.0-beta.1-rc.14 — 16/12/2026 (versionCode 22)

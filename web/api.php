@@ -7,7 +7,7 @@ try{
  $cfg=is_file(__DIR__.'/config.php')?require __DIR__.'/config.php':[];guard(is_array($cfg)&&!empty($cfg['enabled']),'Configurare config.php e autorizzazione hosting',503);$cfg+=['experimental'=>false];
  $a=$_GET['action']??'';$b=$_GET['basin']??'rimini';guard(is_string($a)&&is_string($b)&&isset(BASINS[$b]),'Parametri non validi',400);$id=function($k){try{return ident($_GET[$k]??'');}catch(Failure){throw new Failure(400,'Parametro non valido');}};$out=['state'=>'ok'];
  switch($a){
- case 'catalog':$out['data']=catalog($b);break;
+ case 'catalog':$out['data']=catalog($b);if($cfg['experimental']===true&&($cfg['gtfs_coordinates']??false)===true){require __DIR__.'/src/gtfs.php';$missing=array_filter($out['data']['stops'],fn($s)=>$s['lat']===null&&$s['lon']===null);if($missing){try{$csv=getHttp(RT.'/temp/gtfs/'.strtoupper(BASINS[$b]).'/stops.txt',null,false,2097152);$out['data']['stops']=addGtfsCoordinates($out['data']['stops'],gtfsCoordinates($csv));}catch(Throwable){$out['data']['coordinateWarning']='Fonte GTFS complementare non disponibile';}}}break;
  case 'arrivals':$sid=$id('stopId');$target=isset($_GET['targetId'])?$id('targetId'):null;$out=arrivals($b,$sid,$target);break;
  case 'metro':$station=$_GET['station']??'';guard(is_string($station),'Stazione non valida',400);$out['data']=metro($station);break;
  case 'trip':$out['data']=trip($id('stopId'),$id('tripId'));break;
@@ -20,6 +20,8 @@ try{
  case 'service-rides':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/service.php';$day=$_GET['day']??'today';guard(is_string($day),'Giorno non valido',400);$out['data']=serviceRides($b,$day,isset($_GET['stopId'])?$id('stopId'):null,isset($_GET['ride'])?$id('ride'):null);break;
  case 'archive':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/official.php';$out['data']=officialArchive();break;
  case 'occupancy':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/occupancy.php';$out=occupancy();break;
+ case 'ride-history':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/service.php';$out['data']=rideHistory($b,$_GET['date']??null,$_GET['ride']??null);break;
+ case 'fare-prices':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/fares.php';$out['data']=farePrices($_GET['fromZone']??null,$_GET['toZone']??null);break;
  case 'alerts':case 'fare':case 'journey':case 'stop-zone':guard($cfg['experimental']===true,'Funzione sperimentale disattivata',503);require __DIR__.'/src/experimental.php';$out['data']=experimental($a,$b,$id);break;
  default:throw new Failure(400,'Operazione non ammessa');}
  $out+=['fetchedAt'=>gmdate('c'),'schemaVersion'=>1];if(($out['data']??null)===[])$out['state']='empty';echo json_encode($out,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);

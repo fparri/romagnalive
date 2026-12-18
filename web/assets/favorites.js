@@ -17,5 +17,10 @@
   function parse(raw){if(typeof raw!=='string'||new TextEncoder().encode(raw).length>MAX)throw Error('File troppo grande');const d=JSON.parse(raw);if(!d||d.format!=='romagna-live-favorites'||d.schemaVersion!==1||!Array.isArray(d.favorites)||d.favorites.length>LIMIT)throw Error('Formato non supportato');return d.favorites.map(clean);}
   function encode(favorites){if(favorites.length>LIMIT)throw Error('Troppi preferiti');const raw=JSON.stringify({format:'romagna-live-favorites',schemaVersion:1,favorites:favorites.map(clean)},null,2);if(new TextEncoder().encode(raw).length>MAX)throw Error('File troppo grande');return raw;}
   function merge(current,incoming){const out=current.slice(),seen=new Set(current.map(key));for(const s of incoming){if(!seen.has(key(s))){out.push(s);seen.add(key(s));}}if(out.length>LIMIT)throw Error('Troppi preferiti');return out;}
-  const api={parse,encode,merge,key,MAX};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FavoriteBackup=api;
+  function persist(storage, storageKey, next){
+    if(next.length>LIMIT)throw Error('Troppi preferiti');
+    storage.setItem(storageKey,JSON.stringify(next));
+    return next;
+  }
+  const api={parse,encode,merge,key,persist,MAX};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FavoriteBackup=api;
 })(globalThis);

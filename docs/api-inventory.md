@@ -1,3 +1,7 @@
+# RC.15 — aggiornamento vigente
+
+Nuove fonti osservate: POST https://www.startromagna.it/wp-admin/admin-ajax.php action=get_zone_prezzi&partenza=900&arrivo=910 (HTML h3/table; HTTP200 nessun risultato); GET stesso endpoint action=gat_zone_da_zona&codice=900&bacino=6 (HTML destinazioni, censito non integrato). GET https://servizi.startromagna.it/corsesoppresse/corsesopp?param1=Forli-Cesena&param2=2026-12-16; GET CorseHistoryData.ashx?action=route&basin=Forli-Cesena&date=2026-12-16&ride=<hash verificato>. GTFS https://infobus.startromagna.it/temp/gtfs/{RN,RA,FC}/stops.txt; altri file assenti secondo test utente. NeTEx RAP https://www.cciss.it/nap/mmtis/public/en/catalog/Organisation/1537; non usato runtime. Feed GPS non individuato.
+
 # Aggiornamento RC.10 — 16/12/2026
 
 La route pubblica `api.php?action=places` è stata rimossa dopo controllo statico dei chiamanti: nessun uso operativo Web o Android rilevato. Restano documentati i contratti upstream e l’adapter sperimentale, senza nuova discovery. `retailers` e le altre route operative restano invariate.

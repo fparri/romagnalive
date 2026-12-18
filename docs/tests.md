@@ -1,3 +1,27 @@
+# Verifiche RC.16 — 18/12/2026
+
+Esecuzione locale sulla candidata finale, non CI o collaudo live. PHP CLI 8.4.24 (ambiente test, non produzione; DOM/cURL assenti), Node 22.16.0, OpenJDK 21.0.12.1 con javac --release 17, Python 3. Sorgente RC.15 preservato. Nessuna chiamata a Start Romagna, OSM, account o hosting reale.
+
+| Verifica | Comando / risultato effettivo |
+|---|---|
+| PHP syntax | `find web tests -name '*.php' ... php -l`: 24 file senza errori |
+| PHP regressioni | run, occupancy, official, service, rc15, rc16, notice, retailers: passate le parti eseguibili; RC16 30 asserzioni (26 classificazione MIME condivisa, 2 GTFS, 2 calendario). Due test RC16 destinazione DOM e altri rami DOM saltati. |
+| JavaScript | `node --check` asset/SW; 11 suite workflow, tutte verdi. RC16 10 assert + 8 loader su DOM simulato (SRI, deduplica, errore/retry, generation, riuso). |
+| Java puro | 11 suite in workflow: tutte verdi con target 17; RC16 33 assert (26 MIME, 2 GTFS, 2 destinazioni vuote/assenti, 2 direzioni circolari, 1 snapshot stale). |
+| Java syntax | `java tests/ParseJava.java android/app/src/main/java/it/romagnalive/app/*.java`: 25 file OK, **non** type-check Android. |
+| Python | retailers.py, api-stateless.py (40 check), icons.py (27 glifi, 63 label), version-consistency.py (6 check): OK. |
+| Versione/SRI | `python scripts/stamp_assets.py --write` e poi check: 8 URL versionati + SHA-256 coerenti; versionCode 24. |
+| Browser | `python tests/dashboard-browser.py`: FAIL ambientale `Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR` su https://romagnalive.test/ prima delle asserzioni; nessuna verifica visuale. |
+| Android build/lint/firma | SDK e Gradle non disponibili; non eseguiti. Nessun APK prodotto. |
+| Live/hosting/device | non eseguiti; PHP cURL e DOM assenti. Diagnostico privato standalone opzionale `romagna-live-0.1.0-beta.1-rc.16-test-rc16.php`: max 3 chiamate ASMX catalogo, solo conteggi, stop 403/429; non sostituisce collaudo live. |
+| Performance | CSS+JS complessivi 172804 byte (168,75 KiB), asset capienza 7138 byte (6,97 KiB) differito dalla valutazione iniziale; shell CSS+JS eager 165666 byte (161,78 KiB), escluso precache SW che resta completo. Budget totale 100 KiB NON raggiunto. Non misurati cold start, latenza, memoria, APK o paint. |
+
+Le regressioni sono eseguite nuovamente dopo le modifiche RC.16, non inferite dalla RC.15. I test negativi MIME usano fixture sintetiche, non una conferma degli header upstream. Le funzioni opzionali restano separate, no nuova dipendenza runtime. Gli esiti precedenti sotto sono esclusivamente storici. Ripetere tutti i gate nel workflow CI su GitHub e su ambiente reale; refactoring esteso subordinato a build/QA verde. Script di test completi nel workflow, packaging in scripts/package.py.
+
+# RC.15 — evidenze storiche
+
+RC.15: eseguire php tests/rc15.php, node tests/rc15.js, Java Rc15Test con HtmlTree/RiskMatch/FarePrices/RideHistory/GtfsStops. CI estesa. Dati reali usati offline esternamente al pacchetto; report in status. Probe RC15: solo in area privata protetta, ?run=1, cancellare dopo uso; massimo tre richieste (tariffa, storico, capienza).
+
 # Verifiche RC.6 — 16/12/2026
 
 - PHP lint; core 30, capienza 13, Open Data/archivio 38, servizi 17 (incluse fixture Martini e negativi). DOM/XML non disponibile localmente: relativi test saltati; cURL e live hosting non collaudati.

@@ -1,0 +1,13 @@
+https://infobus.startromagna.it/InfoFermata.aspx?palina=A	-	html	text/html; charset=utf-8	1
+https://infobus.startromagna.it/InfoFermata?palina=A	-	html	application/json	0
+https://infobus.startromagna.it/FermateService.asmx/GetFermateByBacino	-	json	application/json; charset=utf-8	1
+https://www.startromagna.it/wp-content/uploads/data/search.json?v=1	-	json	text/html	0
+https://servizi.startromagna.it/opendata/Opendata.asmx/FERMATE_RN_JSON	-	json	text/plain	1
+https://servizi.startromagna.it/corsesoppresse/CorseData.ashx?day=today	-	json	application/json	1
+https://www.startromagna.it/wp-admin/admin-ajax.php	action=get_zone_prezzi&partenza=1	html	text/html	1
+https://www.startromagna.it/wp-admin/admin-ajax.php	action=sro_fare_zones	json	application/json	1
+https://www.startromagna.it/wp-admin/admin-ajax.php?action=get_punti_vendita_map	-	json	text/html	0
+https://www.startromagna.it/infobus/feed/	-	xml	application/rss+xml	1
+https://infobus.startromagna.it/temp/gtfs/RN/stops.txt	-	csv	text/plain	1
+https://infobus.startromagna.it/temp/gtfs/RN/stops.txt	-	csv	text/html	0
+https://www.startromagna.it/infobus/	-	html	-	0

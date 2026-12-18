@@ -1,3 +1,7 @@
+# RC.15 — aggiornamento vigente
+
+Prezzi: heading esatto, tabella e tre celle, categoria CSS + nome distinto, centesimi interi e validità testuale; link solo ufficiali o null. Nessun risultato HTTP200 distinto da errore. Codici zona stringhe, non sommare codici; tariffe 900→951 una zona, 900↔910 due, 900→890 tre. Storico: root data-route-date/basin, conteggio, hash, dettaglio su richiesta; non prova soppressione o passaggio. GTFS: chiave bacino + stop_id, solo coordinate mancanti. NeTEx ID non equivalenti e tariffe obsolete, non usare per prezzi.
+
 # Contratti tecnici ed evidenze delle fonti
 
 Estratto integrale delle sezioni tecniche 3–6 del master RC.9, conservato per continuità. I contratti osservati sono evidenze, non SLA. Le decisioni vigenti in `../master_prompt.md`, `../shared/contract.md` e `api-inventory.md` prevalgono su indicazioni storiche di implementazione (RSS unico, catalogo rivendite, cache server, proposte architetturali). Non replicare percorsi/file ipotetici.
@@ -287,3 +291,7 @@ Service worker registrato con scope stretto e file locale `sw.js` nella radice d
 
 Aggiornamenti SW: cache prefix esclusivo dell'app/scope, rimuovere soltanto cache obsolete proprie dopo attivazione sicura; non cancellare altre PWA o preferiti. Nuova release pronta → avviso «Aggiornamento disponibile» e reload esplicito quando non ci sono operazioni in corso, evitare `skipWaiting`/`clients.claim` automatici se possono mescolare versione JS/API. Compatibilità temporanea schema e rollback testati; in caso di deploy parziale/errore, vecchia shell funzionale o fallback chiaro. Non usare cache-busting aggressivo su ogni apertura. Gestire service worker assente, storage denied/quota/eviction, offline prima installazione (nessuna shell disponibile), cambio rete, tab multipli, ripresa da background, standalone e browser. Non aggiungere Background Sync, Periodic Sync, Web Push o notifiche nel MVP. Nessuna fetch a Start Romagna direttamente dal browser, anche in SW; tutti gli upstream passano da PHP, non da workaround CORS o proxy pubblico. Coordinate GPS restano nel browser, calcolo locale con Geolocation API, `getCurrentPosition` su richiesta, accuratezza/timeout, nessun `watchPosition` permanente. Aprire link esterni con azione utente e `noopener` quando opportuno. Nessun beacon o analytics.
 
+
+## Consolidamento RC.16
+
+Arrivo valido con destinazione mancante: `destination` stringa vuota, non si inventa capolinea né si scarta la corsa. Famiglie HTTP per endpoint: ASMX/JSON/CorseData e AJAX JSON → application/json, text/json, text/plain; HTML → text/html o application/xhtml+xml; RSS → application/rss+xml, application/xml, text/xml; stops.txt → text/csv, text/plain, application/octet-stream. Header assente o inatteso: errore, non lista vuota; parser schema comunque obbligatorio. Header delle fonti reali da verificare. GTFS location_type vuoto o colonna assente vale 0. Nessuna promozione dei contratti empirici o modifica dei service_ids vuoti.
